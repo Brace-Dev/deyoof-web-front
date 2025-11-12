@@ -1,23 +1,123 @@
-import React from 'react'
+"use client"; // Ensure the client directive is at the very top
 
-export default function CustomizedCarousel() {
-  return (
-    <div className='relative w-screen overflow-x-auto'>
-      {/* Left fade effect */}
-      <div className='absolute left-0 top-0 bottom-0 w-32 bg-linear-to-r from-white to-transparent z-10 pointer-events-none' />
-      
-      {/* Right fade effect */}
-      <div className='absolute right-0 top-0 bottom-0 w-32 bg-linear-to-l from-white to-transparent z-10 pointer-events-none' />
-      
-      {/* Content container - height determined by content */}
-      <div className='min-h-96 w-max flex items-center space-x-8 py-8 px-32'>
-        {/* Your carousel items */}
-        {Array.from({ length: 12 }).map((_, index) => (
-          <div key={index} className='bg-gray-100 rounded-lg p-8 h-64 w-80 flex items-center justify-center shrink-0'>
-            <span className='text-xl font-semibold'>Carousel Item {index + 1}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
+import * as React from "react";
+// import { Card, CardContent } from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  useCarousel, // This is now correctly exported from the other file
+} from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
+
+// Define a type for your carousel item data
+type CarouselItemData = {
+  id: string | number;
+  content: React.ReactNode;
+};
+
+// Define props for the reusable component
+interface CustomizedCarouselProps {
+  items: CarouselItemData[];
+  itemBasisClass?: string;
+  className?: string;
 }
+
+// Custom hook to handle opacity logic for navigation
+const useFadeEffect = () => {
+  const { api } = useCarousel();
+  const [canScrollPrev, setCanScrollPrev] = React.useState(false);
+  const [canScrollNext, setCanScrollNext] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!api) return;
+
+    const updateScrollState = () => {
+      setCanScrollPrev(api.canScrollPrev());
+      setCanScrollNext(api.canScrollNext());
+    };
+
+    updateScrollState();
+    api.on("select", updateScrollState);
+    api.on("reInit", updateScrollState);
+
+    return () => {
+      api.off("select", updateScrollState);
+      api.off("reInit", updateScrollState);
+    };
+  }, [api]);
+
+  return { canScrollPrev, canScrollNext };
+};
+
+export function CustomizedCarousel({
+  items,
+  itemBasisClass = "basis-full sm:basis-1/2 lg:basis-1/5",
+  className,
+}: CustomizedCarouselProps) {
+  return (
+    <Carousel
+      opts={{ align: "start" }}
+      className={cn("w-full relative", className)}
+    >
+      <FadeEffectWrapper items={items} itemBasisClass={itemBasisClass} />
+    </Carousel>
+  );
+}
+
+// Separate component to utilize useCarousel hook (must be inside Carousel)
+const FadeEffectWrapper: React.FC<
+  Omit<CustomizedCarouselProps, "className">
+> = ({ items, itemBasisClass }) => {
+  const { canScrollPrev, canScrollNext } = useFadeEffect();
+
+  return (
+    // 💡 FIX: Using a <div> instead of <React.Fragment> to ensure a single root DOM node for the content.
+    <div className="relative ps-10">
+      <CarouselContent className="me-10">
+        {items.map((item) => (
+          <CarouselItem key={item.id} className={cn("pe-4", itemBasisClass)}>
+            <div className="p-1">
+              {item.content}
+              {/* <Card>
+                <CardContent className="flex aspect-square items-center justify-center ">
+                </CardContent>
+              </Card> */}
+            </div>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+
+      {/* --- FADE OVERLAYS (Visual Effect) --- */}
+      {/* LEFT Fade Effect */}
+      <div
+        className={cn(
+          "absolute left-0 top-0 bottom-0 w-16 md:w-24 bg-linear-to-r from-background to-transparent z-10 pointer-events-none transition-opacity duration-300",
+          canScrollPrev ? "opacity-100" : "opacity-0"
+        )}
+      />
+
+      {/* RIGHT Fade Effect */}
+      <div
+        className={cn(
+          "absolute right-0 top-0 bottom-0 w-16 md:w-24 bg-linear-to-l from-background to-transparent z-10 pointer-events-none transition-opacity duration-300",
+          canScrollNext ? "opacity-100" : "opacity-0"
+        )}
+      />
+
+      {/* --- NAVIGATION BUTTONS (Functional) --- */}
+      {/* <CarouselPrevious
+        className={cn(
+          "z-20",
+          !canScrollPrev && "opacity-0 pointer-events-none"
+        )}
+      />
+      <CarouselNext
+        className={cn(
+          "z-20",
+          !canScrollNext && "opacity-0 pointer-events-none"
+        )}
+      /> */}
+    </div>
+  );
+};

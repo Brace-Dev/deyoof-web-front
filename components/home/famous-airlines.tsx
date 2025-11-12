@@ -6,7 +6,7 @@ export default function FamousAirlines() {
   return (
     <div className="py-8">
       <div className=" text-center space-y-4">
-        <h2 className="text-3xl font-bold text-gray-600">
+        <h2 className="text-3xl font-bold text-gray-800">
           {t("index.famous_airlines_title")}
         </h2>
         <p className="text-lg text-gray-500 font-medium">

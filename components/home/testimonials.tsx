@@ -1,0 +1,19 @@
+import { useTranslations } from "next-intl";
+
+export default function Testimonials() {
+  const t = useTranslations();
+  return (
+    <div className="py-8">
+      <div className="container mx-auto">
+        <div className=" text-center space-y-4">
+          <h2 className="text-3xl font-bold text-gray-800">
+            {t("index.customer_reviews_title")}
+          </h2>
+          <p className="text-lg text-gray-500 font-medium">
+            {t("index.customer_reviews_desc")}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
