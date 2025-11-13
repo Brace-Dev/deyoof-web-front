@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 
 export default function Hero() {
   const t = useTranslations();
-  // Sample data for destinations
+
   const destinations = [
     { id: "rotana", name: "فندق روتانا رويال", city: "دبي" },
     { id: "burj", name: "برج العرب", city: "دبي" },

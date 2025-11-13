@@ -26,8 +26,6 @@ export default function Sponsers() {
     { id: 3, src: "/imgs/sponser-3.svg", alt: "Sponsor 3" },
     { id: 4, src: "/imgs/sponser-4.svg", alt: "Sponsor 4" },
     { id: 5, src: "/imgs/sponser-5.svg", alt: "Sponsor 5" },
-    // { id: 6, src: "/imgs/sponser-1.svg", alt: "Sponsor 6" },
-    // { id: 7, src: "/imgs/sponser-2.svg", alt: "Sponsor 7" },
   ];
 
   const carouselItems = sponsorData.map((item) => ({

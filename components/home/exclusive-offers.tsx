@@ -6,10 +6,6 @@ import Image from "next/image";
 import { ArrowLeft, Heart, Star } from "lucide-react";
 import Link from "next/link";
 
-// ----------------------------------------
-// 1. Define the specific Card Component
-// ----------------------------------------
-
 interface OfferCardProps {
   imgSrc: string;
   title: string;
@@ -64,14 +60,9 @@ const OfferCard: React.FC<OfferCardProps> = ({
   </div>
 );
 
-// ----------------------------------------
-// 2. Main Component
-// ----------------------------------------
-
 export default function ExclusiveOffers() {
   const t = useTranslations();
 
-  // 💡 Sample data for offers
   const rawData = [
     {
       id: 1,

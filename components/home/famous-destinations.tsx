@@ -55,7 +55,6 @@ const DestinationCard: React.FC<DestinationCardProps> = ({
 export default function FamousDestinations() {
   const t = useTranslations();
 
-  // 💡 Sample data with Image, Title, and Hotel Count
   const rawData = [
     { id: 1, title: "بغداد", hotels: 124, img: "/imgs/hotel.png" },
     { id: 2, title: "بغداد", hotels: 98, img: "/imgs/hotel.png" },
@@ -65,14 +64,12 @@ export default function FamousDestinations() {
     { id: 6, title: "بغداد", hotels: 65, img: "/imgs/hotel.png" },
   ];
 
-  // Map raw data to the structure expected by CustomizedCarousel
   const carouselItems = rawData.map((item) => ({
     id: item.id,
     content: (
-      // Render the new DestinationCard component
       <DestinationCard
         imgSrc={item.img}
-        title={item.title} // Use translation key
+        title={item.title}
         hotelsCount={item.hotels}
       />
     ),

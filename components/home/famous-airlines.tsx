@@ -23,7 +23,6 @@ const AirlineCard: React.FC<AirlineCardProps> = ({ src, alt }) => (
 export default function FamousAirlines() {
   const t = useTranslations();
 
-  // 💡 Define the airline data array
   const airlineData = [
     { id: 1, src: "/imgs/airline-1.png", alt: "Airline 1" },
     { id: 2, src: "/imgs/airline-2.png", alt: "Airline 2" },
