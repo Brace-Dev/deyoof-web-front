@@ -106,7 +106,6 @@ export default function Hero() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      // Here you would typically navigate to search results
       console.log("Searching for:", searchValue);
       // Example: router.push(`/search?q=${encodeURIComponent(searchValue)}`);
       // alert(`سيتم البحث عن: ${searchValue}`);
@@ -136,7 +135,7 @@ export default function Hero() {
         />
       </div>
       <div className="h-screen w-full flex justify-center items-center relative">
-        <div className="relative md:p-8 sm:p-6 p-4 rounded-lg w-full max-w-5xl bg-white space-y-4">
+        <div className="relative md:p-8 sm:p-6 p-4 rounded-lg w-full max-w-5xl mx-8 bg-white space-y-4">
           <div className="space-y-2">
             <div className="flex gap-2 items-center">
               <Image
