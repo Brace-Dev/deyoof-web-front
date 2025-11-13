@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { CustomizedCarousel } from "../customized-carousel";
-import Image from "next/image"; 
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "../ui/button";
 
@@ -86,8 +86,7 @@ export default function FamousDestinations() {
       <div className="overflow-x-hidden py-8">
         <CustomizedCarousel
           items={carouselItems}
-
-        itemBasisClass="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+          itemBasisClass=" sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
           className="max-w-none rtl:flex-row-reverse"
         />
       </div>
