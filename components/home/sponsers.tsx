@@ -36,7 +36,7 @@ export default function Sponsers() {
   }));
 
   return (
-    <div className="py-8">
+    <div className="md:py-10 sm:py-6 py-4">
       <CustomizedCarousel
         items={carouselItems}
         itemBasisClass="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/5"

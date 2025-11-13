@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 export default function Testimonials() {
   const t = useTranslations();
   return (
-    <div className="py-8">
+    <div className="md:py-10 sm:py-6 py-4">
       <div className="container mx-auto">
         <div className=" text-center space-y-4">
           <h2 className="text-3xl font-bold text-gray-800">

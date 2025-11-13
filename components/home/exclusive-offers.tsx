@@ -164,8 +164,8 @@ export default function ExclusiveOffers() {
   ];
 
   return (
-    <div className="py-10">
-      <h2 className="text-4xl font-bold text-gray-600 text-center py-10">
+    <div className="md:py-10 sm:py-6 py-4">
+      <h2 className="text-4xl font-bold text-gray-600 text-center pb-8">
         {t("index.exclusive_offers", { defaultMessage: "العروض الحصرية" })}
       </h2>
       <div className="flex items-center justify-center gap-4 flex-wrap">

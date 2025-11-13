@@ -40,7 +40,7 @@ export default function FamousAirlines() {
   }));
 
   return (
-    <div className="py-8">
+    <div className="md:py-10 sm:py-6 py-4">
       {/* Title Section */}
       <div className="text-center space-y-4">
         <h2 className="text-3xl font-bold text-gray-800">
