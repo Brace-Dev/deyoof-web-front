@@ -4,21 +4,21 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <div className="py-8 bg-(--dark-bg) text-white">
-      <div className="flex gap-4 container">
-        <div className="space-y-4 flex-1">
-          <Image
-            src="/imgs/logo.svg"
-            alt="logo"
-            width={500}
-            height={500}
-            className="w-28"
-          />
-          <p className="max-w-md">
-            لوريم إيبسوم دولور سيت أميت، كونسيكتتور أديبيسكنغ إليت. نونك فولتبات
-            ليبرو إت فيلت إنتردوم، أك أليكت أوديو ماتي.
-          </p>
-        </div>
-        <div className="grid grid-cols-3 gap-6 flex-1">
+      <div className="flex sm:flex-nowrap flex-wrap gap-4 container">
+        <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6 sm:flex-1">
+          <div className="space-y-4">
+            <Image
+              src="/imgs/logo.svg"
+              alt="logo"
+              width={500}
+              height={500}
+              className="w-28"
+            />
+            <p className="max-w-md">
+              لوريم إيبسوم دولور سيت أميت، كونسيكتتور أديبيسكنغ إليت. نونك
+              فولتبات ليبرو إت فيلت إنتردوم، أك أليكت أوديو ماتي.
+            </p>
+          </div>
           <div className="space-y-4">
             <h2 className="text-xl font-bold">الدعم</h2>
             <ul>

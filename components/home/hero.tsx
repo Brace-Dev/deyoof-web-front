@@ -135,8 +135,8 @@ export default function Hero() {
           className="absolute top-0 left-0 w-full h-full object-cover"
         />
       </div>
-      <div className="h-screen w-full flex justify-center items-center relative z-50">
-        <div className="relative p-8 rounded-lg w-full max-w-5xl bg-white space-y-4">
+      <div className="h-screen w-full flex justify-center items-center relative">
+        <div className="relative md:p-8 sm:p-6 p-4 rounded-lg w-full max-w-5xl bg-white space-y-4">
           <div className="space-y-2">
             <div className="flex gap-2 items-center">
               <Image
@@ -144,9 +144,11 @@ export default function Hero() {
                 alt=""
                 width={100}
                 height={100}
-                className="w-4"
+                className="sm:w-4 w-3"
               />
-              <h3>{t("index.destination_or_hotel")}</h3>
+              <h3 className="sm:text-md text-sm">
+                {t("index.destination_or_hotel")}
+              </h3>
             </div>
 
             {/* Custom Search Input */}
@@ -162,7 +164,7 @@ export default function Hero() {
                   onFocus={() => setShowSuggestions(true)}
                   onKeyPress={handleKeyPress}
                   placeholder={t("index.search_destination")}
-                  className="w-full p-3 ps-2 border-b rounded-none border-gray-300 text-sm focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-b-blue-600 focus:text-black"
+                  className="w-full p-3 ps-2 border-b rounded-none border-gray-300 sm:text-sm text-xs focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-b-blue-600 focus:text-black"
                 />
               </div>
 
@@ -173,12 +175,14 @@ export default function Hero() {
                   {showSearchHistory && searchHistory.length > 0 && (
                     <>
                       <div className="px-3 pb-2 flex justify-between items-center">
-                        <div className="flex items-center gap-2 text-md font-bold text-black">
-                          <span>{t("index.last_search_results")}</span>
+                        <div className="flex items-center gap-2 sm:text-md font-bold text-black">
+                          <span className="sm:text-md text-xs">
+                            {t("index.last_search_results")}
+                          </span>
                         </div>
                         <button
                           onClick={clearHistory}
-                          className="text-sm font-medium text-blue-500 hover:text-blue-700"
+                          className="sm:text-md text-xs font-medium text-blue-500 hover:text-blue-700"
                         >
                           {t("index.clear")}
                         </button>
@@ -190,7 +194,9 @@ export default function Hero() {
                           className="flex justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="text-gray-700">{historyItem}</span>
+                            <span className="text-gray-700 sm:text-md text-xs">
+                              {historyItem}
+                            </span>
                           </div>
                           <button
                             onClick={(e) => removeFromHistory(historyItem, e)}
@@ -207,18 +213,20 @@ export default function Hero() {
                   {showSearchHistory && (
                     <>
                       <div className="px-3 py-2 pb-0 mt-4">
-                        <div className="flex text-lg font-bold items-center gap-2 text-black">
-                          <span>{t("index.common_destination")}</span>
+                        <div className="flex sm:text-lg font-bold items-center gap-2 text-black">
+                          <span className="sm:text-md text-xs">
+                            {t("index.common_destination")}
+                          </span>
                         </div>
                       </div>
                       {destinations.slice(0, 5).map((destination) => (
                         <div
                           key={destination.id}
                           onClick={() => handleSelectDestination(destination)}
-                          className="flex text-muted-foreground justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                          className="sm:text-md text-xs flex text-muted-foreground justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                         >
                           <div className="flex gap-2 items-center">
-                            <MapPin className="size-5" />
+                            <MapPin className="sm:size-5 size-4" />
                             <span className="">{destination.name}</span>
                           </div>
                         </div>
@@ -279,30 +287,34 @@ export default function Hero() {
                   alt=""
                   width={100}
                   height={100}
-                  className="w-4"
+                  className="sm:w-4 w-3"
                 />
-                <h3>{t("index.login_date")}</h3>
+                <h3 className="sm:text-md text-sm">{t("index.login_date")}</h3>
               </div>
-              <p className="text-black">الأربعاء، 2 أغسطس 2025</p>
-              <p>
+              <p className="text-black sm:text-md text-xs">
+                الأربعاء، 2 أغسطس 2025
+              </p>
+              <p className="sm:text-md text-xs">
                 <span>{t("index.last_search_results")}:</span>{" "}
-                <span className="text-black">الخميس، 9 أغسطس 2025</span>
+                <span className="text-black sm:text-md text-xs">
+                  الخميس، 9 أغسطس 2025
+                </span>
               </p>
             </div>
             <div>
-              <h3>{t("index.duration")}</h3>
-              <p className="text-black">ليلة واحدة</p>
+              <h3 className="sm:text-md text-sm">{t("index.duration")}</h3>
+              <p className="text-black sm:text-md text-xs">ليلة واحدة</p>
             </div>
           </div>
 
           <hr className="border-black/20" />
 
-          <div className="flex flex-wrap gap-4 items-center">
-            <div>{t("index.common_search")}</div>
+          <div className="flex flex-wrap md:gap-4 gap-2 items-center">
+            <div className="sm:text-md text-xs">{t("index.common_search")}</div>
             {destinations.slice(0, 3).map((destination, index) => (
               <div
                 key={index}
-                className="bg-muted p-2 rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
+                className="bg-muted p-2 sm:text-md text-xs rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                 onClick={() => handleSelectDestination(destination)}
               >
                 {destination.name}
@@ -314,16 +326,16 @@ export default function Hero() {
           <Button
             onClick={handleSearch}
             disabled={!searchTerm.trim()}
-            className="px-10 min-w-44 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] translate-x-[50%] w-fit bg-linear-to-r from-blue-800 text-white py-3 hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors font-medium"
+            className="px-10 sm:min-w-44 min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] translate-x-[50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
           >
-            <Search className="size-6" />
+            <Search className="sm:size-6 size-5" />
             <span>{t("index.search")}</span>
           </Button>
         </div>
       </div>
-        <h2 className="absolute bottom-0 text-[10rem] w-full text-center font-bold bg-linear-to-t from-[#000000B2]/70 to-[#C3C3C300]/0 bg-clip-text text-transparent pb-4">
-          {t("index.explore_world")}
-        </h2>
+      <h2 className="absolute bottom-0 lg:text-[9.5rem] md:text-9xl sm:text-8xl text-4xl w-full text-center font-bold bg-linear-to-t from-[#000000B2]/70 to-[#C3C3C300]/0 bg-clip-text text-transparent pb-4">
+        {t("index.explore_world")}
+      </h2>
     </div>
   );
 }

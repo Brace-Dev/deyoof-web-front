@@ -1,12 +1,8 @@
 import { useTranslations } from "next-intl";
 import { CustomizedCarousel } from "../customized-carousel";
-import Image from "next/image"; // Assuming you are using Next.js Image component
-import { ArrowLeft } from "lucide-react"; // Icons for title and hotels
+import Image from "next/image"; 
+import { ArrowLeft } from "lucide-react";
 import { Button } from "../ui/button";
-
-// ----------------------------------------
-// 1. Define the specific Card Component
-// ----------------------------------------
 
 interface DestinationCardProps {
   imgSrc: string;
@@ -56,10 +52,6 @@ const DestinationCard: React.FC<DestinationCardProps> = ({
   </div>
 );
 
-// ----------------------------------------
-// 2. Update the Main Component
-// ----------------------------------------
-
 export default function FamousDestinations() {
   const t = useTranslations();
 
@@ -86,7 +78,6 @@ export default function FamousDestinations() {
     ),
   }));
 
-  // Note on itemBasisClass: basis-1/5 means 5 items per view.
   return (
     <div className="py-10">
       <h2 className="text-4xl font-bold text-gray-600 text-center py-10">
@@ -95,9 +86,8 @@ export default function FamousDestinations() {
       <div className="overflow-x-hidden py-8">
         <CustomizedCarousel
           items={carouselItems}
-          // basis-1/5 shows 5 items on large screens (100% / 5 = 20%)
-          // basis-1/2 shows 2 items on small screens
-          itemBasisClass="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 ps-4"
+
+        itemBasisClass="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
           className="max-w-none rtl:flex-row-reverse"
         />
       </div>

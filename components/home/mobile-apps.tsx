@@ -6,7 +6,7 @@ export default function MobileApps() {
   return (
     <div className="bg-muted pt-20">
       <div className="container mx-auto flex justify-between gap-6 flex-wrap">
-        <div className="flex gap-8 flex-col max-w-2xl">
+        <div className="flex gap-8 flex-col max-w-2xl sm:pb-0 pb-8">
           <h2 className="text-3xl font-bold text-gray-600 max-w-xl">
             {t("index.mobile_apps_title")}
           </h2>
@@ -14,7 +14,7 @@ export default function MobileApps() {
             {t("index.mobile_apps_desc")}
           </p>
           <div className="space-y-4">
-            <div className="w-fit border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
+            <div className="sm:w-fit border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
               <div className="text-sm">
                 <p>احصل عليه من</p>
                 <p>متجر التطبيقات</p>
@@ -29,7 +29,7 @@ export default function MobileApps() {
                 />
               </div>
             </div>
-            <div className="w-fit border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
+            <div className="sm:w-fit border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
               <div className="text-sm">
                 <p>قم بتنزيله من</p>
                 <p>جوجل بلاي</p>
@@ -51,7 +51,7 @@ export default function MobileApps() {
           alt="mobile-app"
           width={1000}
           height={1000}
-          className="w-fit object-contain max-w-sm"
+          className="w-fit object-contain sm:max-w-sm mx-auto sm:mx-0 -order-1"
         />
       </div>
     </div>

@@ -168,7 +168,7 @@ export default function ExclusiveOffers() {
       <h2 className="text-4xl font-bold text-gray-600 text-center py-10">
         {t("index.exclusive_offers", { defaultMessage: "العروض الحصرية" })}
       </h2>
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-4 flex-wrap">
         {tabs.map((el) => (
           <div
             key={el.value}
