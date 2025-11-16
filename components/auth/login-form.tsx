@@ -1,0 +1,148 @@
+"use client";
+
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+
+import { Mail, Lock, Eye } from "lucide-react";
+import Image from "next/image";
+import { AuthFormProps } from "./types/auth-form-types";
+import Link from "next/link";
+
+const formSchema = z.object({
+  email: z.string().min(1, {
+    message: "الرجاء إدخال رقم الهاتف أو البريد الإلكتروني.",
+  }),
+  password: z.string().min(6, {
+    message: "يجب أن لا تقل كلمة المرور عن 6 أحرف.",
+  }),
+});
+
+type LoginFormValues = z.infer<typeof formSchema>;
+
+const defaultValues: LoginFormValues = {
+  email: "",
+  password: "",
+};
+
+export function LoginForm({ setType }: AuthFormProps) {
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues,
+    mode: "onChange",
+  });
+
+  function onSubmit(data: LoginFormValues) {
+    console.log("بيانات تسجيل الدخول:", data);
+    alert("تم إرسال البيانات بنجاح. تحقق من وحدة التحكم (Console).");
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div className="border-b border-black/20 pb-2">
+          <Image
+            src="/imgs/logo.svg"
+            alt=""
+            width={1000}
+            height={1000}
+            className="w-24 mx-auto"
+          />
+        </div>
+        <h2 className="sm:text-2xl text-lg font-bold text-gray-800">
+          تسجيل الدخول{" "}
+        </h2>
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem className="space-y-2">
+              <FormLabel className=" font-medium text-gray-700">
+                رقم الهاتف أو البريد الإلكتروني
+              </FormLabel>
+              <div className="relative">
+                <FormControl>
+                  <Input
+                    placeholder="EX: OmarNoaman@info.com"
+                    className="w-full ps-12 border-gray-300 rounded-lg h-12"
+                    {...field}
+                  />
+                </FormControl>
+                <Mail className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+              </div>
+              <FormMessage className="" />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem className="space-y-2">
+              <FormLabel className=" font-medium text-gray-700">
+                كلمة المرور
+              </FormLabel>
+              <div className="relative">
+                <FormControl>
+                  <Input
+                    type="password"
+                    placeholder="أدخل كلمة المرور"
+                    className="w-full pe-12 ps-12  border-gray-300 rounded-lg h-12"
+                    {...field}
+                  />
+                </FormControl>
+                <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Eye className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer" />
+              </div>
+              <FormMessage className="" />
+            </FormItem>
+          )}
+        />
+
+        {/* رابط نسيت كلمة المرور */}
+        <div className=" text-sm">
+          <Button
+            onClick={() => setType("forget")}
+            className="text-gray-600 p-0 h-auto was-validated bg-transparent hover:bg-transparent hover:text-gray-800 transition-colors"
+          >
+            نسيت كلمة المرور؟
+          </Button>
+        </div>
+
+        <Button
+          type="submit"
+          className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting
+            ? "جاري تسجيل الدخول..."
+            : "تسجيل الدخول"}
+        </Button>
+
+        <div className="text-center mt-6 text-sm">
+          <p className="text-gray-600">
+            ليس لديك حساب؟{" "}
+            <Link
+              href="/register"
+              className="font-bold text-blue-600 transition-colors"
+            >
+              أنشئ حساباً جديداً
+            </Link>
+          </p>
+        </div>
+      </form>
+    </Form>
+  );
+}

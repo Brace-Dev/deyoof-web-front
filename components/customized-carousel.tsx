@@ -21,6 +21,7 @@ interface CustomizedCarouselProps {
   items: CarouselItemData[];
   itemBasisClass?: string;
   className?: string;
+  isFade?: boolean;
 }
 
 // Custom hook to handle opacity logic for navigation
@@ -68,7 +69,7 @@ export function CustomizedCarousel({
 // Separate component to utilize useCarousel hook (must be inside Carousel)
 const FadeEffectWrapper: React.FC<
   Omit<CustomizedCarouselProps, "className">
-> = ({ items, itemBasisClass }) => {
+> = ({ items, itemBasisClass, isFade }) => {
   const { canScrollPrev, canScrollNext } = useFadeEffect();
 
   return (
@@ -90,20 +91,24 @@ const FadeEffectWrapper: React.FC<
 
       {/* --- FADE OVERLAYS (Visual Effect) --- */}
       {/* LEFT Fade Effect */}
-      <div
-        className={cn(
-          "absolute left-0 top-0 bottom-0 w-16 md:w-24 bg-linear-to-r from-background to-transparent z-10 pointer-events-none transition-opacity duration-300",
-          canScrollPrev ? "opacity-100" : "opacity-0"
-        )}
-      />
+      {isFade && (
+        <>
+          <div
+            className={cn(
+              "absolute left-0 top-0 bottom-0 w-16 md:w-24 bg-linear-to-r from-background to-transparent z-10 pointer-events-none transition-opacity duration-300",
+              canScrollPrev ? "opacity-100" : "opacity-0"
+            )}
+          />
 
-      {/* RIGHT Fade Effect */}
-      <div
-        className={cn(
-          "absolute right-0 top-0 bottom-0 w-16 md:w-24 bg-linear-to-l from-background to-transparent z-10 pointer-events-none transition-opacity duration-300",
-          canScrollNext ? "opacity-100" : "opacity-0"
-        )}
-      />
+          {/* RIGHT Fade Effect */}
+          <div
+            className={cn(
+              "absolute right-0 top-0 bottom-0 w-16 md:w-24 bg-linear-to-l from-background to-transparent z-10 pointer-events-none transition-opacity duration-300",
+              canScrollNext ? "opacity-100" : "opacity-0"
+            )}
+          />
+        </>
+      )}
 
       {/* --- NAVIGATION BUTTONS (Functional) --- */}
       {/* <CarouselPrevious

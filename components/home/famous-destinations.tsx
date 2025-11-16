@@ -82,8 +82,9 @@ export default function FamousDestinations() {
       </h2>
       <div className="overflow-x-hidden py-8">
         <CustomizedCarousel
+          isFade={false}
           items={carouselItems}
-          itemBasisClass=" sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+          itemBasisClass=" sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
           className="max-w-none rtl:flex-row-reverse"
         />
       </div>
