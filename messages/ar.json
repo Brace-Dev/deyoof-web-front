@@ -29,6 +29,11 @@
     "tourist_apartments": "شقق سياحية",
     "see_all": "عرض الكل",
     "customer_reviews_title": "آراء العملاء",
-    "customer_reviews_desc": "عطلات لجعل تجربتك ممتعة في إندونيسيا!"
+    "customer_reviews_desc": "عطلات لجعل تجربتك ممتعة في إندونيسيا!",
+    "one_night": "ليلة واحدة",
+    "multiple_nights": "{nights} ليالي",
+    "home": "الرئيسية",
+    "search_results": "نتائج البحث",
+    "new_acc": "حساب جديد"
   }
 }

@@ -3,43 +3,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@layer components {
-  .container {
-    width: 100%;
-    margin-inline: auto;
-    padding-inline: 1rem;
-
-    @media (min-width: 640px) {
-      max-width: 640px;
-    }
-
-    @media (min-width: 768px) {
-      max-width: 768px;
-    }
-
-    @media (min-width: 1024px) {
-      max-width: 1024px;
-      padding-inline: 2rem;
-
-    }
-
-    @media (min-width: 1280px) {
-      max-width: 1280px;
-      padding-inline: 3rem;
-
-    }
-
-    @media (min-width: 1536px) {
-      max-width: 1536px;
-      padding-inline: 5rem;
-
-    }
-  }
-}
-
-
 :root {
-  --background: oklch(0.1776 0 0 / 10.2%);
+  --background: oklch(0.9702 0 0);
   --foreground: oklch(0.2621 0.0487 172.5500);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.1450 0 0);
@@ -209,4 +174,38 @@
 
 .scrollbar-hide {
   scrollbar-width: none;
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    @media (min-width: 640px) {
+      max-width: 640px;
+    }
+
+    @media (min-width: 768px) {
+      max-width: 768px;
+    }
+
+    @media (min-width: 1024px) {
+      max-width: 1024px;
+      padding-inline: 2rem;
+
+    }
+
+    @media (min-width: 1280px) {
+      max-width: 1280px;
+      padding-inline: 3rem;
+
+    }
+
+    @media (min-width: 1536px) {
+      max-width: 1536px;
+      padding-inline: 5rem;
+
+    }
+  }
 }

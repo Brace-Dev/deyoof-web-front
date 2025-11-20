@@ -38,7 +38,7 @@ export default async function RootLayout({
       </head>{" "}
       <body className={`${cairo.variable} antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <main className="min-h-screen flex flex-col">
+          <main className="min-h-screen flex flex-col bg-background">
             <Header />
             <div className="flex-1">{children}</div>
             <Footer />

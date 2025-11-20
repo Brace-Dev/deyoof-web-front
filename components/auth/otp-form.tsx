@@ -17,7 +17,7 @@ import Link from "next/link";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
 
 const formSchema = z.object({
-  pin: z.string().min(6, {
+  pin: z.string().min(4, {
     message: "يجب ان يكون 4 احرف",
   }),
 });

@@ -1,7 +1,5 @@
 "use client";
 
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-
 import {
   Carousel,
   CarouselContent,
@@ -17,6 +15,11 @@ import { LoginForm } from "./login-form";
 import { ForgetPasswordForm } from "./forget-pass-form";
 import ResetPassForm from "./reset-pass-form";
 import OTPForm from "./otp-form";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+} from "../ui/alert-dialog";
 
 interface AuthDialogProps {
   // children: React.ReactNode;
@@ -67,10 +70,13 @@ export default function AuthDialog({
   }, [embla]);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-6xl p-0 bg-[#F3F3F3] overflow-y-scroll max-h-[calc(100vh-2rem)] scrollbar-hide">
-        <div className="flex flex-col md:flex-row rtl:md:flex-row-reverse gap-6 min-h-[500px] sm:px-10 py-10 px-4">
-          <div className="w-full md:w-1/2 p-6 border border-black/10 rounded-md">
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent className="sm:max-w-7xl p-0 bg-[#F3F3F3] overflow-y-scroll max-h-[calc(100vh-2rem)] scrollbar-hide">
+        <div className="relative flex flex-col md:flex-row rtl:md:flex-row-reverse gap-6 min-h-[500px] sm:px-14 py-10 px-4">
+          <AlertDialogCancel className="absolute hover:bg-white aspect-square w-auto top-2 end-2 rounded-full h-auto border-none bg-white text-gray-600">
+            X
+          </AlertDialogCancel>
+          <div className="hidden md:block md:w-1/2 p-6 border border-black/10 rounded-md">
             <Carousel
               plugins={[
                 Autoplay({
@@ -125,7 +131,7 @@ export default function AuthDialog({
             ) : null}
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

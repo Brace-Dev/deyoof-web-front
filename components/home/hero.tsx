@@ -5,10 +5,12 @@ import { Search, X, MapPin } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
+import DateRangePicker from "../date-range-picker";
+import { useRouter } from "@/navigation";
 
 export default function Hero() {
   const t = useTranslations();
-
+  const router = useRouter();
   const destinations = [
     { id: "rotana", name: "فندق روتانا رويال", city: "دبي" },
     { id: "burj", name: "برج العرب", city: "دبي" },
@@ -107,8 +109,8 @@ export default function Hero() {
     if (searchValue) {
       saveToHistory(searchValue);
       console.log("Searching for:", searchValue);
-      // Example: router.push(`/search?q=${encodeURIComponent(searchValue)}`);
-      // alert(`سيتم البحث عن: ${searchValue}`);
+      Example: router.push(`/search?q=${encodeURIComponent(searchValue)}`);
+      alert(`سيتم البحث عن: ${searchValue}`);
     }
   };
 
@@ -278,32 +280,14 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="flex gap-4 justify-between">
-            <div>
-              <div className="flex gap-2 items-center">
-                <Image
-                  src={"icons/calendar-icon.svg"}
-                  alt=""
-                  width={100}
-                  height={100}
-                  className="sm:w-4 w-3"
-                />
-                <h3 className="sm:text-md text-sm">{t("index.login_date")}</h3>
-              </div>
-              <p className="text-black sm:text-md text-xs">
-                الأربعاء، 2 أغسطس 2025
-              </p>
-              <p className="sm:text-md text-xs">
-                <span>{t("index.last_search_results")}:</span>{" "}
-                <span className="text-black sm:text-md text-xs">
-                  الخميس، 9 أغسطس 2025
-                </span>
-              </p>
-            </div>
-            <div>
-              <h3 className="sm:text-md text-sm">{t("index.duration")}</h3>
-              <p className="text-black sm:text-md text-xs">ليلة واحدة</p>
-            </div>
+          <div className="flex gap-4 flex-col">
+            <DateRangePicker />
+            <p className="sm:text-md text-xs">
+              <span>{t("index.last_search_results")}:</span>{" "}
+              <span className="text-black sm:text-md text-xs">
+                الخميس، 9 أغسطس 2025
+              </span>
+            </p>
           </div>
 
           <hr className="border-black/20" />
@@ -325,7 +309,7 @@ export default function Hero() {
           <Button
             onClick={handleSearch}
             disabled={!searchTerm.trim()}
-            className="px-10 sm:min-w-44 min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] translate-x-[50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
+            className="px-10 sm:min-w-44 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] translate-x-[50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
           >
             <Search className="sm:size-6 size-5" />
             <span>{t("index.search")}</span>

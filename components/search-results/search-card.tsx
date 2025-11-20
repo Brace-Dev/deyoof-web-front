@@ -1,0 +1,271 @@
+"use client";
+
+import Image from "next/image";
+import { Search, X, MapPin } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
+import DateRangePicker from "../date-range-picker";
+
+export default function SearchCard() {
+  const t = useTranslations();
+
+  const destinations = [
+    { id: "rotana", name: "فندق روتانا رويال", city: "دبي" },
+    { id: "burj", name: "برج العرب", city: "دبي" },
+    { id: "atlantic", name: "فندق أتلانتس النخلة", city: "دبي" },
+    { id: "ritz", name: "فندق ريتز كارلتون", city: "أبو ظبي" },
+    { id: "four-seasons", name: "فور سيزون", city: "الرياض" },
+    { id: "marriott", name: "فندق ماريوت", city: "جدة" },
+    { id: "hilton", name: "هيلتون", city: "الدوحة" },
+    { id: "intercontinental", name: "إنتركونتيننتال", city: "البحرين" },
+  ];
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [searchHistory, setSearchHistory] = useState<string[]>(() => {
+    if (typeof window !== "undefined") {
+      const savedHistory = localStorage.getItem("searchHistory");
+      return savedHistory ? JSON.parse(savedHistory) : [];
+    }
+    return [];
+  });
+
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  // Save search to history
+  const saveToHistory = (search: string) => {
+    if (!search.trim()) return;
+
+    const newHistory = [
+      search,
+      ...searchHistory.filter((item) => item !== search),
+    ].slice(0, 5);
+    setSearchHistory(newHistory);
+    localStorage.setItem("searchHistory", JSON.stringify(newHistory));
+  };
+
+  // Remove item from history
+  const removeFromHistory = (itemToRemove: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const newHistory = searchHistory.filter((item) => item !== itemToRemove);
+    setSearchHistory(newHistory);
+    localStorage.setItem("searchHistory", JSON.stringify(newHistory));
+  };
+
+  // Clear all history
+  const clearHistory = () => {
+    setSearchHistory([]);
+    localStorage.removeItem("searchHistory");
+  };
+
+  // Filter destinations based on search term
+  const filteredDestinations = destinations.filter(
+    (destination) =>
+      destination.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      destination.city.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  // Handle click outside to close suggestions
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target as Node)
+      ) {
+        setShowSuggestions(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Handle destination selection
+  const handleSelectDestination = (destination: {
+    name: string;
+    city: string;
+  }) => {
+    const searchValue = `${destination.name} - ${destination.city}`;
+    setSearchTerm(searchValue);
+    saveToHistory(searchValue);
+    setShowSuggestions(false);
+  };
+
+  // Handle search history selection
+  const handleSelectHistory = (historyItem: string) => {
+    setSearchTerm(historyItem);
+    setShowSuggestions(false);
+  };
+
+  // Handle search submission
+  const handleSearch = () => {
+    const searchValue = searchTerm.trim();
+    if (searchValue) {
+      saveToHistory(searchValue);
+      console.log("Searching for:", searchValue);
+      // router.push(`/search/${encodeURIComponent(searchValue)}`);
+    }
+  };
+
+  // Handle Enter key press
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
+  // Show suggestions based on current state
+  const showSearchHistory = showSuggestions && !searchTerm;
+  const showFilteredResults = showSuggestions && searchTerm;
+
+  return (
+    <div className="bg-white shadow-sm border rounded-lg p-4">
+      <div className="flex flex-wrap lg:flex-nowrap gap-4 items-center">
+        {/* Destination Search */}
+        <div
+          ref={searchRef}
+          className="relative border border-black/40 rounded-md p-2 w-full min-h-20"
+        >
+          <div className="flex gap-2 items-center">
+            <Image
+              src={"/icons/map-pin-icon.svg"}
+              alt=""
+              width={16}
+              height={16}
+              className="w-4 h-4"
+            />
+            <label className="text-sm text-gray-600">
+              {t("index.destination_or_hotel")}
+            </label>
+          </div>
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setShowSuggestions(true);
+            }}
+            onFocus={() => setShowSuggestions(true)}
+            onKeyPress={handleKeyPress}
+            placeholder={t("index.search_destination")}
+            className="w-full p-2 border-gray-300 text-sm focus:outline-none focus:border-blue-600"
+          />
+
+          {/* Suggestions Dropdown */}
+          {showSuggestions && (
+            <div className="absolute scrollbar-hide p-4 top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 max-h-60 overflow-y-auto z-50 shadow-lg">
+              {/* Search History Section */}
+              {showSearchHistory && searchHistory.length > 0 && (
+                <>
+                  <div className="px-3 pb-2 flex justify-between items-center">
+                    <span className="text-sm font-bold text-black">
+                      {t("index.last_search_results")}
+                    </span>
+                    <button
+                      onClick={clearHistory}
+                      className="text-xs font-medium text-blue-500 hover:text-blue-700"
+                    >
+                      {t("index.clear")}
+                    </button>
+                  </div>
+                  {searchHistory.map((historyItem, index) => (
+                    <div
+                      key={index}
+                      onClick={() => handleSelectHistory(historyItem)}
+                      className="flex justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                    >
+                      <span className="text-gray-700 text-sm">
+                        {historyItem}
+                      </span>
+                      <button
+                        onClick={(e) => removeFromHistory(historyItem, e)}
+                        className="text-gray-400 hover:text-gray-600"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </>
+              )}
+
+              {/* Common Search Suggestions */}
+              {showSearchHistory && (
+                <>
+                  <div className="px-3 py-2 pb-0 mt-4">
+                    <span className="text-sm font-bold text-black">
+                      {t("index.common_destination")}
+                    </span>
+                  </div>
+                  {destinations.slice(0, 5).map((destination) => (
+                    <div
+                      key={destination.id}
+                      onClick={() => handleSelectDestination(destination)}
+                      className="flex text-gray-600 items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                    >
+                      <MapPin className="w-4 h-4" />
+                      <span className="text-sm">{destination.name}</span>
+                    </div>
+                  ))}
+                </>
+              )}
+
+              {/* Filtered Results Section */}
+              {showFilteredResults && (
+                <>
+                  {filteredDestinations.length > 0 ? (
+                    filteredDestinations.map((destination) => (
+                      <div
+                        key={destination.id}
+                        onClick={() => handleSelectDestination(destination)}
+                        className="flex justify-between items-center p-3 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                      >
+                        <div className="flex flex-col">
+                          <span className="font-medium text-gray-900 text-sm">
+                            {destination.name}
+                          </span>
+                          <span className="text-xs text-gray-500">
+                            {destination.city}
+                          </span>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="p-3 text-center text-gray-500 text-sm">
+                      {t("index.no_search_results")} {searchTerm}
+                    </div>
+                  )}
+
+                  {/* Free search option */}
+                  <div
+                    onClick={handleSearch}
+                    className="px-3 py-2 bg-blue-50 hover:bg-blue-100 cursor-pointer border-t border-gray-200 flex items-center justify-between"
+                  >
+                    <span className="text-blue-600 font-medium text-sm">
+                      {t("index.search_for")} {searchTerm}
+                    </span>
+                    <Search className="w-4 h-4 text-blue-600" />
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="w-full min-h-20 border border-black/40 rounded-md p-4">
+          <DateRangePicker />
+        </div>
+
+        {/* Search Button */}
+        <Button
+          onClick={handleSearch}
+          className="px-6 min-w-28 cursor-pointer w-auto flex gap-2 items-center rounded-full bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
+        >
+          <Search className="w-5 h-5" />
+          <span>{t("index.search")}</span>
+        </Button>
+      </div>
+    </div>
+  );
+}
