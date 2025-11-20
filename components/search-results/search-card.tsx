@@ -122,12 +122,12 @@ export default function SearchCard() {
   const showFilteredResults = showSuggestions && searchTerm;
 
   return (
-    <div className="bg-white shadow-sm border rounded-lg p-4">
+    <div className="bg-white shadow-sm border border-black/20 rounded-lg p-4">
       <div className="flex flex-wrap lg:flex-nowrap gap-4 items-center">
         {/* Destination Search */}
         <div
           ref={searchRef}
-          className="relative border border-black/40 rounded-md p-2 w-full min-h-20"
+          className="relative border border-black/20 rounded-md p-2 w-full min-h-20"
         >
           <div className="flex gap-2 items-center">
             <Image
@@ -253,7 +253,7 @@ export default function SearchCard() {
             </div>
           )}
         </div>
-        <div className="w-full min-h-20 border border-black/40 rounded-md p-4">
+        <div className="w-full min-h-20 border border-black/20 rounded-md p-4">
           <DateRangePicker />
         </div>
 

@@ -19,7 +19,7 @@ export default function MobileApps() {
                 <p>احصل عليه من</p>
                 <p>متجر التطبيقات</p>
               </div>
-              <div className="max-w-sm border-s border-s-black/40 ps-4">
+              <div className="max-w-sm border-s border-s-black/20 ps-4">
                 <Image
                   src="/imgs/apple-store.svg"
                   alt="apply"
@@ -34,7 +34,7 @@ export default function MobileApps() {
                 <p>قم بتنزيله من</p>
                 <p>جوجل بلاي</p>
               </div>
-              <div className="max-w-sm border-s border-s-black/40 ps-4">
+              <div className="max-w-sm border-s border-s-black/20 ps-4">
                 <Image
                   src="/imgs/play-store.svg"
                   alt="apply"

@@ -45,8 +45,8 @@ export default function SearchResults() {
     <div className="mb-6">
       <SearchCard />
     </div>
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-      <div className="lg:col-span-1">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
+      <div className="lg:col-span-1 order-last lg:order-first">
         <HotelFilterSidebar />
       </div>
       <div className="lg:col-span-3 space-y-4">
