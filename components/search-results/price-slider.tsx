@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from "react";
-import { PriceSliderProps } from "../types/types";
+import { PriceSliderProps } from "./types/types";
 
 export default function PriceSlider({
   priceRange,
