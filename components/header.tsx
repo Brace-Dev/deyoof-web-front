@@ -23,8 +23,8 @@ export default function Header() {
   return (
     <>
       <div
-        className={`bg-white w-full py-3 flex justify-center  z-50 ${
-          pathname == "/" ? "absolute top-0 bg-transparent" : ""
+        className={`w-full py-3 flex justify-center  z-50 ${
+          pathname == "/" ? "absolute top-0 bg-transparent" : "bg-white"
         }`}
       >
         <div className="w-full container mx-auto flex justify-between items-center">

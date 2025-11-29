@@ -122,12 +122,12 @@ export default function SearchCard() {
   const showFilteredResults = showSuggestions && searchTerm;
 
   return (
-    <div className="bg-white shadow-sm border border-black/20 rounded-lg p-4">
-      <div className="flex flex-wrap lg:flex-nowrap gap-4 items-center">
+    <div className="bg-white max-h-32 shadow-sm border border-black/20 rounded-lg p-4">
+      <div className="flex flex-wrap lg:flex-nowrap gap-6 items-center h-full">
         {/* Destination Search */}
         <div
           ref={searchRef}
-          className="relative border border-black/20 rounded-md p-2 w-full min-h-20"
+          className="relative border border-black/20 rounded-md p-2 w-full h-fit"
         >
           <div className="flex gap-2 items-center">
             <Image
@@ -151,7 +151,7 @@ export default function SearchCard() {
             onFocus={() => setShowSuggestions(true)}
             onKeyPress={handleKeyPress}
             placeholder={t("index.search_destination")}
-            className="w-full p-2 border-gray-300 text-sm focus:outline-none focus:border-blue-600"
+            className="w-full p-0 px-4 border-gray-300 text-sm focus:outline-none focus:border-blue-600 h-auto"
           />
 
           {/* Suggestions Dropdown */}
@@ -253,7 +253,7 @@ export default function SearchCard() {
             </div>
           )}
         </div>
-        <div className="w-full min-h-20 border border-black/20 rounded-md p-4">
+        <div className="w-full h-full border border-black/20 rounded-md p-2">
           <DateRangePicker />
         </div>
 

@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useExtracted, useTranslations } from "next-intl";
 import { CustomizedCarousel } from "../customized-carousel";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
@@ -10,48 +10,49 @@ interface DestinationCardProps {
   hotelsCount: number;
 }
 
-const DestinationCard: React.FC<DestinationCardProps> = ({
-  imgSrc,
-  title,
-  hotelsCount,
-}) => (
-  <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
-    {/* Image */}
-    <div className="relative w-full aspect-4/3 min-h-96 overflow-hidden">
-      <Image
-        src={imgSrc}
-        alt={title}
-        fill
-        sizes="(max-width: 640px) 100vw, 50vw"
-        className="absolute top-0 object-cover transition-transform duration-500 group-hover:scale-110"
-      />
-      {/* Content Overlay */}
-      <div className="p-4 relative z-50 h-full flex flex-col justify-end">
-        {/* Title */}
-        <div className="flex justify-between gap-4 items-center">
-          <div>
-            <h3 className="text-xl font-bold text-white flex items-center mb-2">
-              {title}
-            </h3>
+function DestinationCard({ imgSrc, title, hotelsCount }: DestinationCardProps) {
+  const t = useExtracted();
+  return (
+    // : React.FC<DestinationCardProps> =
+    <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
+      {/* Image */}
+      <div className="relative w-full aspect-4/3 min-h-96 overflow-hidden">
+        <Image
+          src={imgSrc}
+          alt={title}
+          fill
+          sizes="(max-width: 640px) 100vw, 50vw"
+          className="absolute top-0 object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        {/* Content Overlay */}
+        <div className="p-4 relative z-50 h-full flex flex-col justify-end">
+          {/* Title */}
+          <div className="flex justify-between gap-4 items-center">
+            <div>
+              <h3 className="text-xl font-bold text-white flex items-center mb-2">
+                {title}
+              </h3>
 
-            {/* Hotels Count */}
-            <div className="text-sm text-white flex items-center">
-              {hotelsCount} {hotelsCount === 1 ? "فنادق" : "فندق"}
+              {/* Hotels Count */}
+              <div className="text-sm text-white flex items-center">
+                {hotelsCount}
+
+                {hotelsCount === 1 ? t("index.hotels") : t("index.hotel")}
+              </div>
             </div>
+            <Button
+              variant={"ghost"}
+              className="relative border px-6! text-white w-auto rounded-full hover:bg-transparent hover:text-white"
+            >
+              <div className="w-full h-full rounded-full backdrop-blur-xs absolute"></div>
+              <ArrowLeft className="size-4 relative z-50" />
+            </Button>
           </div>
-          <Button
-            variant={"ghost"}
-            className="relative border px-6! text-white w-auto rounded-full hover:bg-transparent hover:text-white"
-          >
-            <div className="w-full h-full rounded-full backdrop-blur-xs absolute"></div>
-            <ArrowLeft className="size-4 relative z-50" />
-          </Button>
         </div>
       </div>
     </div>
-  </div>
-);
-
+  );
+}
 export default function FamousDestinations() {
   const t = useTranslations();
 

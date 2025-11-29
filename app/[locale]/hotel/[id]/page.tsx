@@ -1,7 +1,7 @@
 import Breadcrumb from "@/components/breadcrumb";
-import SearchResults from "@/components/search-results";
+import HotelComponent from "@/components/hotel";
 
-export default function Search() {
+export default function Hotel() {
   return (
     <div className="py-6 space-y-6 container mx-auto">
       <Breadcrumb
@@ -16,7 +16,9 @@ export default function Search() {
           },
         ]}
       />
-      <SearchResults />
+      <div>
+        <HotelComponent />
+      </div>
     </div>
   );
 }

@@ -3,6 +3,8 @@ import Image from "next/image";
 import { Heart, Star } from "lucide-react";
 import { Button } from "../ui/button";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 interface HotelCardProps {
   id?: string;
@@ -27,7 +29,7 @@ export default function HotelCard({
   category = "فندق و منتجع سياسي",
 }: HotelCardProps) {
   const [isFavorite, setIsFavorite] = useState(false);
-
+  const t = useTranslations();
   return (
     <div
       dir="rtl"
@@ -72,16 +74,18 @@ export default function HotelCard({
                 </div>
               </div>
               <div className="overflow-hidden bg-linear-to-l from-primary to-blue-800 hover:from-primary hover:to-blue-800 rounded-full p-0.5 shadow-md hover:shadow-lg transition-all">
-                <Button className="bg-green-100 text-xs text-blue-700 font-semibold px-6 py-2 rounded-full w-full h-full hover:bg-gray-50 transition-colors hover:shadow-none">
-                  عرض العرض
-                </Button>
+                <Link 
+                href={"/hotel/hotel-1"}
+                className="bg-green-100 block text-xs text-blue-700 font-semibold px-6 py-2 rounded-full w-full h-full hover:bg-gray-50 transition-colors hover:shadow-none">
+                  {t("index.show_rooms")}
+                </Link>
               </div>
             </div>
 
             {/* Rating */}
             <div className="flex items-center gap-2 mb-2 bg-yellow-50 rounded-full w-fit px-4 py-1">
               <span className="text-sm text-gray-700">
-                {category} - {rating} نجوم
+                {category} - {rating} {t("index.stars")}
               </span>
               <div className="flex gap-0.5">
                 {[...Array(5)].map((_, index) => (
@@ -101,7 +105,7 @@ export default function HotelCard({
           {discount && (
             <div className="block bg-gray-200 rounded-full">
               <span className="text-gray-700 text-sm font-semibold px-3 py-1 rounded-md">
-                حصم {discount} دولارا
+                {t("index.discount")} {discount} {t("index.dolar")}
               </span>
             </div>
           )}
@@ -111,7 +115,9 @@ export default function HotelCard({
                 <span className="text-md text-gray-400 line-through">
                   IQD {originalPrice.toLocaleString()}.00
                 </span>
-                <span className="text-xs text-gray-500">بدلاً من</span>
+                <span className="text-xs text-gray-500">
+                  {t("index.instead_of")}
+                </span>
               </div>
             )}
 
@@ -119,7 +125,9 @@ export default function HotelCard({
               <span className="text-md font-bold text-gray-900">
                 IQD {discountedPrice.toLocaleString()}.00
               </span>
-              <span className="text-sm text-gray-600">في الليلة</span>
+              <span className="text-sm text-gray-600">
+                {t("index.per_night")}
+              </span>
             </div>
           </div>
         </div>
