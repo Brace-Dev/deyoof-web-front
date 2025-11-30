@@ -90,6 +90,17 @@
     "after_clock": "بعد الساعة",
     "time_arrive_leave_title": "وقت تسجيل الوصول/المغادرة",
     "fitness_center": "مركز اللياقة البدنية",
-    "parking": "موقف سيارات"
+    "parking": "موقف سيارات",
+    "cart": "عربة التسوق",
+    "rooms": "غرف",
+    "book_now": "احجز الآن",
+    "view_details": "عرض التفاصيل",
+    "hide_details": "إخفاء التفاصيل",
+    "total": "الإجمالي",
+    "includes_tax": "شامل الضرائب والرسوم",
+    "cart_details": "تفاصيل السلة",
+    "price_details": "تفاصيل السعر",
+    "taxes_and_fees": "الضرائب والرسوم",
+    "price_includes_tax": "السعر شامل الضريبة"
   }
 }

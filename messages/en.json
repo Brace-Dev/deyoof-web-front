@@ -90,6 +90,17 @@
     "after_clock": "after the hour",
     "time_arrive_leave_title": "check-in/check-out time",
     "fitness_center": "fitness center",
-    "parking": "parking space"
+    "parking": "parking space",
+    "cart": "Shopping Cart",
+    "rooms": "rooms",
+    "book_now": "Book Now",
+    "view_details": "View Details",
+    "hide_details": "Hide Details",
+    "total": "Total",
+    "includes_tax": "Includes taxes and fees",
+    "cart_details": "Cart Details",
+    "price_details": "Price Details",
+    "taxes_and_fees": "Taxes and Fees",
+    "price_includes_tax": "Price includes tax"
   }
 }

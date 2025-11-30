@@ -2,8 +2,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Heart, Users, Bed, Check, X, Plus } from "lucide-react";
+import { Heart, Users, Bed, Check, X, Plus, Minus } from "lucide-react";
 import { Button } from "../ui/button";
+import { useCart } from "../cart/cart-context";
 
 interface Amenity {
   name: string;
@@ -34,7 +35,34 @@ export default function HotelRoom({
   image,
 }: HotelRoomProps) {
   const [isFavorite, setIsFavorite] = useState(false);
+  const { items, addRoom, updateQuantity } = useCart();
   const t = useTranslations("index");
+
+  // Get current quantity from cart
+  const cartItem = items.find((item) => item.id === id);
+  const roomCount = cartItem?.quantity || 0;
+
+  const handleIncrement = () => {
+    if (roomCount === 0) {
+      addRoom({
+        id,
+        title,
+        pricePerNight,
+        image,
+        adults,
+        children,
+        beds,
+      });
+    } else {
+      updateQuantity(id, roomCount + 1);
+    }
+  };
+
+  const handleDecrement = () => {
+    if (roomCount > 0) {
+      updateQuantity(id, roomCount - 1);
+    }
+  };
 
   return (
     <div
@@ -124,13 +152,38 @@ export default function HotelRoom({
                   </div>
                 </div>
 
-                {/* Add Button */}
-                <Button
-                  variant="ghost"
-                  className="ms-auto py-2 px-2! w-auto rounded-md h-auto bg-blue-200 hover:bg-blue-300 text-blue-700 flex items-center justify-center"
-                >
-                  <Plus />
-                </Button>
+                {/* Add/Remove Counter */}
+                <div className="flex items-center gap-2 justify-end mt-2">
+                  {roomCount > 0 ? (
+                    <>
+                      <Button
+                        variant="ghost"
+                        onClick={handleIncrement}
+                        className="py-2 px-2 w-auto rounded-md h-auto bg-blue-200 hover:bg-blue-300 text-blue-700 flex items-center justify-center"
+                      >
+                        <Plus className="w-4 h-4" />
+                      </Button>
+                      <div className="text-lg font-semibold text-gray-900 min-w-8 text-center">
+                        {roomCount}
+                      </div>
+                      <Button
+                        variant="ghost"
+                        onClick={handleDecrement}
+                        className="py-2 px-2 w-auto rounded-md h-auto bg-blue-200 hover:bg-blue-300 text-blue-700 flex items-center justify-center"
+                      >
+                        <Minus className="w-4 h-4" />
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      variant="ghost"
+                      onClick={handleIncrement}
+                      className="py-2 px-2 w-auto rounded-md h-auto bg-blue-200 hover:bg-blue-300 text-blue-700 flex items-center justify-center"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
