@@ -23,46 +23,47 @@ import {
 } from "lucide-react";
 import AuthDialog from "./auth-dialog";
 import { useCallback, useState } from "react";
+import { useTranslations } from "next-intl";
+
 const usernameRegex = /^[a-zA-Z.]+$/;
 
-const formSchema = z
-  .object({
-    companyName: z.string().min(1, {
-      message: "الرجاء إدخال اسم الشركة.",
-    }),
-    licenseNumber: z.string().optional(),
-    username: z
-      .string()
-      .min(3, {
-        message: "يجب أن لا يقل اسم المستخدم عن 3 أحرف.",
-      })
-      .regex(usernameRegex, {
-        message:
-          "يسمح فقط بالحروف ورمز النقطة (.), ممنوعاً بمسافة أو رموز أخرى.",
+const createFormSchema = (t: (key: string) => string) =>
+  z
+    .object({
+      companyName: z.string().min(1, {
+        message: t("index.error_company_name_required"),
       }),
-    email: z.string().email({
-      message: "الرجاء إدخال بريد إلكتروني صحيح.",
-    }),
-    phoneNumber: z.string().regex(/^\+?[0-9\s-]{10,20}$/, {
-      message: "الرجاء إدخال رقم هاتف صحيح.",
-    }),
-    password: z.string().min(6, {
-      message: "يجب أن لا تقل كلمة المرور عن 6 أحرف.",
-    }),
-    confirmPassword: z.string().min(6, {
-      message: "الرجاء تأكيد كلمة المرور.",
-    }),
-    agreeTerms: z.boolean().refine((val) => val === true, {
-      // Change from z.literal(true) to boolean with refine
-      message: "يجب الموافقة على الشروط والأحكام وسياسة الخصوصية.",
-    }),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "كلمة المرور وتأكيدها غير متطابقان.",
-    path: ["confirmPassword"],
-  });
+      licenseNumber: z.string().optional(),
+      username: z
+        .string()
+        .min(3, {
+          message: t("index.error_username_min"),
+        })
+        .regex(usernameRegex, {
+          message: t("index.error_username_format"),
+        }),
+      email: z.string().email({
+        message: t("index.error_email_invalid"),
+      }),
+      phoneNumber: z.string().regex(/^\+?[0-9\s-]{10,20}$/, {
+        message: t("index.error_phone_invalid"),
+      }),
+      password: z.string().min(6, {
+        message: t("index.error_password_min"),
+      }),
+      confirmPassword: z.string().min(6, {
+        message: t("index.error_confirm_password_required"),
+      }),
+      agreeTerms: z.boolean().refine((val) => val === true, {
+        message: t("index.error_terms_required"),
+      }),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t("index.error_passwords_mismatch"),
+      path: ["confirmPassword"],
+    });
 
-type RegisterFormValues = z.infer<typeof formSchema>;
+type RegisterFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: RegisterFormValues = {
   companyName: "",
@@ -76,6 +77,7 @@ const defaultValues: RegisterFormValues = {
 };
 
 export function RegisterForm() {
+  const t = useTranslations();
   const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
   const handleLoginClick = useCallback(() => {
     // Example: Pass the LoginForm component and set the title
@@ -83,7 +85,7 @@ export function RegisterForm() {
     setIsAuthDialogOpen(true);
   }, []);
   const form = useForm<RegisterFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });

@@ -18,17 +18,19 @@ import { Input } from "@/components/ui/input";
 import { Lock, Eye } from "lucide-react";
 import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
+import { useTranslations } from "next-intl";
 
-const formSchema = z.object({
-  password: z.string().min(6, {
-    message: "يجب أن لا تقل كلمة المرور عن 6 أحرف.",
-  }),
-  passwordConfirmation: z.string().min(6, {
-    message: "يجب أن لا تقل كلمة المرور عن 6 أحرف.",
-  }),
-});
+const createFormSchema = (t: (key: string) => string) =>
+  z.object({
+    password: z.string().min(6, {
+      message: t("index.error_password_min"),
+    }),
+    passwordConfirmation: z.string().min(6, {
+      message: t("index.error_password_min"),
+    }),
+  });
 
-type LoginFormValues = z.infer<typeof formSchema>;
+type LoginFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: LoginFormValues = {
   password: "",
@@ -36,8 +38,9 @@ const defaultValues: LoginFormValues = {
 };
 
 export default function ResetPassForm({ setType }: AuthFormProps) {
+  const t = useTranslations();
   const form = useForm<LoginFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });

@@ -15,22 +15,25 @@ import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
 import Link from "next/link";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
+import { useTranslations } from "next-intl";
 
-const formSchema = z.object({
-  pin: z.string().min(4, {
-    message: "يجب ان يكون 4 احرف",
-  }),
-});
+const createFormSchema = (t: (key: string) => string) =>
+  z.object({
+    pin: z.string().min(4, {
+      message: t("index.error_otp_min"),
+    }),
+  });
 
-type LoginFormValues = z.infer<typeof formSchema>;
+type LoginFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: LoginFormValues = {
   pin: "",
 };
 
 export default function OTPForm({ setType }: AuthFormProps) {
+  const t = useTranslations();
   const form = useForm<LoginFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });

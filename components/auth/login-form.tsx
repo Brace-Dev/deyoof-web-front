@@ -19,17 +19,19 @@ import { Mail, Lock, Eye } from "lucide-react";
 import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
-const formSchema = z.object({
-  email: z.string().min(1, {
-    message: "الرجاء إدخال رقم الهاتف أو البريد الإلكتروني.",
-  }),
-  password: z.string().min(6, {
-    message: "يجب أن لا تقل كلمة المرور عن 6 أحرف.",
-  }),
-});
+const createFormSchema = (t: (key: string) => string) =>
+  z.object({
+    email: z.string().min(1, {
+      message: t("index.error_phone_or_email_required"),
+    }),
+    password: z.string().min(6, {
+      message: t("index.error_password_min"),
+    }),
+  });
 
-type LoginFormValues = z.infer<typeof formSchema>;
+type LoginFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: LoginFormValues = {
   email: "",
@@ -37,8 +39,9 @@ const defaultValues: LoginFormValues = {
 };
 
 export function LoginForm({ setType }: AuthFormProps) {
+  const t = useTranslations();
   const form = useForm<LoginFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });

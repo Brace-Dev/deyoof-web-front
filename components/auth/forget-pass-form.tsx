@@ -18,22 +18,25 @@ import { Input } from "@/components/ui/input";
 import { Mail } from "lucide-react";
 import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
+import { useTranslations } from "next-intl";
 
-const formSchema = z.object({
-  identifier: z.string().min(1, {
-    message: "الرجاء إدخال رقم الهاتف أو البريد الإلكتروني.",
-  }),
-});
+const createFormSchema = (t: (key: string) => string) =>
+  z.object({
+    identifier: z.string().min(1, {
+      message: t("index.error_phone_or_email_required"),
+    }),
+  });
 
-type ForgetPasswordFormValues = z.infer<typeof formSchema>;
+type ForgetPasswordFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: ForgetPasswordFormValues = {
   identifier: "",
 };
 
 export function ForgetPasswordForm({ setType }: AuthFormProps) {
+  const t = useTranslations();
   const form = useForm<ForgetPasswordFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });

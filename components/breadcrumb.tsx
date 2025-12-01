@@ -6,7 +6,7 @@ export default function Breadcrumb({
   title,
   links,
 }: {
-  title: string;
+  title?: string;
   links: {
     title: string;
     link?: string;
@@ -15,21 +15,18 @@ export default function Breadcrumb({
   const t = useTranslations();
   return (
     <div className="space-y-2">
-      <h2 className="sm:text-2xl text-lg font-bold">{t(title)}</h2>
-      <div className="flex gap-2 text-gray-600">
-        {links.map((el, index) =>
-          el.link ? (
-            <div key={index} className="flex gap-2 flex-wrap">
+      {title && <h2 className="sm:text-2xl text-lg font-bold">{t(title)}</h2>}
+      <div className="flex gap-2 flex-wrap text-gray-600">
+        {links.map((el, index) => (
+          <React.Fragment key={index}>
+            {el.link ? (
               <Link href={"/"}>{t(el.title)}</Link>
-              {links.length !== index + 1 ? <div>/</div> : ""}
-            </div>
-          ) : (
-            <div key={index}>
+            ) : (
               <div>{t(el.title)}</div>
-              {links.length != index + 1 ? <div>/</div> : ""}
-            </div>
-          )
-        )}
+            )}
+            {index < links.length - 1 && <div>/</div>}
+          </React.Fragment>
+        ))}
       </div>
     </div>
   );
