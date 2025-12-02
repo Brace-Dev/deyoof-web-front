@@ -45,7 +45,7 @@ export default function CartBar() {
               <Button
                 className="bg-blue-800 w-full rounded-sm hover:bg-blue-900 text-white px-6 py-2"
                 onClick={() => {
-                  navigate.push("/booking");
+                  navigate.push("/hotel/booking/booking");
                 }}
               >
                 {t("book_now")}
