@@ -7,7 +7,8 @@ const sampleHotels = [
   {
     id: "1",
     name: "روناتا رويال نايل",
-    location: "شارع 62 ، المتنزه، مدينة 609 منطقة الحرق، بعداد، محافظة بغداد، العراق",
+    location:
+      "شارع 62 ، المتنزه، مدينة 609 منطقة الحرق، بعداد، محافظة بغداد، العراق",
     rating: 5,
     originalPrice: 420000,
     discountedPrice: 320000,
@@ -42,19 +43,19 @@ const sampleHotels = [
 export default function SearchResults() {
   return (
     <>
-    <div className="mb-6">
-      <SearchCard />
-    </div>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
-      <div className="lg:col-span-1 order-last lg:order-first">
-        <HotelFilterSidebar />
+      <div className="mb-6">
+        <SearchCard />
       </div>
-      <div className="lg:col-span-3 space-y-4">
-        {sampleHotels.map((hotel) => (
-          <HotelCard key={hotel.id} {...hotel} />
-        ))}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
+        <div className="lg:col-span-1 order-last lg:order-first">
+          <HotelFilterSidebar />
+        </div>
+        <div className="lg:col-span-3 space-y-4">
+          {sampleHotels.map((hotel) => (
+            <HotelCard key={hotel.id} {...hotel} />
+          ))}
+        </div>
       </div>
-    </div>
     </>
   );
 }

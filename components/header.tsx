@@ -2,13 +2,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronDown,
+  LogOut,
+  Menu,
+  UserCircle,
+} from "lucide-react";
 import { useCallback, useState } from "react";
 import AuthDialog from "./auth/auth-dialog";
 import { usePathname } from "@/navigation";
 import { useSearchParams } from "next/navigation";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Header() {
   const t = useTranslations();
@@ -20,6 +34,8 @@ export default function Header() {
     setIsAuthDialogOpen(true);
   }, []);
 
+  const locale = useLocale();
+  const dir = locale === "ar" ? "rtl" : "ltr";
   return (
     <>
       <div
@@ -38,7 +54,84 @@ export default function Header() {
             />
           </Link>
           <div className="hidden sm:flex gap-4">
-            {/* Dialog Trigger Button */}
+            <DropdownMenu dir={dir}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="hover:bg-transparent focus-visible:ring-0 flex items-center"
+                >
+                  {t("index.my_account")}
+                  <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                className="text-xs border-black/20"
+                align={dir == "rtl" ? "end" : "start"}
+              >
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <div className="flex gap-2 items-center">
+                      <Image
+                        src={"/imgs/acc_logo.png"}
+                        alt=""
+                        height={100}
+                        width={100}
+                        className="w-8"
+                      />
+                      <div>
+                        <p className="text-xs">SAMA ALROSHA</p>
+                        <p className="text-xs">Sama_Alrosha@gmail.com</p>
+                      </div>
+                    </div>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0 my-2">
+                    <Link href={"/my-balance"} className="w-full">
+                      <div className="flex border w-full p-2 rounded-lg border-black/20 text-xs gap-2 justify-between items-center">
+                        <div className="flex gap-2 items-center">
+                          <Image
+                            src={"/imgs/deyoof-balance.svg"}
+                            alt=""
+                            height={100}
+                            width={100}
+                            className="w-7"
+                          />
+                          <div>
+                            <span>1,000</span>
+                            <span>د.ع</span>
+                          </div>
+                        </div>
+                        <div>{t("index.my_balance")}</div>
+                      </div>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link
+                      href={"/my-profile"}
+                      className="w-full flex gap-2 items-center"
+                    >
+                      <UserCircle />
+                      <div>{t("index.profile")}</div>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link
+                      href={"/my-bookings"}
+                      className="w-full flex gap-2 items-center"
+                    >
+                      <CalendarDays />
+                      <div>{t("index.my_bookings")}</div>
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <LogOut className="rotate-180" />
+                    <div>{t("index.singout")}</div>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button
               variant={"ghost"}
               className={`py-2 h-auto font-normal ${
