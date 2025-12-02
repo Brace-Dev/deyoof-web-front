@@ -1,7 +1,11 @@
+import { Facebook, Instagram, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import LanguageSwitcher from "./language-switcher";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
+  const t = useTranslations();
   return (
     <div className="py-8 bg-(--dark-bg) text-white">
       <div className="flex sm:flex-nowrap flex-wrap gap-4 container">
@@ -84,6 +88,42 @@ export default function Footer() {
             </div>
           </div>
         </div>
+      </div>
+      <hr className="border-white/20 my-6" />
+      <div className="container py-2 flex justify-between items-center flex-wrap gap-4">
+        <div className="flex items-center gap-4">
+          <ul className="flex items-center gap-3">
+            <li>
+              <Link
+                href="https://facebook.com"
+                target="_blank"
+                className="hover:text-blue-400 transition-colors"
+              >
+                <Facebook className="w-5 h-5" />
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="https://instagram.com"
+                target="_blank"
+                className="hover:text-pink-400 transition-colors"
+              >
+                <Instagram className="w-5 h-5" />
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="https://twitter.com"
+                target="_blank"
+                className="hover:text-blue-300 transition-colors"
+              >
+                <Twitter className="w-5 h-5" />
+              </Link>
+            </li>
+          </ul>
+          <LanguageSwitcher />
+        </div>
+        <div className="text-sm">{t("index.copyright")}</div>
       </div>
     </div>
   );
