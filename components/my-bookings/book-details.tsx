@@ -41,8 +41,8 @@ export default function BookDetails() {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <GuestInfoDisplay {...guestData} status={bookingStatus} />
+      <div className="grid md:grid-cols-3 gap-6">
+        <GuestInfoDisplay {...guestData}/>
         <BookingSummary status={bookingStatus} />
       </div>
     </div>

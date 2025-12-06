@@ -72,7 +72,7 @@ export default function ContactInfo() {
   }
 
   return (
-    <div className="col-span-2 rounded-md shadow bg-white">
+    <div className="md:col-span-2 rounded-md shadow bg-white">
       <h3 className="p-4 border-b border-b-black/20 font-semibold text-gray-800">
         {t("index.contact_info")}
       </h3>

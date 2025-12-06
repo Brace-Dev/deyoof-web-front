@@ -3,7 +3,7 @@ import HotelComponent from "@/components/hotel";
 
 export default function Hotel() {
   return (
-    <div className="py-6 space-y-6 container mx-auto">
+    <div className="py-6 space-y-6 container mx-auto sm:px-0 px-4">
       <Breadcrumb
         title="index.search_results"
         links={[

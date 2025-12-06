@@ -22,7 +22,7 @@ export default function CartBar() {
       {/* Cart Bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
         {/* Cart Summary Bar */}
-        <div className="p-4 container mx-auto">
+        <div className="p-4 container mx-auto sm:px-0 px-4">
           <div className="max-w-4xl px-4 ms-auto flex flex-col items-center justify-end gap-4">
             <div className="flex justify-between items-start w-full">
               <div>

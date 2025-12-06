@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { ChevronUp } from "lucide-react";
 import {
   AccommodationType,
@@ -58,6 +58,7 @@ function FilterSection({
   children,
   defaultOpen = true,
 }: FilterSectionProps) {
+  const t = useTranslations();
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
 
   return (
@@ -67,7 +68,7 @@ function FilterSection({
         onClick={() => setIsOpen(!isOpen)}
       >
         <h4 className="font-semibold text-lg text-gray-800 dark:text-gray-100">
-          {title}
+          {t(`index.${title}`)}
         </h4>
         <ChevronUp
           className={`
@@ -86,6 +87,7 @@ function FilterSection({
 }
 
 export default function HotelFilterSidebar() {
+  const t = useTranslations();
   const [priceRange, setPriceRange] = useState<[number, number]>([
     15581, 70000,
   ]);
@@ -149,10 +151,8 @@ export default function HotelFilterSidebar() {
     );
   }, []);
 
-  const t = useTranslations();
-
   return (
-    <div className="max-w-md mx-auto p-4 md:p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl space-y-4 font-[Inter]">
+    <div className=" hidden md:block mx-auto p-4 md:p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl space-y-4 font-[Inter]">
       <div className="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-gray-700">
         <p className="text-sm text-gray-500 dark:text-gray-400 text-end py-1">
           60 {t("index.from")}
@@ -167,12 +167,12 @@ export default function HotelFilterSidebar() {
         </Button>
       </div>
 
-      <FilterSection title={t("index.price")}>
+      <FilterSection title={"price"}>
         <PriceSlider priceRange={priceRange} setPriceRange={setPriceRange} />
       </FilterSection>
 
       {/* Star Rating Section */}
-      <FilterSection title={t("index.rating_stars")}>
+      <FilterSection title={"rating_stars"}>
         <div className="grid gap-3">
           {STAR_RATINGS.map((star) => (
             <div key={star.id} className="flex items-center gap-2">
@@ -193,7 +193,7 @@ export default function HotelFilterSidebar() {
       </FilterSection>
 
       {/* Policy Section */}
-      <FilterSection title={t("index.policy")}>
+      <FilterSection title={".olicy"}>
         <div className="flex items-center gap-2">
           <Checkbox
             id="free-cancellation"
@@ -208,7 +208,7 @@ export default function HotelFilterSidebar() {
       </FilterSection>
 
       {/* Amenities Section */}
-      <FilterSection title={t("index.facilities")}>
+      <FilterSection title={"facilities"}>
         <div className="flex flex-wrap gap-2">
           {AMENITIES.map((amenity) => (
             <Button
@@ -225,7 +225,7 @@ export default function HotelFilterSidebar() {
       </FilterSection>
 
       {/* Accommodation Preferences Section */}
-      <FilterSection title={t("index.accommodation_preferences")}>
+      <FilterSection title={"accommodation_preferences"}>
         <RadioGroup
           value={selectedPreference}
           onValueChange={setSelectedPreference}
@@ -246,7 +246,7 @@ export default function HotelFilterSidebar() {
       </FilterSection>
 
       {/* Accommodation Types Section */}
-      <FilterSection title={t("index.types_of_accommodation")}>
+      <FilterSection title={"types_of_accommodation"}>
         <div className="grid gap-3">
           {ACCOMMODATION_TYPES.map((type) => (
             <div key={type.id} className="flex items-center gap-2">

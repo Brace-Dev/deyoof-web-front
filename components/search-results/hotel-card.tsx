@@ -31,12 +31,9 @@ export default function HotelCard({
   const [isFavorite, setIsFavorite] = useState(false);
   const t = useTranslations();
   return (
-    <div
-      dir="rtl"
-      className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100"
-    >
-      <div className="flex gap-4 p-4">
-        <div className="relative w-64 h-44 shrink-0 rounded-xl overflow-hidden">
+    <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100">
+      <div className="flex lg:flex-row flex-col gap-4 p-4">
+        <div className="relative sm:min-w-64 min-h-52 h-full shrink-0 rounded-xl overflow-hidden">
           <Image src={image} alt={name} fill className="object-cover" />
           <Button
             variant={"ghost"}
@@ -52,9 +49,9 @@ export default function HotelCard({
           </Button>
         </div>
 
-        <div className="flex-1 flex flex-col justify-between py-1">
-          <div>
-            <div className="flex justify-between items-center">
+        <div className="flex-1 flexflex-col gap-2 justify-between py-1">
+          <div className="space-y-2">
+            <div className="flex flex-wrap justify-between items-center">
               <div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
                   <Image
@@ -74,9 +71,10 @@ export default function HotelCard({
                 </div>
               </div>
               <div className="overflow-hidden bg-linear-to-l from-primary to-blue-800 hover:from-primary hover:to-blue-800 rounded-full p-0.5 shadow-md hover:shadow-lg transition-all">
-                <Link 
-                href={"/hotel/hotel-1"}
-                className="bg-green-100 block text-xs text-blue-700 font-semibold px-6 py-2 rounded-full w-full h-full hover:bg-gray-50 transition-colors hover:shadow-none">
+                <Link
+                  href={"/hotel/hotel-1"}
+                  className="bg-green-100 block text-xs text-blue-700 font-semibold px-6 py-2 rounded-full w-full h-full hover:bg-gray-50 transition-colors hover:shadow-none"
+                >
                   {t("index.show_rooms")}
                 </Link>
               </div>
@@ -109,7 +107,7 @@ export default function HotelCard({
               </span>
             </div>
           )}
-          <div className="flex justify-end gap-4 items-center">
+          <div className="flex flex-wrap sm:justify-end gap-4 items-center">
             {originalPrice && originalPrice > discountedPrice && (
               <div className="flex items-center gap-2">
                 <span className="text-md text-gray-400 line-through">

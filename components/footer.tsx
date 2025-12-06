@@ -8,7 +8,7 @@ export default function Footer() {
   const t = useTranslations();
   return (
     <div className="py-8 bg-(--dark-bg) text-white">
-      <div className="flex sm:flex-nowrap flex-wrap gap-4 container">
+      <div className="flex sm:flex-nowrap flex-wrap gap-4 container sm:px-0 px-4">
         <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6 sm:flex-1">
           <div className="space-y-4">
             <Image

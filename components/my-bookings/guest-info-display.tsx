@@ -1,8 +1,6 @@
 import React from "react";
 import { useTranslations } from "next-intl";
-import PaymentForm from "./payment-form";
 
-type BookingStatus = "onrequest" | "accepted";
 
 interface GuestInfoProps {
   firstName: string;
@@ -14,7 +12,6 @@ interface GuestInfoProps {
     familyName: string;
     phoneNumber: string;
   };
-  status?: BookingStatus;
 }
 
 export default function GuestInfoDisplay({
@@ -23,12 +20,11 @@ export default function GuestInfoDisplay({
   phoneNumber,
   email,
   otherPerson,
-  status,
 }: GuestInfoProps) {
   const t = useTranslations();
 
   return (
-    <div className="col-span-2 space-y-4">
+    <div className="md:col-span-2 space-y-4">
       <div className="rounded-md shadow bg-white">
         <h3 className="p-4 border-b border-b-black/20 font-semibold text-gray-800 ">
           {t("index.contact_info")}
@@ -97,12 +93,7 @@ export default function GuestInfoDisplay({
         </div>
       </div>
 
-      {/* Conditional Payment Form */}
-      {status === "accepted" && (
-        <div className="">
-          <PaymentForm />
-        </div>
-      )}
+   
     </div>
   );
 }

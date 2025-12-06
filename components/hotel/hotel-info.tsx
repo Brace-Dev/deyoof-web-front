@@ -25,6 +25,9 @@ import {
   DialogTitle,
   DialogDescription,
 } from "../ui/dialog";
+import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
+import HotelRoom from "./hotel-room";
+import { sampleRooms } from ".";
 
 // Dummy hotel data
 const hotelData = {
@@ -486,6 +489,26 @@ export default function HotelInfo() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <Sheet>
+        <SheetTrigger className="md:hidden text-gray-800 relative w-full">
+          <Button className="bg-blue-800 hover:bg-blue-900 w-full ">
+            {t("show_rooms")}
+          </Button>
+        </SheetTrigger>
+        <SheetContent className="py-10 bg-white w-full! max-w-none min-w-none min-w-screen h-full overflow-y-auto">
+          <div className="space-y-4">
+            <div className="border-b border-b-black/20 pb-2 p-4">
+              <h3 className="text-lg font-bold">{t("available_rooms")}</h3>
+            </div>
+            <div className="p-4 space-y-4 grid gap-4 sm:grid-cols-2">
+              {sampleRooms.map((room) => (
+                <HotelRoom key={room.id} {...room} />
+              ))}
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

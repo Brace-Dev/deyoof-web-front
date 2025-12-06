@@ -1,4 +1,4 @@
-import { useExtracted, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { CustomizedCarousel } from "../customized-carousel";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
@@ -11,7 +11,7 @@ interface DestinationCardProps {
 }
 
 function DestinationCard({ imgSrc, title, hotelsCount }: DestinationCardProps) {
-  const t = useExtracted();
+  const t = useTranslations();
   return (
     // : React.FC<DestinationCardProps> =
     <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
@@ -85,7 +85,7 @@ export default function FamousDestinations() {
         <CustomizedCarousel
           isFade={false}
           items={carouselItems}
-          itemBasisClass=" sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
+          itemBasisClass="sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
           className="max-w-none rtl:flex-row-reverse"
         />
       </div>

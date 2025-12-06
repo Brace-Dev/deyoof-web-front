@@ -4,18 +4,18 @@ import TestimonialCarousel from "./testimonial-carousel";
 export default function Testimonials() {
   const t = useTranslations();
   return (
-    <div className="md:py-10 sm:py-6 py-4 space-y-6">
-      <div className="container mx-auto">
-        <div className=" text-center space-y-4">
-          <h2 className="text-3xl font-bold text-gray-800">
+    <div className="py-8 sm:py-10 md:py-12 lg:py-16 space-y-6 sm:space-y-8 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center space-y-2 sm:space-y-4">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800">
             {t("index.customer_reviews_title")}
           </h2>
-          <p className="text-lg text-gray-500 font-medium">
+          <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto">
             {t("index.customer_reviews_desc")}
           </p>
         </div>
       </div>
-      <div>
+      <div className="mt-6 sm:mt-8 pb-4 sm:pb-6">
         <TestimonialCarousel />
       </div>
     </div>

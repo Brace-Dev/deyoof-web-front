@@ -43,7 +43,7 @@ export default function Header() {
           pathname == "/" ? "absolute top-0 bg-transparent" : "bg-white"
         }`}
       >
-        <div className="w-full container mx-auto flex justify-between items-center">
+        <div className="w-full container mx-auto flex justify-between items-center sm:px-0 px-4">
           <Link href={"/"} className="shrink-0">
             <Image
               src={"/imgs/logo.svg"}
@@ -58,7 +58,8 @@ export default function Header() {
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="hover:bg-transparent focus-visible:ring-0 flex items-center"
+                  className={`hover:bg-transparent focus-visible:ring-0 flex items-center
+                    ${pathname == "/" ? "text-white" : "text-black"}`}
                 >
                   {t("index.my_account")}
                   <ChevronDown />
@@ -156,8 +157,67 @@ export default function Header() {
             <SheetTrigger className="sm:hidden text-gray-800 relative z-50">
               <Menu />
             </SheetTrigger>
-            <SheetContent>
-              <div className="flex flex-col py-12 gap-2 px-4">
+            <SheetContent className="py-14">
+              <div className="px-4 space-y-4">
+                <div>
+                  <div className="flex gap-2 items-center">
+                    <Image
+                      src={"/imgs/acc_logo.png"}
+                      alt=""
+                      height={100}
+                      width={100}
+                      className="w-8"
+                    />
+                    <div>
+                      <p className="text-xs">SAMA ALROSHA</p>
+                      <p className="text-xs">Sama_Alrosha@gmail.com</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="">
+                  <Link href={"/my-balance"} className="w-full">
+                    <div className="flex border w-full p-2 rounded-lg border-black/20 text-xs gap-2 justify-between items-center">
+                      <div className="flex gap-2 items-center">
+                        <Image
+                          src={"/imgs/deyoof-balance.svg"}
+                          alt=""
+                          height={100}
+                          width={100}
+                          className="w-7"
+                        />
+                        <div>
+                          <span>1,000</span>
+                          <span>د.ع</span>
+                        </div>
+                      </div>
+                      <div>{t("index.my_balance")}</div>
+                    </div>
+                  </Link>
+                </div>
+                <div>
+                  <Link
+                    href={"/my-profile"}
+                    className="w-full flex gap-2 items-center"
+                  >
+                    <UserCircle />
+                    <div>{t("index.profile")}</div>
+                  </Link>
+                </div>
+                <div>
+                  <Link
+                    href={"/my-bookings"}
+                    className="w-full flex gap-2 items-center"
+                  >
+                    <CalendarDays />
+                    <div>{t("index.my_bookings")}</div>
+                  </Link>
+                </div>
+                <div className="flex items-center gap-2">
+                  <LogOut className="rotate-180" />
+                  <div>{t("index.singout")}</div>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 px-4 space-y-2">
                 <Button
                   variant={"outline"}
                   className={`py-3 h-auto`}
@@ -167,7 +227,7 @@ export default function Header() {
                 </Button>
                 <Link
                   href={"/register"}
-                  className="py-2 h-auto px-6 bg-primary text-blue-800 rounded-md"
+                  className="py-2 h-auto px-6 text-center bg-primary text-blue-800 rounded-md"
                 >
                   {" "}
                   {t("index.subscription")}

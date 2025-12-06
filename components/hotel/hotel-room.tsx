@@ -65,13 +65,10 @@ export default function HotelRoom({
   };
 
   return (
-    <div
-      dir="rtl"
-      className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300"
-    >
-      <div className="flex gap-4 p-4">
+    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+      <div className="flex lg:flex-row flex-col gap-4 p-4">
         {/* Room Image - Right Side */}
-        <div className="relative w-64 h-auto shrink-0 rounded-xl overflow-hidden">
+        <div className="relative sm:min-w-64 min-h-52 h-full shrink-0 rounded-xl overflow-hidden">
           <Image src={image} alt={title} fill className="object-cover" />
           <Button
             variant="ghost"

@@ -4,7 +4,7 @@ import HotelRoom from "./hotel-room";
 import { useTranslations } from "next-intl";
 
 // Sample room data
-const sampleRooms = [
+export const sampleRooms = [
   {
     id: "p240",
     title: "غرفة قياسية نزاهية مطلع على المدينة",
@@ -60,7 +60,7 @@ export default function HotelComponent() {
         <div className="lg:col-span-1 order-last lg:order-first">
           <HotelInfo />
         </div>
-        <div className=" bg-white rounded-md shadow lg:col-span-3 space-y-4">
+        <div className="md:block hidden bg-white rounded-md shadow lg:col-span-3 space-y-4">
           <div className="border-b border-b-black/20 pb-2 p-4">
             <h3 className="text-lg font-bold">{t("index.available_rooms")}</h3>
           </div>

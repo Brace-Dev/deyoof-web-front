@@ -59,6 +59,7 @@ export function CustomizedCarousel({
   return (
     <Carousel
       opts={{ align: "start" }}
+      dir="rtl"
       className={cn("w-full relative", className)}
     >
       <FadeEffectWrapper items={items} itemBasisClass={itemBasisClass} />
@@ -74,10 +75,10 @@ const FadeEffectWrapper: React.FC<
 
   return (
     // 💡 FIX: Using a <div> instead of <React.Fragment> to ensure a single root DOM node for the content.
-    <div className="relative ps-10">
-      <CarouselContent className="me-10">
+    <div className="relative sm:ps-10 ps-4 pe-4">
+      <CarouselContent className="sm:me-10 me-4">
         {items.map((item) => (
-          <CarouselItem key={item.id} className={cn("pe-4", itemBasisClass)}>
+          <CarouselItem key={item.id} className={cn( itemBasisClass)}>
             <div className="p-1">
               {item.content}
               {/* <Card>

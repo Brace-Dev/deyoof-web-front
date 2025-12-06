@@ -5,7 +5,7 @@ export default function MobileApps() {
   const t = useTranslations();
   return (
     <div className="pt-20">
-      <div className="container mx-auto flex justify-between gap-6 flex-wrap">
+      <div className="container mx-auto flex justify-between gap-6 flex-wrap sm:px-0 px-4">
         <div className="flex gap-8 flex-col max-w-2xl md:pb-0 pb-8">
           <h2 className="text-3xl font-bold text-gray-600 max-w-xl">
             {t("index.mobile_apps_title")}

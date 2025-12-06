@@ -122,8 +122,8 @@ export default function SearchCard() {
   const showFilteredResults = showSuggestions && searchTerm;
 
   return (
-    <div className="bg-white max-h-32 shadow-sm border border-black/20 rounded-lg p-4">
-      <div className="flex flex-wrap lg:flex-nowrap gap-6 items-center h-full">
+    <div className="bg-white shadow-sm border border-black/20 rounded-lg p-4">
+      <div className="flex flex-wrap justify-center sm:justify-normal lg:flex-nowrap sm:gap-6 gap-4 items-center h-full">
         {/* Destination Search */}
         <div
           ref={searchRef}
@@ -260,7 +260,7 @@ export default function SearchCard() {
         {/* Search Button */}
         <Button
           onClick={handleSearch}
-          className="px-6 min-w-28 cursor-pointer w-auto flex gap-2 items-center rounded-full bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
+          className="px-6 sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto flex gap-2 items-center rounded-full bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
         >
           <Search className="w-5 h-5" />
           <span>{t("index.search")}</span>

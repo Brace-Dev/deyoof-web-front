@@ -41,7 +41,7 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
   };
 
   return (
-    <div className="rounded-lg shadow-md bg-white overflow-hidden h-fit">
+    <div className="rounded-lg shadow-md bg-white overflow-hidden h-fit w-full">
       {/* Header */}
       <div className="bg-gray-50 p-4 border-b border-b-black/20">
         <h2 className="text-lg font-bold text-gray-800">
