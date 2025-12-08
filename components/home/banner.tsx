@@ -8,7 +8,7 @@ export default function Banner() {
         alt=""
         width={800}
         height={800}
-        className="w-fit"
+        className="w-full"
       />
     </div>
   );
