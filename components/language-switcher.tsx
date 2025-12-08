@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 const languages = [
-  { code: "en", name: "English" },
+  { code: "ar", name: "العربية" },
   { code: "ar", name: "العربية" },
 ];
 
