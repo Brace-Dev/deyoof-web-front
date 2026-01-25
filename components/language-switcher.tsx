@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 const languages = [
   { code: "ar", name: "العربية" },
-  { code: "ar", name: "العربية" },
+  { code: "en", name: "English" },
 ];
 
 export default function LanguageSwitcher() {

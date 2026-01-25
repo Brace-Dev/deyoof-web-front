@@ -1,10 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { z } from "zod";
+import { useUser } from "@/hooks/useUser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import {
   Form,
   FormControl,
@@ -16,6 +18,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "../ui/button";
 import BookDialog from "./book-dialog";
+import { useCart } from "../cart/cart-context";
+import { useCreateReservation } from "@/hooks/useCreateReservation";
+import type { ReservationData, CreateReservationRequest } from "@/types/reservation";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
@@ -43,21 +48,48 @@ const createFormSchema = (t: (key: string) => string) =>
 
 type ContactFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
-const defaultValues: ContactFormValues = {
-  firstName: "",
-  familyName: "",
-  phoneNumber: "",
-  email: "",
-  bookForAnotherPerson: false,
-  otherPersonFirstName: "",
-  otherPersonFamilyName: "",
-  otherPersonPhone: "",
+// Helper to split full name into first name and family name
+const splitName = (fullName: string) => {
+  const parts = fullName.trim().split(" ");
+  const firstName = parts[0] || "";
+  const familyName = parts.slice(1).join(" ") || "";
+  return { firstName, familyName };
 };
 
 export default function ContactInfo() {
   const t = useTranslations();
   const [bookForAnother, setBookForAnother] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [reservationData, setReservationData] = useState<ReservationData | null>(null);
+
+  const { user } = useUser();
+
+  const {
+    items,
+    hotelId,
+    checkInDate,
+    checkOutDate,
+    nights,
+    clearCart,
+  } = useCart();
+
+  const { createReservation, isLoading } = useCreateReservation();
+
+  // Compute default values based on user data
+  const { firstName: userFirstName, familyName: userFamilyName } = user?.name
+    ? splitName(user.name)
+    : { firstName: "", familyName: "" };
+
+  const defaultValues: ContactFormValues = {
+    firstName: userFirstName,
+    familyName: userFamilyName,
+    phoneNumber: user?.phone || "",
+    email: user?.email || "",
+    bookForAnotherPerson: false,
+    otherPersonFirstName: "",
+    otherPersonFamilyName: "",
+    otherPersonPhone: "",
+  };
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(createFormSchema(t)),
@@ -65,10 +97,60 @@ export default function ContactInfo() {
     mode: "onChange",
   });
 
-  function onSubmit(data: ContactFormValues) {
+  // Reset form when user data hydrates from localStorage
+  useEffect(() => {
+    if (user) {
+      const { firstName, familyName } = user.name
+        ? splitName(user.name)
+        : { firstName: "", familyName: "" };
+      form.reset({
+        ...form.getValues(),
+        firstName,
+        familyName,
+        phoneNumber: user.phone || "",
+        email: user.email || "",
+      });
+    }
+  }, [user, form]);
+
+  async function onSubmit(data: ContactFormValues) {
     console.log("Contact Info Data:", data);
-    // Show success dialog
-    setIsDialogOpen(true);
+
+    // Validate cart has items
+    if (items.length === 0) {
+      toast.error(t("index.error_cart_empty") || "Cart is empty");
+      return;
+    }
+
+    // Validate hotel info exists
+    if (!hotelId || !checkInDate || !checkOutDate) {
+      toast.error(t("index.error_booking_info_missing") || "Booking information is missing");
+      return;
+    }
+
+    // Build the reservation request
+    const reservationRequest: CreateReservationRequest = {
+      hotel_id: hotelId,
+      rooms: items.map((item) => ({
+        id: parseInt(item.id, 10),
+        quantity: item.quantity,
+      })),
+      nights: nights,
+      check_in_date: checkInDate,
+      check_out_date: checkOutDate,
+    };
+
+    // Call the API
+    const result = await createReservation(reservationRequest);
+
+    if (result) {
+      setReservationData(result);
+      setIsDialogOpen(true);
+      // Clear cart after successful booking
+      clearCart();
+    } else {
+      toast.error(t("index.error_reservation_failed") || "Failed to create reservation");
+    }
   }
 
   return (
@@ -273,11 +355,16 @@ export default function ContactInfo() {
 
             {/* buttons */}
             <div className="flex justify-between">
-              <Button className="rounded-full min-w-44 hover:bg-blue-200 bg-blue-200/50 transition-colors border-blue-800 border text-blue-800 h-auto py-3 px-8">
-                {t("index.book_confirmation")}
+              <Button
+                type="submit"
+                disabled={isLoading}
+                className="rounded-full min-w-44 hover:bg-blue-200 bg-blue-200/50 transition-colors border-blue-800 border text-blue-800 h-auto py-3 px-8"
+              >
+                {isLoading ? t("index.loading") : t("index.book_confirmation")}
               </Button>
               <Button
                 variant={"ghost"}
+                type="button"
                 className="rounded-full border-blue-800 border text-blue-800 h-auto py-3 px-8"
               >
                 {t("index.back")}
@@ -291,8 +378,9 @@ export default function ContactInfo() {
       <BookDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        orderNumber="ABC123"
-        totalAmount={320000.0}
+        reservationId={reservationData?.id}
+        orderNumber={reservationData?.name || ""}
+        totalAmount={reservationData?.total_amount || 0}
       />
     </div>
   );

@@ -12,6 +12,14 @@ interface RoomInCart {
   beds: number;
 }
 
+interface BookingInfo {
+  hotelId: number | null;
+  hotelName: string | null;
+  hotelLogo: string | null;
+  checkInDate: string | null;
+  checkOutDate: string | null;
+}
+
 interface CartContextType {
   items: RoomInCart[];
   addRoom: (room: Omit<RoomInCart, "quantity">) => void;
@@ -20,12 +28,37 @@ interface CartContextType {
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
+  // Booking info
+  hotelId: number | null;
+  hotelName: string | null;
+  hotelLogo: string | null;
+  checkInDate: string | null;
+  checkOutDate: string | null;
+  nights: number;
+  setBookingInfo: (info: BookingInfo) => void;
+}
+
+// Helper function to calculate nights between two dates
+function calculateNights(checkIn: string | null, checkOut: string | null): number {
+  if (!checkIn || !checkOut) return 1; // Default to 1 night
+  const startDate = new Date(checkIn);
+  const endDate = new Date(checkOut);
+  const diffTime = endDate.getTime() - startDate.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  return diffDays > 0 ? diffDays : 1;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<RoomInCart[]>([]);
+  const [bookingInfo, setBookingInfoState] = useState<BookingInfo>({
+    hotelId: null,
+    hotelName: null,
+    hotelLogo: null,
+    checkInDate: null,
+    checkOutDate: null,
+  });
 
   const addRoom = useCallback((room: Omit<RoomInCart, "quantity">) => {
     setItems((prevItems) => {
@@ -59,11 +92,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = useCallback(() => {
     setItems([]);
+    setBookingInfoState({
+      hotelId: null,
+      hotelName: null,
+      hotelLogo: null,
+      checkInDate: null,
+      checkOutDate: null,
+    });
+  }, []);
+
+  const setBookingInfo = useCallback((info: BookingInfo) => {
+    setBookingInfoState(info);
   }, []);
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const nights = calculateNights(bookingInfo.checkInDate, bookingInfo.checkOutDate);
   const totalPrice = items.reduce(
-    (sum, item) => sum + item.pricePerNight * item.quantity,
+    (sum, item) => sum + item.pricePerNight * item.quantity * nights,
     0
   );
 
@@ -77,6 +122,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         clearCart,
         totalItems,
         totalPrice,
+        hotelId: bookingInfo.hotelId,
+        hotelName: bookingInfo.hotelName,
+        hotelLogo: bookingInfo.hotelLogo,
+        checkInDate: bookingInfo.checkInDate,
+        checkOutDate: bookingInfo.checkOutDate,
+        nights,
+        setBookingInfo,
       }}
     >
       {children}
@@ -91,4 +143,3 @@ export function useCart() {
   }
   return context;
 }
-

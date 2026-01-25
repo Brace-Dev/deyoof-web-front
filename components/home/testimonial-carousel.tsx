@@ -174,7 +174,7 @@ export function TestimonialCarousel() {
           </div>
 
           {/* Rating */}
-          <div className="flex justify-center mb-4">
+          <div className="flex justify-center mb-4 mt-2">
             {renderRating(activeTestimonial.rating)}
           </div>
 

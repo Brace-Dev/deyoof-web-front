@@ -15,7 +15,7 @@ export default function Testimonials() {
           </p>
         </div>
       </div>
-      <div className="mt-6 sm:mt-8 pb-4 sm:pb-6">
+      <div className="pb-4 sm:pb-6 mt-18">
         <TestimonialCarousel />
       </div>
     </div>

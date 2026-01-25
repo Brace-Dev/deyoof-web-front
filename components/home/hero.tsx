@@ -66,7 +66,7 @@ export default function Hero() {
   const filteredDestinations = destinations.filter(
     (destination) =>
       destination.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      destination.city.toLowerCase().includes(searchTerm.toLowerCase())
+      destination.city.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   // Handle click outside to close suggestions
@@ -108,9 +108,9 @@ export default function Hero() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      console.log("Searching for:", searchValue);
+      // console.log("Searching for:", searchValue);
       Example: router.push(`/search?q=${encodeURIComponent(searchValue)}`);
-      alert(`سيتم البحث عن: ${searchValue}`);
+      // alert(`سيتم البحث عن: ${searchValue}`);
     }
   };
 
@@ -292,7 +292,7 @@ export default function Hero() {
 
           <hr className="border-black/20" />
 
-          <div className="flex flex-wrap md:gap-4 gap-2 items-center">
+          {/* <div className="flex flex-wrap md:gap-4 gap-2 items-center">
             <div className="sm:text-md text-xs">{t("index.common_search")}</div>
             {destinations.slice(0, 3).map((destination, index) => (
               <div
@@ -303,7 +303,7 @@ export default function Hero() {
                 {destination.name}
               </div>
             ))}
-          </div>
+          </div> */}
 
           {/* Search Button */}
           <Button

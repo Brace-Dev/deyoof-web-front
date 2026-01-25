@@ -9,13 +9,21 @@ import { useRouter } from "@/navigation";
 
 export default function CartBar() {
   const navigate = useRouter();
-  const { items, totalItems, totalPrice } = useCart();
+  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate } = useCart();
   const t = useTranslations("index");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
 
-  if (totalItems === 0) {
+  if (totalItems === 0 || !hotelId) {
     return null;
   }
+
+  const buildBookingUrl = () => {
+    const params = new URLSearchParams();
+    params.set('rooms', items.map(item => `${item.id}:${item.quantity}`).join(','));
+    if (checkInDate) params.set('check_in', checkInDate);
+    if (checkOutDate) params.set('check_out', checkOutDate);
+    return `/hotel/${hotelId}/booking?${params.toString()}`;
+  };
 
   return (
     <>
@@ -45,7 +53,7 @@ export default function CartBar() {
               <Button
                 className="bg-blue-800 w-full rounded-sm hover:bg-blue-900 text-white px-6 py-2"
                 onClick={() => {
-                  navigate.push("/hotel/hotel-1/booking");
+                  navigate.push(buildBookingUrl());
                 }}
               >
                 {t("book_now")}

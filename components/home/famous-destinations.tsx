@@ -1,19 +1,20 @@
+"use client";
+
 import { useTranslations } from "next-intl";
 import { CustomizedCarousel } from "../customized-carousel";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "../ui/button";
+import { useDestinations } from "@/hooks";
+import { Skeleton } from "../ui/skeleton";
 
 interface DestinationCardProps {
   imgSrc: string;
   title: string;
-  hotelsCount: number;
 }
 
-function DestinationCard({ imgSrc, title, hotelsCount }: DestinationCardProps) {
-  const t = useTranslations();
+function DestinationCard({ imgSrc, title }: DestinationCardProps) {
   return (
-    // : React.FC<DestinationCardProps> =
     <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
       {/* Image */}
       <div className="relative w-full aspect-4/3 min-h-96 overflow-hidden">
@@ -32,13 +33,6 @@ function DestinationCard({ imgSrc, title, hotelsCount }: DestinationCardProps) {
               <h3 className="text-xl font-bold text-white flex items-center mb-2">
                 {title}
               </h3>
-
-              {/* Hotels Count */}
-              <div className="text-sm text-white flex items-center">
-                {hotelsCount}
-
-                {hotelsCount === 1 ? t("index.hotels") : t("index.hotel")}
-              </div>
             </div>
             <Button
               variant={"ghost"}
@@ -53,27 +47,31 @@ function DestinationCard({ imgSrc, title, hotelsCount }: DestinationCardProps) {
     </div>
   );
 }
+
+function DestinationCardSkeleton() {
+  return (
+    <div className="rounded-xl shadow-lg bg-white h-full w-full overflow-hidden">
+      <div className="relative w-full aspect-4/3 min-h-96">
+        <Skeleton className="absolute inset-0 rounded-none" />
+      </div>
+    </div>
+  );
+}
+
 export default function FamousDestinations() {
   const t = useTranslations();
+  const { destinations, isLoading } = useDestinations();
 
-  const rawData = [
-    { id: 1, title: "بغداد", hotels: 124, img: "/imgs/hotel.png" },
-    { id: 2, title: "بغداد", hotels: 98, img: "/imgs/hotel.png" },
-    { id: 3, title: "بغداد", hotels: 155, img: "/imgs/hotel.png" },
-    { id: 4, title: "بغداد", hotels: 72, img: "/imgs/hotel.png" },
-    { id: 5, title: "بغداد", hotels: 110, img: "/imgs/hotel.png" },
-    { id: 6, title: "بغداد", hotels: 65, img: "/imgs/hotel.png" },
-  ];
-
-  const carouselItems = rawData.map((item) => ({
-    id: item.id,
+  const carouselItems = destinations.map((destination) => ({
+    id: destination.id,
     content: (
-      <DestinationCard
-        imgSrc={item.img}
-        title={item.title}
-        hotelsCount={item.hotels}
-      />
+      <DestinationCard imgSrc="/imgs/hotel.png" title={destination.name} />
     ),
+  }));
+
+  const skeletonItems = Array.from({ length: 5 }, (_, i) => ({
+    id: i + 1,
+    content: <DestinationCardSkeleton />,
   }));
 
   return (
@@ -84,7 +82,7 @@ export default function FamousDestinations() {
       <div className="overflow-x-hidden py-8">
         <CustomizedCarousel
           isFade={false}
-          items={carouselItems}
+          items={isLoading ? skeletonItems : carouselItems}
           itemBasisClass="sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
           className="max-w-none rtl:flex-row-reverse"
         />

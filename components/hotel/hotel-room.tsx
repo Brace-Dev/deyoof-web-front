@@ -1,66 +1,119 @@
-"use client";
-import React, { useState } from "react";
+// "use client";
+// import React, { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Heart, Users, Bed, Check, X, Plus, Minus } from "lucide-react";
+import {
+  // Heart,
+  Users,
+  Bed,
+  Check,
+  X,
+  Plus,
+  Minus,
+} from "lucide-react";
 import { Button } from "../ui/button";
 import { useCart } from "../cart/cart-context";
+import type { RoomInfo } from "@/types/hotel";
 
-interface Amenity {
-  name: string;
-  available: boolean;
+interface HotelInfoProp {
+  hotelId: number;
+  hotelName: string;
+  hotelLogo: string;
 }
 
-interface HotelRoomProps {
-  id: string;
-  title: string;
-  adults: number;
-  children: number;
-  beds: number;
-  cribBed: number;
-  amenities: Amenity[];
-  pricePerNight: number;
-  image: string;
+interface HotelRoomProps extends RoomInfo {
+  hotelInfo?: HotelInfoProp | null;
+}
+
+// Helper function to get default check-in date (today)
+function getDefaultCheckInDate(): string {
+  const today = new Date();
+  return today.toISOString().split("T")[0];
+}
+
+// Helper function to get default check-out date (tomorrow)
+function getDefaultCheckOutDate(checkIn: string): string {
+  const checkInDate = new Date(checkIn);
+  checkInDate.setDate(checkInDate.getDate() + 1);
+  return checkInDate.toISOString().split("T")[0];
 }
 
 export default function HotelRoom({
   id,
-  title,
-  adults,
-  children,
-  beds,
-  cribBed,
-  amenities,
-  pricePerNight,
-  image,
+  name,
+  adults_capacity,
+  children_capacity,
+  room_size,
+  base_price_per_night,
+  images,
+  facilities,
+  hotelInfo,
 }: HotelRoomProps) {
-  const [isFavorite, setIsFavorite] = useState(false);
-  const { items, addRoom, updateQuantity } = useCart();
+  // Derived values for display
+  const title = name;
+  const adults = adults_capacity;
+  const children = children_capacity;
+  const pricePerNight = base_price_per_night;
+  const image = images?.[0]?.image_url || "/imgs/hotel.png";
+  // Convert facilities to amenities format for display
+  const amenities =
+    facilities?.map((f) => ({
+      name: f.name,
+      available: f.quantity > 0,
+    })) || [];
+  // const [isFavorite, setIsFavorite] = useState(false);
+  const {
+    items,
+    addRoom,
+    updateQuantity,
+    hotelId: cartHotelId,
+    setBookingInfo,
+  } = useCart();
   const t = useTranslations("index");
 
+  // Convert id to string for cart compatibility
+  const roomId = String(id);
+
   // Get current quantity from cart
-  const cartItem = items.find((item) => item.id === id);
+  const cartItem = items.find((item) => item.id === roomId);
   const roomCount = cartItem?.quantity || 0;
 
   const handleIncrement = () => {
+    // Set booking info if this is the first room being added and hotel info is available
+    if (items.length === 0 && hotelInfo && !cartHotelId) {
+      // Get dates from URL params if available, or use defaults
+      const urlParams = new URLSearchParams(window.location.search);
+      const checkIn = urlParams.get("check_in") || getDefaultCheckInDate();
+      const checkOut =
+        urlParams.get("check_out") || getDefaultCheckOutDate(checkIn);
+
+      setBookingInfo({
+        hotelId: hotelInfo.hotelId,
+        hotelName: hotelInfo.hotelName,
+        hotelLogo: hotelInfo.hotelLogo,
+        checkInDate: checkIn,
+        checkOutDate: checkOut,
+      });
+    }
+
     if (roomCount === 0) {
       addRoom({
-        id,
+        id: roomId,
         title,
         pricePerNight,
         image,
         adults,
         children,
-        beds,
+        beds: 1, // Default bed count as it's not in API response
       });
     } else {
-      updateQuantity(id, roomCount + 1);
+      updateQuantity(roomId, roomCount + 1);
     }
   };
 
   const handleDecrement = () => {
     if (roomCount > 0) {
-      updateQuantity(id, roomCount - 1);
+      updateQuantity(roomId, roomCount - 1);
     }
   };
 
@@ -70,7 +123,7 @@ export default function HotelRoom({
         {/* Room Image - Right Side */}
         <div className="relative sm:min-w-64 min-h-52 h-full shrink-0 rounded-xl overflow-hidden">
           <Image src={image} alt={title} fill className="object-cover" />
-          <Button
+          {/* <Button
             variant="ghost"
             onClick={() => setIsFavorite(!isFavorite)}
             className="absolute top-3 left-3 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center p-0"
@@ -81,7 +134,7 @@ export default function HotelRoom({
                 isFavorite ? "fill-red-500 text-red-500" : "text-gray-600"
               }`}
             />
-          </Button>
+          </Button> */}
         </div>
 
         {/* Room Details - Left Side */}
@@ -104,12 +157,14 @@ export default function HotelRoom({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-gray-700">
-                <Bed className="w-5 h-5" />
-                <span className="text-sm">
-                  {beds} {t("bed")}, {cribBed} {t("crib_bed")}
-                </span>
-              </div>
+              {room_size > 0 && (
+                <div className="flex items-center gap-2 text-gray-700">
+                  <Bed className="w-5 h-5" />
+                  <span className="text-sm">
+                    {room_size} {t("sqm")}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Amenities */}
@@ -126,7 +181,7 @@ export default function HotelRoom({
                       amenity.available ? "text-gray-900" : "text-gray-500"
                     }
                   >
-                    {t(amenity.name)}
+                    {amenity.name}
                   </span>
                 </div>
               ))}

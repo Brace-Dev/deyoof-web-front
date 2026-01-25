@@ -7,6 +7,8 @@ import { getLocale, getMessages } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { Toaster } from "sonner";
+import { QueryProvider } from "@/lib/query-provider";
 
 const cairo = Cairo({
   variable: "--font-cairo-sans",
@@ -35,14 +37,17 @@ export default async function RootLayout({
       <head>
         <title>ضيوف العراق</title>
         <link rel="icon" href="/favicon.ico" />
-      </head>{" "}
+      </head>
       <body className={`${cairo.variable} antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <main className="min-h-screen flex flex-col bg-background">
-            <Header />
-            <div className="flex-1">{children}</div>
-            <Footer />
-          </main>
+          <QueryProvider>
+            <main className="min-h-screen flex flex-col bg-background">
+              <Header />
+              <div className="flex-1">{children}</div>
+              <Footer />
+              <Toaster />
+            </main>
+          </QueryProvider>
         </NextIntlClientProvider>
       </body>
     </html>

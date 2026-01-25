@@ -1,44 +1,54 @@
+"use client";
+
 import React from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import BookingDetailsCard from "./booking-details-card";
+import { useCart } from "../cart/cart-context";
+import type { ReservationDetails } from "@/types/reservation";
 
 type BookingStatus = "onrequest" | "accepted";
 
-interface BookingSummaryProps {
-  status?: BookingStatus;
+// Helper function to format date for display
+function formatDate(dateString: string | null, locale: string): string {
+  if (!dateString) return "";
+  const date = new Date(dateString);
+  return date.toLocaleDateString(locale === "ar" ? "ar-IQ" : "en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
-export default function BookingSummary({ status }: BookingSummaryProps = {}) {
+// Props for the presentational component
+interface BookingSummaryContentProps {
+  status?: BookingStatus;
+  hotelName?: string | null;
+  hotelLogo?: string | null;
+  checkInDate: string | null;
+  nights: number;
+  totalPrice: number;
+  items: { title: string; quantity: number; pricePerNight: number }[];
+}
+
+// Pure presentational component - no data hooks
+function BookingSummaryContent({
+  status,
+  hotelName,
+  hotelLogo,
+  checkInDate,
+  nights,
+  totalPrice,
+  items,
+}: BookingSummaryContentProps) {
   const t = useTranslations();
 
-  // Mock data - replace with actual props/data
-  const bookingData = {
-    hotelName: "فندق روتانا إربيل",
-    hotelLogo: "/imgs/hotel-logo.png",
-    rooms: [
-      {
-        name: "غرفة قياسية مطلة على المدينة",
-        quantity: 1,
-        price: 7240,
-      },
-      {
-        name: "غرفة مزدوجة مطلة على المدينة",
-        quantity: 1,
-        price: 7240,
-      },
-    ],
-    checkIn: {
-      date: "20 أغسطس، 2025",
-      time: "الساعة 11 صباحا",
-    },
-    duration: {
-      days: 4,
-      nights: 3,
-    },
-    total: 320000.0,
-  };
+  // Compute days from nights (days = nights + 1)
+  const days = nights + 1;
+
+  // Format check-in date for display
+  const checkInFormatted = formatDate(checkInDate, "ar");
 
   return (
     <div className="rounded-lg shadow-md bg-white overflow-hidden h-fit w-full">
@@ -54,15 +64,15 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-md flex items-center justify-center shrink-0">
             <Image
-              src={bookingData.hotelLogo}
-              alt={bookingData.hotelName}
+              src={hotelLogo || "/imgs/hotel-logo.png"}
+              alt={hotelName || t("index.hotel")}
               width={48}
               height={48}
               className="rounded-md object-contain"
             />
           </div>
           <h3 className="font-semibold text-gray-800">
-            {bookingData.hotelName}
+            {hotelName || t("index.hotel")}
           </h3>
         </div>
       </div>
@@ -76,21 +86,27 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
       ) : (
         <>
           <div className="p-4 border-b border-t border-t-black/20 border-b-black/20 space-y-3">
-            {bookingData.rooms.map((room, index) => (
-              <div key={index} className="space-y-1">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1 flex justify-between">
-                    <div className="text-sm font-medium text-gray-800">
-                      {room.name}
+            {items.length > 0 ? (
+              items.map((room, index) => (
+                <div key={index} className="space-y-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex-1 flex justify-between">
+                      <div className="text-sm font-medium text-gray-800">
+                        {room.title}
+                      </div>
+                      <span>{room.quantity} x</span>
                     </div>
-                    <span>{room.quantity} x</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-gray-500">
+                    <span>{(room.pricePerNight * room.quantity).toLocaleString()} IQD</span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs text-gray-500">
-                  <span>{room.price.toLocaleString()} م</span>
-                </div>
-              </div>
-            ))}
+              ))
+            ) : (
+              <p className="text-sm text-gray-500 text-center py-2">
+                {t("index.no_rooms_selected")}
+              </p>
+            )}
           </div>
           <div className="p-4 border-b border-b-black/20 space-y-3">
             <h4 className="text-sm font-semibold text-gray-800">
@@ -105,7 +121,7 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
                   {t("index.time_arrival")}
                 </div>
                 <div className="text-xs text-gray-600">
-                  {bookingData.checkIn.date} - {bookingData.checkIn.time}
+                  {checkInFormatted || "-"}
                 </div>
               </div>
             </div>
@@ -118,8 +134,7 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
                   {t("index.duration")}
                 </div>
                 <div className="text-xs text-gray-600">
-                  {bookingData.duration.days} أيام -{" "}
-                  {bookingData.duration.nights} ليالي
+                  {days} {t("index.days")} - {nights} {t("index.nights")}
                 </div>
               </div>
             </div>
@@ -135,7 +150,7 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
           </span>
           <span className="text-xl font-bold text-blue-800">
             IQD{" "}
-            {bookingData.total.toLocaleString("en-US", {
+            {totalPrice.toLocaleString("en-US", {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
             })}
@@ -144,4 +159,51 @@ export default function BookingSummary({ status }: BookingSummaryProps = {}) {
       </div>
     </div>
   );
+}
+
+// Wrapper that uses cart data - calls useCart unconditionally
+function BookingSummaryWithCart({ status }: { status?: BookingStatus }) {
+  const { items, hotelName, hotelLogo, checkInDate, nights, totalPrice } = useCart();
+
+  return (
+    <BookingSummaryContent
+      status={status}
+      hotelName={hotelName}
+      hotelLogo={hotelLogo}
+      checkInDate={checkInDate}
+      nights={nights}
+      totalPrice={totalPrice}
+      items={items}
+    />
+  );
+}
+
+// Main export - decides which version to use based on props
+interface BookingSummaryProps {
+  status?: BookingStatus;
+  reservation?: ReservationDetails;
+}
+
+export default function BookingSummary({ status, reservation }: BookingSummaryProps) {
+  // If reservation is provided, use it directly (no cart needed)
+  if (reservation) {
+    return (
+      <BookingSummaryContent
+        status={status}
+        hotelName={reservation.hotel_name}
+        hotelLogo="/imgs/hotel-logo.png"
+        checkInDate={reservation.check_in_date}
+        nights={reservation.nights}
+        totalPrice={reservation.amount}
+        items={reservation.rooms.map((r) => ({
+          title: r.name,
+          quantity: r.quantity,
+          pricePerNight: r.price_per_night,
+        }))}
+      />
+    );
+  }
+
+  // Otherwise use cart data wrapper
+  return <BookingSummaryWithCart status={status} />;
 }

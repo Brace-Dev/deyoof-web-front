@@ -1,73 +1,69 @@
+"use client";
+
 import React from "react";
 import HotelInfo from "./hotel-info";
 import HotelRoom from "./hotel-room";
 import { useTranslations } from "next-intl";
+import { useHotel } from "@/hooks";
+import { Loader2 } from "lucide-react";
+import { Button } from "../ui/button";
 
-// Sample room data
-export const sampleRooms = [
-  {
-    id: "p240",
-    title: "غرفة قياسية نزاهية مطلع على المدينة",
-    adults: 2,
-    children: 1,
-    beds: 2,
-    cribBed: 1,
-    amenities: [
-      { name: "free_breakfast", available: true },
-      { name: "non_refundable", available: false },
-      { name: "free_wifi", available: true },
-    ],
-    pricePerNight: 320000,
-    image: "/imgs/hotel.png",
-  },
-  {
-    id: "p241",
-    title: "غرفة ديلوكس مطلع على البحر",
-    adults: 3,
-    children: 2,
-    beds: 3,
-    cribBed: 1,
-    amenities: [
-      { name: "free_breakfast", available: true },
-      { name: "non_refundable", available: true },
-      { name: "free_wifi", available: true },
-    ],
-    pricePerNight: 450000,
-    image: "/imgs/hotel.png",
-  },
-  {
-    id: "p242",
-    title: "جناح عائلي فاخر",
-    adults: 4,
-    children: 2,
-    beds: 4,
-    cribBed: 2,
-    amenities: [
-      { name: "free_breakfast", available: true },
-      { name: "non_refundable", available: false },
-      { name: "free_wifi", available: true },
-    ],
-    pricePerNight: 580000,
-    image: "/imgs/hotel.png",
-  },
-];
+interface HotelComponentProps {
+  hotelId: number;
+}
 
-export default function HotelComponent() {
+export default function HotelComponent({ hotelId }: HotelComponentProps) {
   const t = useTranslations();
+  const { hotel, rooms, isLoading, error, refetch } = useHotel(hotelId);
+
+  // Extract hotel info for passing to room components
+  const hotelInfo = hotel
+    ? {
+        hotelId: hotel.id,
+        hotelName: hotel.name,
+        hotelLogo: hotel.logo_url || "/imgs/hotel-logo.png",
+      }
+    : null;
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
+        <p className="text-red-600">{error}</p>
+        <Button onClick={refetch} variant="outline">
+          {t("index.try_again")}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
         <div className="lg:col-span-1 order-last lg:order-first">
-          <HotelInfo />
+          <HotelInfo hotel={hotel} rooms={rooms} hotelInfo={hotelInfo} />
         </div>
         <div className="md:block hidden bg-white rounded-md shadow lg:col-span-3 space-y-4">
           <div className="border-b border-b-black/20 pb-2 p-4">
             <h3 className="text-lg font-bold">{t("index.available_rooms")}</h3>
           </div>
           <div className="p-4 space-y-4">
-            {sampleRooms.map((room) => (
-              <HotelRoom key={room.id} {...room} />
-            ))}
+            {rooms.length > 0 ? (
+              rooms.map((room) => (
+                <HotelRoom key={room.id} {...room} hotelInfo={hotelInfo} />
+              ))
+            ) : (
+              <p className="text-gray-500 text-center py-8">
+                {t("index.no_rooms_available")}
+              </p>
+            )}
           </div>
         </div>
       </div>

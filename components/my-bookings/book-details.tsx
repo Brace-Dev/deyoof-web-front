@@ -1,28 +1,59 @@
+"use client";
+
 import { useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
 import GuestInfoDisplay from "./guest-info-display";
 import BookingSummary from "../booking/booking-summary";
-import { Pencil, Trash2 } from "lucide-react";
-import Link from "next/link";
+// import { Pencil, Trash2 } from "lucide-react";
+// import Link from "next/link";
+import { getReservation } from "../booking/api";
+import { queryKeys } from "@/lib/query-keys";
 
 type BookingStatus = "onrequest" | "accepted";
 
-export default function BookDetails() {
+interface BookDetailsProps {
+  id: string;
+}
+
+export default function BookDetails({ id }: BookDetailsProps) {
   const t = useTranslations();
 
-  // Mock data - replace with actual booking data from API/props
-  const bookingStatus: BookingStatus = "accepted"; // Change to "onrequest" to test different view
+  const { data, isLoading, isError } = useQuery({
+    queryKey: queryKeys.reservation(id),
+    queryFn: () => getReservation(id),
+    enabled: !!id,
+  });
 
-  const guestData = {
-    firstName: "أحمد",
-    familyName: "عثمان",
-    phoneNumber: "+456 6582 58520",
-    email: "Omarroaman@info.com",
-    otherPerson: {
-      firstName: "حجر",
-      familyName: "شخص آخر",
-      phoneNumber: "+456 6582 58520",
-    },
-  };
+  const reservation = data?.data?.reservation;
+
+  // Map API state to component status
+  const bookingStatus: BookingStatus = reservation?.state === "accepted" ? "accepted" : "onrequest";
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="animate-pulse">
+          <div className="h-8 bg-gray-200 rounded w-1/3 mb-4"></div>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="md:col-span-2 h-64 bg-gray-200 rounded"></div>
+            <div className="h-64 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (isError || !reservation) {
+    return (
+      <div className="space-y-6">
+        <div className="text-center py-8 text-gray-500">
+          {t("index.error_loading_booking")}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -30,20 +61,25 @@ export default function BookDetails() {
         <div className="flex items-center gap-4">
           <h2 className="text-xl font-bold">{t("index.booking_details")}</h2>
           <div className="bg-blue-100 text-blue-500 p-2 rounded text-xs">
-            {t("index.onrequest")}
+            {t(`index.${reservation.state}`)}
           </div>
         </div>
         <div className="flex gap-4 items-center">
-          <Trash2 className="size-5" />
-          <Link href={"/my-bookings/book/edit"}>
+          {/* <Trash2 className="size-5" /> */}
+          {/* <Link href={`/my-bookings/${id}/edit`}>
             <Pencil className="size-5" />
-          </Link>
+          </Link> */}
         </div>
       </div>
 
       <div className="grid md:grid-cols-3 gap-6">
-        <GuestInfoDisplay {...guestData}/>
-        <BookingSummary status={bookingStatus} />
+        <GuestInfoDisplay
+          firstName={reservation.company_user}
+          familyName=""
+          phoneNumber={reservation.phone}
+          email={reservation.email}
+        />
+        <BookingSummary status={bookingStatus} reservation={reservation} />
       </div>
     </div>
   );

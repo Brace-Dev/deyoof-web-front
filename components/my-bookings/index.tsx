@@ -1,52 +1,22 @@
 "use client";
 
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { DataTable } from "./table";
-import { getColumns, Booking } from "./table/columns";
+import { getColumns } from "./table/columns";
+import { useReservations } from "@/hooks";
 
 export default function MyBookings() {
   const t = useTranslations();
-  const columns = getColumns(t);
+  const columns = useMemo(() => getColumns(t), [t]);
 
-  // Sample data - replace with actual API data
-  const bookings: Booking[] = [
-    {
-      id: "1",
-      bookingType: "غرفة سوبريور جوينر 1 ( X1 )",
-      hotelName: "فندق فينا الرياض",
-      travelerName: "Karim Mostafa",
-      bookingReference: "#FDUIH16",
-      amount: 300000.0,
-      currency: "IQD",
-      date: "27 Aug 2026",
-      time: "6:18 PM",
-      status: "pending",
-    },
-    {
-      id: "2",
-      bookingType: "غرفة سوبريور جوينر 1 ( X1 )",
-      hotelName: "فندق فينا الرياض",
-      travelerName: "Omar Khaled",
-      bookingReference: "#FDUIH16",
-      amount: 300000.0,
-      currency: "IQD",
-      date: "27 Aug 2026",
-      time: "6:18 PM",
-      status: "accepted",
-    },
-    {
-      id: "3",
-      bookingType: "غرفة سوبريور جوينر 1 ( X1 )",
-      hotelName: "فندق فينا الرياض",
-      travelerName: "Haitham Badran",
-      bookingReference: "#FDUIH16",
-      amount: 300000.0,
-      currency: "IQD",
-      date: "27 Aug 2026",
-      time: "12:18 PM",
-      status: "accepted",
-    },
-  ];
+  // Use reservations hook
+  const {
+    reservations,
+    isLoading,
+    pagination,
+    setPage,
+  } = useReservations();
 
   return (
     <>
@@ -56,7 +26,13 @@ export default function MyBookings() {
         </h2>
       </div>
       <div className="grid grid-cols-1">
-        <DataTable columns={columns} data={bookings} />
+        <DataTable
+          columns={columns}
+          data={reservations}
+          pagination={pagination}
+          onPageChange={setPage}
+          isLoading={isLoading}
+        />
       </div>
     </>
   );

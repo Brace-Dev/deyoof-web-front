@@ -20,6 +20,7 @@ import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useAuth } from "@/hooks";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
@@ -38,17 +39,21 @@ const defaultValues: LoginFormValues = {
   password: "",
 };
 
-export function LoginForm({ setType }: AuthFormProps) {
+export function LoginForm({ setType, onSuccess }: AuthFormProps) {
   const t = useTranslations();
+  const { login, isLoading, error, clearError } = useAuth();
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });
 
-  function onSubmit(data: LoginFormValues) {
-    console.log("بيانات تسجيل الدخول:", data);
-    alert("تم إرسال البيانات بنجاح. تحقق من وحدة التحكم (Console).");
+  async function onSubmit(data: LoginFormValues) {
+    clearError();
+    const result = await login(data.email, data.password);
+    if (result.success) {
+      onSuccess?.();
+    }
   }
 
   return (
@@ -124,14 +129,19 @@ export function LoginForm({ setType }: AuthFormProps) {
           </Button>
         </div>
 
+        {/* Error display */}
+        {error && (
+          <div className="text-red-500 text-sm text-center bg-red-50 p-2 rounded border border-red-200">
+            {error}
+          </div>
+        )}
+
         <Button
           type="submit"
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
-          disabled={form.formState.isSubmitting}
+          disabled={isLoading}
         >
-          {form.formState.isSubmitting
-            ? "جاري تسجيل الدخول..."
-            : "تسجيل الدخول"}
+          {isLoading ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
         </Button>
 
         <div className="text-center mt-6 text-sm">

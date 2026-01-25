@@ -15,6 +15,7 @@ import {
 interface BookDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  reservationId?: number;
   orderNumber?: string;
   totalAmount?: number;
 }
@@ -22,15 +23,21 @@ interface BookDialogProps {
 export default function BookDialog({
   open,
   onOpenChange,
-  orderNumber = "ABC123",
-  totalAmount = 300000.0,
+  reservationId,
+  orderNumber = "",
+  totalAmount = 0,
 }: BookDialogProps) {
   const t = useTranslations();
   const router = useRouter();
 
   const handleViewDetails = () => {
     onOpenChange(false);
-    router.push("/my-bookings/book");
+    // Navigate to booking details with reservationId if available
+    if (reservationId) {
+      router.push(`/my-bookings/${reservationId}`);
+    } else {
+      router.push("/my-bookings");
+    }
   };
 
   const handleReturnHome = () => {
@@ -56,7 +63,7 @@ export default function BookDialog({
           {/* Title */}
           <DialogHeader className="text-center">
             <DialogTitle className="text-2xl font-bold text-green-600">
-              {t("index.payment_success")}
+              {t("index.booking_success")}
             </DialogTitle>
           </DialogHeader>
 

@@ -14,38 +14,30 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Lock,
-  Eye,
-  User,
-  Pen,
-} from "lucide-react";
+// import { Checkbox } from "@/components/ui/checkbox";
+import { Lock, Eye, User, Pen } from "lucide-react";
 import AuthDialog from "./auth-dialog";
 import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
-
-const usernameRegex = /^[a-zA-Z.]+$/;
+import { useAuth, useUser } from "@/hooks";
+import { RegisterOTPForm } from "./register-otp-form";
 
 const createFormSchema = (t: (key: string) => string) =>
   z
     .object({
-      companyName: z.string().min(1, {
-        message: t("index.error_company_name_required"),
+      name: z.string().min(1, {
+        message: t("index.error_name_required"),
       }),
-      licenseNumber: z.string().optional(),
-      username: z
-        .string()
-        .min(3, {
-          message: t("index.error_username_min"),
-        })
-        .regex(usernameRegex, {
-          message: t("index.error_username_format"),
-        }),
+      first_name: z.string().min(1, {
+        message: t("index.error_first_name_required"),
+      }),
+      last_name: z.string().min(1, {
+        message: t("index.error_last_name_required"),
+      }),
       email: z.string().email({
         message: t("index.error_email_invalid"),
       }),
-      phoneNumber: z.string().regex(/^\+?[0-9\s-]{10,20}$/, {
+      phone: z.string().regex(/^\+?[0-9\s-]{10,20}$/, {
         message: t("index.error_phone_invalid"),
       }),
       password: z.string().min(6, {
@@ -53,9 +45,6 @@ const createFormSchema = (t: (key: string) => string) =>
       }),
       confirmPassword: z.string().min(6, {
         message: t("index.error_confirm_password_required"),
-      }),
-      agreeTerms: z.boolean().refine((val) => val === true, {
-        message: t("index.error_terms_required"),
       }),
     })
     .refine((data) => data.password === data.confirmPassword, {
@@ -66,34 +55,55 @@ const createFormSchema = (t: (key: string) => string) =>
 type RegisterFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: RegisterFormValues = {
-  companyName: "",
-  licenseNumber: "",
-  username: "",
+  name: "",
+  first_name: "",
+  last_name: "",
   email: "",
-  phoneNumber: "",
+  phone: "",
   password: "",
   confirmPassword: "",
-  agreeTerms: false, // Add this with initial value false
 };
 
 export function RegisterForm() {
   const t = useTranslations();
   const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
+  const [showOTP, setShowOTP] = useState(false);
+  const { register, isLoading } = useAuth();
+  const { hasPendingVerification } = useUser();
+
   const handleLoginClick = useCallback(() => {
-    // Example: Pass the LoginForm component and set the title
-    // setAuthComponent(<LoginForm />);
     setIsAuthDialogOpen(true);
   }, []);
+
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });
 
-  function onSubmit(data: RegisterFormValues) {
-    // Exclude confirmPassword and agreeTerms before submission if needed
-    console.log("بيانات التسجيل:", data);
-    alert("تم إرسال بيانات التسجيل بنجاح. تحقق من وحدة التحكم (Console).");
+  async function onSubmit(data: RegisterFormValues) {
+    const result = await register({
+      name: data.name,
+      first_name: data.first_name,
+      last_name: data.last_name,
+      email: data.email,
+      phone: data.phone,
+      password: data.password,
+    });
+
+    if (result.success) {
+      setShowOTP(true);
+    }
+  }
+
+  // Show OTP form after successful registration
+  if (showOTP || hasPendingVerification) {
+    return (
+      <RegisterOTPForm
+        onBack={() => setShowOTP(false)}
+        onSuccess={() => setIsAuthDialogOpen(true)}
+      />
+    );
   }
 
   // Helper state for toggling password visibility
@@ -115,20 +125,43 @@ export function RegisterForm() {
             </div>
           </div>
 
-          {/* Company Name and License Number fields on one line */}
+          {/* Name field */}
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem className="space-y-2">
+                <FormLabel className="font-medium text-gray-700">
+                  الاسم
+                </FormLabel>
+                <div className="relative">
+                  <FormControl>
+                    <Input
+                      placeholder="الاسم"
+                      className="w-full ps-3 border-gray-300 rounded-lg h-12"
+                      {...field}
+                    />
+                  </FormControl>
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          {/* First Name and Last Name fields on one line */}
           <div className="grid grid-cols-2 gap-4">
             <FormField
               control={form.control}
-              name="companyName"
+              name="first_name"
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="font-medium text-gray-700">
-                    اسم الشركة
+                    الاسم الأول
                   </FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="اسم الشركة"
+                        placeholder="الاسم الأول"
                         className="w-full ps-3 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -140,16 +173,16 @@ export function RegisterForm() {
             />
             <FormField
               control={form.control}
-              name="licenseNumber"
+              name="last_name"
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="font-medium text-gray-700">
-                    رقم الإجازة
+                    الاسم الأخير
                   </FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="رقم الإجازة"
+                        placeholder="الاسم الأخير"
                         className="w-full ps-3 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -160,32 +193,6 @@ export function RegisterForm() {
               )}
             />
           </div>
-
-          {/* Username field */}
-          <FormField
-            control={form.control}
-            name="username"
-            render={({ field }) => (
-              <FormItem className="space-y-2">
-                <FormLabel className="font-medium text-gray-700">
-                  اسم المستخدم
-                </FormLabel>
-                <div className="relative">
-                  <FormControl>
-                    <Input
-                      placeholder="اسم المستخدم"
-                      className="w-full ps-3 border-gray-300 rounded-lg h-12"
-                      {...field}
-                    />
-                  </FormControl>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">
-                  يسمح فقط بالحروف ورمز النقطة (.), ممنوعاً بمسافة.
-                </p>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
 
           {/* Email field */}
           <FormField
@@ -213,7 +220,7 @@ export function RegisterForm() {
           {/* Phone Number field */}
           <FormField
             control={form.control}
-            name="phoneNumber"
+            name="phone"
             render={({ field }) => (
               <FormItem className="space-y-2">
                 <FormLabel className="font-medium text-gray-700">
@@ -285,8 +292,8 @@ export function RegisterForm() {
             />
           </div>
 
-          {/* Terms and Conditions Checkbox */}
-          <FormField
+          {/* Terms and Conditions Checkbox - Commented out for now */}
+          {/* <FormField
             control={form.control}
             name="agreeTerms"
             render={({ field }) => (
@@ -305,17 +312,15 @@ export function RegisterForm() {
                 <FormMessage />
               </FormItem>
             )}
-          />
+          /> */}
 
           {/* Submit Button */}
           <Button
             type="submit"
             className="w-full bg-teal-500 hover:bg-teal-600 h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
-            disabled={form.formState.isSubmitting}
+            disabled={isLoading}
           >
-            {form.formState.isSubmitting
-              ? "جاري إرسال رمز التحقق..."
-              : "إرسال رمز التحقق"}
+            {isLoading ? "جاري إرسال رمز التحقق..." : "إرسال رمز التحقق"}
           </Button>
         </form>
       </Form>

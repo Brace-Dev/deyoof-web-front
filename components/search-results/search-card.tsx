@@ -1,27 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { Search, X, MapPin } from "lucide-react";
+import { Search, X, MapPin, Loader2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
 import DateRangePicker from "../date-range-picker";
+import { useDestinations, useFilterUrl } from "@/hooks";
+import type { Destination } from "@/types/hotel";
 
 export default function SearchCard() {
   const t = useTranslations();
+  const { destinations, isLoading: destinationsLoading } = useDestinations();
+  const { updateUrl, initialFilters } = useFilterUrl();
 
-  const destinations = [
-    { id: "rotana", name: "فندق روتانا رويال", city: "دبي" },
-    { id: "burj", name: "برج العرب", city: "دبي" },
-    { id: "atlantic", name: "فندق أتلانتس النخلة", city: "دبي" },
-    { id: "ritz", name: "فندق ريتز كارلتون", city: "أبو ظبي" },
-    { id: "four-seasons", name: "فور سيزون", city: "الرياض" },
-    { id: "marriott", name: "فندق ماريوت", city: "جدة" },
-    { id: "hilton", name: "هيلتون", city: "الدوحة" },
-    { id: "intercontinental", name: "إنتركونتيننتال", city: "البحرين" },
-  ];
-
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState(initialFilters.city || "");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [searchHistory, setSearchHistory] = useState<string[]>(() => {
     if (typeof window !== "undefined") {
@@ -63,7 +56,7 @@ export default function SearchCard() {
   const filteredDestinations = destinations.filter(
     (destination) =>
       destination.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      destination.city.toLowerCase().includes(searchTerm.toLowerCase())
+      destination.country.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   // Handle click outside to close suggestions
@@ -84,20 +77,20 @@ export default function SearchCard() {
   }, []);
 
   // Handle destination selection
-  const handleSelectDestination = (destination: {
-    name: string;
-    city: string;
-  }) => {
-    const searchValue = `${destination.name} - ${destination.city}`;
-    setSearchTerm(searchValue);
-    saveToHistory(searchValue);
+  const handleSelectDestination = (destination: Destination) => {
+    setSearchTerm(destination.name);
+    saveToHistory(destination.name);
     setShowSuggestions(false);
+    // Update URL with city filter
+    updateUrl({ ...initialFilters, city: destination.name });
   };
 
   // Handle search history selection
   const handleSelectHistory = (historyItem: string) => {
     setSearchTerm(historyItem);
     setShowSuggestions(false);
+    // Update URL with city filter
+    updateUrl({ ...initialFilters, city: historyItem });
   };
 
   // Handle search submission
@@ -105,9 +98,13 @@ export default function SearchCard() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      console.log("Searching for:", searchValue);
-      // router.push(`/search/${encodeURIComponent(searchValue)}`);
+      // Update URL with city filter
+      updateUrl({ ...initialFilters, city: searchValue });
+    } else {
+      // Clear city filter if search is empty
+      updateUrl({ ...initialFilters, city: undefined });
     }
+    setShowSuggestions(false);
   };
 
   // Handle Enter key press
@@ -199,23 +196,33 @@ export default function SearchCard() {
                       {t("index.common_destination")}
                     </span>
                   </div>
-                  {destinations.slice(0, 5).map((destination) => (
-                    <div
-                      key={destination.id}
-                      onClick={() => handleSelectDestination(destination)}
-                      className="flex text-gray-600 items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
-                    >
-                      <MapPin className="w-4 h-4" />
-                      <span className="text-sm">{destination.name}</span>
+                  {destinationsLoading ? (
+                    <div className="flex items-center justify-center p-4">
+                      <Loader2 className="w-5 h-5 animate-spin text-gray-400" />
                     </div>
-                  ))}
+                  ) : (
+                    destinations.slice(0, 5).map((destination) => (
+                      <div
+                        key={destination.id}
+                        onClick={() => handleSelectDestination(destination)}
+                        className="flex text-gray-600 items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                      >
+                        <MapPin className="w-4 h-4" />
+                        <span className="text-sm">{destination.name}</span>
+                      </div>
+                    ))
+                  )}
                 </>
               )}
 
               {/* Filtered Results Section */}
               {showFilteredResults && (
                 <>
-                  {filteredDestinations.length > 0 ? (
+                  {destinationsLoading ? (
+                    <div className="flex items-center justify-center p-4">
+                      <Loader2 className="w-5 h-5 animate-spin text-gray-400" />
+                    </div>
+                  ) : filteredDestinations.length > 0 ? (
                     filteredDestinations.map((destination) => (
                       <div
                         key={destination.id}
@@ -227,7 +234,7 @@ export default function SearchCard() {
                             {destination.name}
                           </span>
                           <span className="text-xs text-gray-500">
-                            {destination.city}
+                            {destination.country}
                           </span>
                         </div>
                       </div>

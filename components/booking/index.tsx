@@ -1,9 +1,97 @@
+"use client";
+
+import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useSearchParams, useParams } from "next/navigation";
+import { useCart } from "../cart/cart-context";
+import { useHotel } from "@/hooks/useHotel";
 import ContactInfo from "./contact-info";
 import BookingSummary from "./booking-summary";
 
 export default function BookingComponent() {
   const t = useTranslations();
+  const params = useParams();
+  const searchParams = useSearchParams();
+  const hasRestoredCart = useRef(false);
+
+  const hotelId = params.id ? parseInt(params.id as string, 10) : null;
+  const { hotel, rooms: hotelRooms, isLoading } = useHotel(hotelId);
+
+  const { items, addRoom, updateQuantity, setBookingInfo } = useCart();
+
+  // Parse URL params
+  const roomsParam = searchParams.get("rooms");
+  const checkIn = searchParams.get("check_in");
+  const checkOut = searchParams.get("check_out");
+
+  const parsedRooms = useMemo(() => {
+    if (!roomsParam) return [];
+    return roomsParam.split(",").map((r) => {
+      const [id, qty] = r.split(":");
+      return { id, quantity: parseInt(qty, 10) || 1 };
+    });
+  }, [roomsParam]);
+
+  // Restore cart from URL params when hotel data loads
+  useEffect(() => {
+    if (
+      !hasRestoredCart.current &&
+      items.length === 0 &&
+      parsedRooms.length > 0 &&
+      hotel &&
+      hotelRooms.length > 0
+    ) {
+      hasRestoredCart.current = true;
+
+      // Set booking info
+      setBookingInfo({
+        hotelId: hotel.id,
+        hotelName: hotel.name,
+        hotelLogo: typeof hotel.logo_url === "string" ? hotel.logo_url : null,
+        checkInDate: checkIn,
+        checkOutDate: checkOut,
+      });
+
+      // Add rooms from URL params
+      parsedRooms.forEach(({ id, quantity }) => {
+        const roomInfo = hotelRooms.find((r) => r.id.toString() === id);
+        if (roomInfo) {
+          addRoom({
+            id,
+            title: roomInfo.name,
+            pricePerNight: roomInfo.base_price_per_night,
+            image: roomInfo.images?.[0]?.image_url || "",
+            adults: roomInfo.adults_capacity,
+            children: roomInfo.children_capacity,
+            beds: 1,
+          });
+          if (quantity > 1) {
+            updateQuantity(id, quantity);
+          }
+        }
+      });
+    }
+  }, [
+    hotel,
+    hotelRooms,
+    parsedRooms,
+    items.length,
+    checkIn,
+    checkOut,
+    addRoom,
+    updateQuantity,
+    setBookingInfo,
+  ]);
+
+  // Show loading while restoring cart
+  if (isLoading && items.length === 0 && parsedRooms.length > 0) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <div className="text-gray-500">{t("index.loading")}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <h2 className="text-xl font-bold">{t("index.guest_info")}</h2>

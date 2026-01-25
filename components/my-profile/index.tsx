@@ -2,20 +2,34 @@
 
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { Pencil } from "lucide-react";
+import { Pencil, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useCompanyProfile } from "@/hooks";
 
 export default function MyProfile() {
   const t = useTranslations();
+  const { profile, isLoading, error } = useCompanyProfile();
 
-  // Sample user data - replace with actual data from API
-  const userData = {
-    name: "Sama Alroosha",
-    email: "0marmoamen@info.com",
-    phone: "+46 6582 58520",
-    avatar: "/imgs/acc_logo.png",
-  };
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12 bg-white rounded-lg border border-black/20">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex items-center justify-center py-12 bg-white rounded-lg border border-black/20">
+        <p className="text-red-500">{error}</p>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return null;
+  }
 
   return (
     <div className="space-y-6 bg-white p-4 rounded-lg border border-black/20">
@@ -24,8 +38,8 @@ export default function MyProfile() {
         <div className="relative">
           <div className="w-24 h-24 rounded-full overflow-hidden">
             <Image
-              src={userData.avatar}
-              alt={userData.name}
+              src={profile.logo }
+              alt={profile.name}
               width={500}
               height={500}
               className="w-full h-full object-cover"
@@ -38,7 +52,7 @@ export default function MyProfile() {
             <Pencil className="w-4 h-4 text-gray-600" />
           </Link>
         </div>
-        <h2 className="text-xl font-semibold text-gray-900">{userData.name}</h2>
+        <h2 className="text-xl font-semibold text-gray-900">{profile.name}</h2>
       </div>
 
       {/* Personal Information Card */}
@@ -64,7 +78,7 @@ export default function MyProfile() {
             <label className="text-sm font-medium text-gray-600">
               {t("index.full_name")}
             </label>
-            <div className="text-base text-gray-900">{userData.name}</div>
+            <div className="text-base text-gray-900">{profile.name}</div>
           </div>
 
           {/* Email */}
@@ -72,7 +86,7 @@ export default function MyProfile() {
             <label className="text-sm font-medium text-gray-600">
               {t("index.email")}
             </label>
-            <div className="text-base text-gray-900">{userData.email}</div>
+            <div className="text-base text-gray-900">{profile.email}</div>
           </div>
 
           {/* Phone Number */}
@@ -80,7 +94,7 @@ export default function MyProfile() {
             <label className="text-sm font-medium text-gray-600">
               {t("index.phone_number")}
             </label>
-            <div className="text-base text-gray-900">{userData.phone}</div>
+            <div className="text-base text-gray-900">{profile.phone}</div>
           </div>
         </div>
       </div>

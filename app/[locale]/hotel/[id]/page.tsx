@@ -1,7 +1,14 @@
 import Breadcrumb from "@/components/breadcrumb";
 import HotelComponent from "@/components/hotel";
 
-export default function Hotel() {
+interface HotelPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function Hotel({ params }: HotelPageProps) {
+  const { id } = await params;
+  const hotelId = parseInt(id, 10);
+
   return (
     <div className="py-6 space-y-6 container mx-auto sm:px-0 px-4">
       <Breadcrumb
@@ -17,7 +24,7 @@ export default function Hotel() {
         ]}
       />
       <div>
-        <HotelComponent />
+        <HotelComponent hotelId={hotelId} />
       </div>
     </div>
   );

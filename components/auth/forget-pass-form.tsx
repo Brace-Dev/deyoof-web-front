@@ -19,35 +19,36 @@ import { Mail } from "lucide-react";
 import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
 import { useTranslations } from "next-intl";
+import { usePasswordResetContext } from "./password-reset-context";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
-    identifier: z.string().min(1, {
-      message: t("index.error_phone_or_email_required"),
+    email: z.string().email({
+      message: t("index.error_email_invalid"),
     }),
   });
 
 type ForgetPasswordFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: ForgetPasswordFormValues = {
-  identifier: "",
+  email: "",
 };
 
 export function ForgetPasswordForm({ setType }: AuthFormProps) {
   const t = useTranslations();
+  const { requestReset, isLoading, error, clearError } = usePasswordResetContext();
   const form = useForm<ForgetPasswordFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });
 
-  function onSubmit(data: ForgetPasswordFormValues) {
-    console.log("بيانات استعادة كلمة المرور:", data);
-    setType("otp");
-
-    alert(
-      `تم طلب إعادة تعيين كلمة المرور للمعرف: ${data.identifier}. تحقق من وحدة التحكم (Console).`
-    );
+  async function onSubmit(data: ForgetPasswordFormValues) {
+    clearError();
+    const result = await requestReset(data.email);
+    if (result.success) {
+      setType("otp");
+    }
   }
 
   return (
@@ -68,17 +69,18 @@ export function ForgetPasswordForm({ setType }: AuthFormProps) {
 
         <FormField
           control={form.control}
-          name="identifier"
+          name="email"
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                رقم الهاتف او البريد الإلكتروني
+                البريد الإلكتروني
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
-                    placeholder="أدخل رقم الهاتف أو عنوان البريد الإلكتروني"
-                    className="w-full ps-12 border-gray-300 rounded-lg h-12 text-right" // Align text to right (RTL)
+                    type="email"
+                    placeholder="أدخل عنوان البريد الإلكتروني"
+                    className="w-full ps-12 border-gray-300 rounded-lg h-12 text-right"
                     {...field}
                   />
                 </FormControl>
@@ -89,12 +91,19 @@ export function ForgetPasswordForm({ setType }: AuthFormProps) {
           )}
         />
 
+        {/* Error display */}
+        {error && (
+          <div className="text-red-500 text-sm text-center bg-red-50 p-2 rounded border border-red-200">
+            {error}
+          </div>
+        )}
+
         <Button
           type="submit"
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
-          disabled={form.formState.isSubmitting}
+          disabled={isLoading}
         >
-          {form.formState.isSubmitting ? "جاري الإرسال..." : "متابعة"}
+          {isLoading ? "جاري الإرسال..." : "متابعة"}
         </Button>
 
         <div className="text-center mt-4 text-sm">

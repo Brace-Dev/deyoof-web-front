@@ -1,17 +1,15 @@
 "use client";
-import { useState, useCallback } from "react";
-import { ChevronUp } from "lucide-react";
-import {
-  AccommodationType,
-  FilterSectionProps,
-  Preference,
-} from "./types/types";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { ChevronUp, Loader2 } from "lucide-react";
+import { AccommodationType, FilterSectionProps } from "./types/types";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 import PriceSlider from "./price-slider";
 import { useTranslations } from "next-intl";
+import { useFacilities } from "@/hooks";
+import type { HotelsFilterState } from "@/types/hotel";
+import type { Pagination } from "@/types/global";
 
 const STAR_RATINGS = [
   { id: "5star", label: "5 نجوم", value: 5 },
@@ -21,37 +19,19 @@ const STAR_RATINGS = [
   { id: "1star", label: "نجمة واحدة", value: 1 },
 ] as const;
 
-const AMENITIES = [
-  "مطعم",
-  "دراج",
-  "حمام سباحة",
-  "مصاعد",
-  "استقبال 24 ساعة",
-  "مركز اللياقة البدنية",
-  "نقل المطار",
-  "مرافق الاجتماعات",
-] as const;
-
-const PREFERENCES: Preference[] = [
-  { id: "all", label: "الكل" },
-  { id: "pay_on_checkin", label: "الدفع عند تسجيل الوصول" },
-  { id: "family_friendly", label: "مناسب للعائلات" },
-  { id: "villas", label: "الفيلات" },
-  { id: "promotion", label: "عرض ترويجي" },
-  { id: "tourist_apartment", label: "شقة سياحية", value: "tourist_apartment" },
-  { id: "best_choices", label: "أفضل الاختيارات" },
-  { id: "extra_meal", label: "مائدة إضافية" },
-  { id: "resorts_pref", label: "المنتجعات" },
-];
-
 const ACCOMMODATION_TYPES: AccommodationType[] = [
-  { id: "suites", label: "أجنحة", value: "suites" },
-  { id: "resorts", label: "منتجعات", value: "resorts" },
-  { id: "small_hotel", label: "فندق صغير", value: "small_hotel" },
-  { id: "tourist_apt", label: "شقة سياحية", value: "tourist_apt" },
-  { id: "villa_type", label: "فيلا", value: "villa_type" },
-  { id: "guest_house", label: "بيوت الضيافة", value: "guest_house" },
+  { id: "hotel", label: "فندق", value: "hotel" },
+  { id: "resort", label: "منتجعات", value: "resort" },
+  { id: "hostel", label: "نزل", value: "hostel" },
 ];
+
+interface HotelFilterSidebarProps {
+  onFilterChange?: (filters: Partial<HotelsFilterState>) => void;
+  onClear?: () => void;
+  pagination?: Pagination | null;
+  isLoading?: boolean;
+  initialFilters?: Partial<HotelsFilterState>;
+}
 
 function FilterSection({
   title,
@@ -86,77 +66,230 @@ function FilterSection({
   );
 }
 
-export default function HotelFilterSidebar() {
+export default function HotelFilterSidebar({
+  onFilterChange,
+  onClear,
+  pagination,
+  isLoading,
+  initialFilters,
+}: HotelFilterSidebarProps) {
   const t = useTranslations();
-  const [priceRange, setPriceRange] = useState<[number, number]>([
-    15581, 70000,
+  const { facilities, isLoading: facilitiesLoading } = useFacilities();
+
+  // Initialize state from URL params (initialFilters)
+  const [priceRange, setPriceRange] = useState<[number, number]>(() => [
+    initialFilters?.min_price ?? 15581,
+    initialFilters?.max_price ?? 70000,
   ]);
-  const [selectedStars, setSelectedStars] = useState<number[]>([5, 4]);
-  const [freeCancellation, setFreeCancellation] = useState<boolean>(true);
-  const [selectedAmenities, setSelectedAmenities] = useState<string[]>([
-    "مطعم",
-    "حمام سباحة",
-  ]);
-  const [selectedPreference, setSelectedPreference] = useState<string>("all");
+  const [selectedStars, setSelectedStars] = useState<number[]>(() =>
+    initialFilters?.rating
+      ? initialFilters.rating.split(",").map((r) => parseInt(r, 10))
+      : []
+  );
+  const [freeCancellation, setFreeCancellation] = useState<boolean>(
+    () => initialFilters?.refund_policy ?? false
+  );
+  const [familyAllowed, setFamilyAllowed] = useState<boolean>(
+    () => initialFilters?.family_allowed ?? false
+  );
+  const [petsAllowed, setPetsAllowed] = useState<boolean>(
+    () => initialFilters?.pets_allowed ?? false
+  );
+  const [payOnArrival, setPayOnArrival] = useState<boolean>(
+    () => initialFilters?.pay_on_arrival ?? false
+  );
+  const [selectedFacilities, setSelectedFacilities] = useState<number[]>(() =>
+    initialFilters?.facilities
+      ? initialFilters.facilities.split(",").map((id) => parseInt(id, 10))
+      : []
+  );
   const [selectedAccommodationTypes, setSelectedAccommodationTypes] = useState<
     string[]
-  >([]);
+  >(() =>
+    initialFilters?.hotel_type ? initialFilters.hotel_type.split(",") : []
+  );
+
+  // Debounce timer ref
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Sync local state when initialFilters prop changes (URL navigation)
+  useEffect(() => {
+    setPriceRange([
+      initialFilters?.min_price ?? 15581,
+      initialFilters?.max_price ?? 70000,
+    ]);
+    setSelectedStars(
+      initialFilters?.rating
+        ? initialFilters.rating.split(",").map((r) => parseInt(r, 10))
+        : []
+    );
+    setFreeCancellation(initialFilters?.refund_policy ?? false);
+    setFamilyAllowed(initialFilters?.family_allowed ?? false);
+    setPetsAllowed(initialFilters?.pets_allowed ?? false);
+    setPayOnArrival(initialFilters?.pay_on_arrival ?? false);
+    setSelectedFacilities(
+      initialFilters?.facilities
+        ? initialFilters.facilities.split(",").map((id) => parseInt(id, 10))
+        : []
+    );
+    setSelectedAccommodationTypes(
+      initialFilters?.hotel_type ? initialFilters.hotel_type.split(",") : []
+    );
+  }, [initialFilters]);
+
+  // Debounced filter change
+  const debouncedFilterChange = useCallback(
+    (filters: Partial<HotelsFilterState>) => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+      debounceTimerRef.current = setTimeout(() => {
+        onFilterChange?.(filters);
+      }, 300);
+    },
+    [onFilterChange]
+  );
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handlePriceRangeChange = useCallback(
+    (range: [number, number]) => {
+      setPriceRange(range);
+      debouncedFilterChange({
+        min_price: range[0],
+        max_price: range[1],
+      });
+    },
+    [debouncedFilterChange]
+  );
 
   const handleFreeCancellationChange = useCallback(
     (checked: boolean | "indeterminate") => {
       if (typeof checked === "boolean") {
         setFreeCancellation(checked);
+        debouncedFilterChange({
+          refund_policy: checked || undefined,
+        });
       }
     },
-    []
+    [debouncedFilterChange]
+  );
+
+  const handleFamilyAllowedChange = useCallback(
+    (checked: boolean | "indeterminate") => {
+      if (typeof checked === "boolean") {
+        setFamilyAllowed(checked);
+        debouncedFilterChange({
+          family_allowed: checked || undefined,
+        });
+      }
+    },
+    [debouncedFilterChange]
+  );
+
+  const handlePetsAllowedChange = useCallback(
+    (checked: boolean | "indeterminate") => {
+      if (typeof checked === "boolean") {
+        setPetsAllowed(checked);
+        debouncedFilterChange({
+          pets_allowed: checked || undefined,
+        });
+      }
+    },
+    [debouncedFilterChange]
+  );
+
+  const handlePayOnArrivalChange = useCallback(
+    (checked: boolean | "indeterminate") => {
+      if (typeof checked === "boolean") {
+        setPayOnArrival(checked);
+        debouncedFilterChange({
+          pay_on_arrival: checked || undefined,
+        });
+      }
+    },
+    [debouncedFilterChange]
   );
 
   const handleStarToggle = useCallback(
     (star: number, checked: boolean | "indeterminate") => {
       if (typeof checked === "boolean") {
-        setSelectedStars((prev) =>
-          checked ? [...prev, star] : prev.filter((s) => s !== star)
-        );
+        const newStars = checked
+          ? [...selectedStars, star]
+          : selectedStars.filter((s) => s !== star);
+        setSelectedStars(newStars);
+        // Send all selected ratings as comma-separated string
+        const rating =
+          newStars.length > 0
+            ? newStars.sort((a, b) => b - a).join(",")
+            : undefined;
+        debouncedFilterChange({ rating });
       }
     },
-    []
+    [selectedStars, debouncedFilterChange]
   );
 
   const handleAccommodationTypeToggle = useCallback(
-    (type: string, checked: boolean | "indeterminate") => {
+    (value: string, checked: boolean | "indeterminate") => {
       if (typeof checked === "boolean") {
-        setSelectedAccommodationTypes((prev) =>
-          checked ? [...prev, type] : prev.filter((t) => t !== type)
-        );
+        const newTypes = checked
+          ? [...selectedAccommodationTypes, value]
+          : selectedAccommodationTypes.filter((t) => t !== value);
+        setSelectedAccommodationTypes(newTypes);
+        debouncedFilterChange({
+          hotel_type: newTypes.length > 0 ? newTypes.join(",") : undefined,
+        });
       }
     },
-    []
+    [selectedAccommodationTypes, debouncedFilterChange]
+  );
+
+  const handleFacilityToggle = useCallback(
+    (facilityId: number) => {
+      const newFacilities = selectedFacilities.includes(facilityId)
+        ? selectedFacilities.filter((id) => id !== facilityId)
+        : [...selectedFacilities, facilityId];
+
+      setSelectedFacilities(newFacilities);
+
+      // Convert to comma-separated string
+      const facilitiesString =
+        newFacilities.length > 0 ? newFacilities.join(",") : undefined;
+      debouncedFilterChange({ facilities: facilitiesString });
+    },
+    [selectedFacilities, debouncedFilterChange]
   );
 
   const handleClear = useCallback(() => {
     setPriceRange([15581, 70000]);
     setSelectedStars([]);
     setFreeCancellation(false);
-    setSelectedAmenities([]);
-    setSelectedPreference("all");
+    setFamilyAllowed(false);
+    setPetsAllowed(false);
+    setPayOnArrival(false);
+    setSelectedFacilities([]);
     setSelectedAccommodationTypes([]);
-    console.log("Filters Cleared!");
-  }, []);
+    onClear?.();
+  }, [onClear]);
 
-  const handleAmenityToggle = useCallback((amenity: string) => {
-    setSelectedAmenities((prev) =>
-      prev.includes(amenity)
-        ? prev.filter((a) => a !== amenity)
-        : [...prev, amenity]
-    );
-  }, []);
+  // Result count display
+  const resultCount =
+    pagination?.total !== undefined
+      ? `${pagination.total} ${t("index.result")}`
+      : `0 ${t("index.result")}`;
 
   return (
     <div className=" hidden md:block mx-auto p-4 md:p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl space-y-4 font-[Inter]">
       <div className="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-gray-700">
         <p className="text-sm text-gray-500 dark:text-gray-400 text-end py-1">
-          60 {t("index.from")}
-          450 {t("index.result")}
+          {isLoading ? "..." : resultCount}
         </p>
         <Button
           variant="ghost"
@@ -168,7 +301,10 @@ export default function HotelFilterSidebar() {
       </div>
 
       <FilterSection title={"price"}>
-        <PriceSlider priceRange={priceRange} setPriceRange={setPriceRange} />
+        <PriceSlider
+          priceRange={priceRange}
+          setPriceRange={handlePriceRangeChange}
+        />
       </FilterSection>
 
       {/* Star Rating Section */}
@@ -193,56 +329,81 @@ export default function HotelFilterSidebar() {
       </FilterSection>
 
       {/* Policy Section */}
-      <FilterSection title={".olicy"}>
-        <div className="flex items-center gap-2">
-          <Checkbox
-            id="free-cancellation"
-            checked={freeCancellation}
-            onCheckedChange={handleFreeCancellationChange}
-            className="rounded-xs! aspect-square w-4 h-4"
-          />
-          <Label htmlFor="free-cancellation" className="cursor-pointer">
-            {t("index.free_cancellation")}
-          </Label>
+      <FilterSection title={"policy"}>
+        <div className="grid gap-3">
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="free-cancellation"
+              checked={freeCancellation}
+              onCheckedChange={handleFreeCancellationChange}
+              className="rounded-xs! aspect-square w-4 h-4"
+            />
+            <Label htmlFor="free-cancellation" className="cursor-pointer">
+              {t("index.free_cancellation")}
+            </Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="family-allowed"
+              checked={familyAllowed}
+              onCheckedChange={handleFamilyAllowedChange}
+              className="rounded-xs! aspect-square w-4 h-4"
+            />
+            <Label htmlFor="family-allowed" className="cursor-pointer">
+              {t("index.family_allowed")}
+            </Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="pets-allowed"
+              checked={petsAllowed}
+              onCheckedChange={handlePetsAllowedChange}
+              className="rounded-xs! aspect-square w-4 h-4"
+            />
+            <Label htmlFor="pets-allowed" className="cursor-pointer">
+              {t("index.pets_allowed")}
+            </Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="pay-on-arrival"
+              checked={payOnArrival}
+              onCheckedChange={handlePayOnArrivalChange}
+              className="rounded-xs! aspect-square w-4 h-4"
+            />
+            <Label htmlFor="pay-on-arrival" className="cursor-pointer">
+              {t("index.pay_on_arrival")}
+            </Label>
+          </div>
         </div>
       </FilterSection>
 
-      {/* Amenities Section */}
+      {/* Facilities Section */}
       <FilterSection title={"facilities"}>
-        <div className="flex flex-wrap gap-2">
-          {AMENITIES.map((amenity) => (
-            <Button
-              key={amenity}
-              onClick={() => handleAmenityToggle(amenity)}
-              variant={
-                selectedAmenities.includes(amenity) ? "tagSelected" : "tag"
-              }
-            >
-              {amenity}
-            </Button>
-          ))}
-        </div>
-      </FilterSection>
-
-      {/* Accommodation Preferences Section */}
-      <FilterSection title={"accommodation_preferences"}>
-        <RadioGroup
-          value={selectedPreference}
-          onValueChange={setSelectedPreference}
-          className="grid gap-3"
-        >
-          {PREFERENCES.map((pref) => (
-            <div
-              key={pref.id}
-              className="flex items-center gap-2 rtl:flex-row-reverse"
-            >
-              <RadioGroupItem id={pref.id} value={pref.id} />
-              <Label htmlFor={pref.id} className="cursor-pointer">
-                {pref.label}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
+        {facilitiesLoading ? (
+          <div className="flex items-center justify-center py-4">
+            <Loader2 className="w-5 h-5 animate-spin text-primary" />
+            <span className="ms-2 text-sm text-gray-500">
+              {t("index.loading")}
+            </span>
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {facilities.map((facility) => (
+              <Button
+                key={facility.id}
+                onClick={() => handleFacilityToggle(facility.id)}
+                variant={
+                  selectedFacilities.includes(facility.id)
+                    ? "tagSelected"
+                    : "tag"
+                }
+              >
+                {facility.name}
+              </Button>
+            ))}
+          </div>
+        )}
       </FilterSection>
 
       {/* Accommodation Types Section */}

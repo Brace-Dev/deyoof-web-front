@@ -10,7 +10,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 
 import {
   Table,
@@ -28,43 +28,98 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import type { Pagination as PaginationType } from "@/types/global";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  pagination?: PaginationType | null;
+  onPageChange?: (page: number) => void;
+  isLoading?: boolean;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  pagination: serverPagination,
+  onPageChange,
+  isLoading = false,
 }: DataTableProps<TData, TValue>) {
   const t = useTranslations();
   const locale = useLocale();
   const dir = locale == "ar" ? "rtl" : "ltr";
-  const [pagination, setPagination] = useState({
+  const [clientPagination, setClientPagination] = useState({
     pageIndex: 0,
     pageSize: 10,
   });
+
+  const isServerPaginated = !!serverPagination && !!onPageChange;
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    onPaginationChange: setPagination,
-    state: {
-      pagination,
-    },
+    ...(isServerPaginated
+      ? {
+          manualPagination: true,
+          pageCount: serverPagination.pages,
+        }
+      : {
+          getPaginationRowModel: getPaginationRowModel(),
+          onPaginationChange: setClientPagination,
+          state: {
+            pagination: clientPagination,
+          },
+        }),
   });
 
-  const totalPages = table.getPageCount();
-  const currentPage = table.getState().pagination.pageIndex + 1;
+  const totalPages = isServerPaginated ? serverPagination.pages : table.getPageCount();
+  const currentPage = isServerPaginated
+    ? serverPagination.page
+    : table.getState().pagination.pageIndex + 1;
+  const totalItems = isServerPaginated ? serverPagination.total : data.length;
+
+  const handlePreviousPage = () => {
+    if (isServerPaginated) {
+      if (currentPage > 1) {
+        onPageChange(currentPage - 1);
+      }
+    } else {
+      table.previousPage();
+    }
+  };
+
+  const handleNextPage = () => {
+    if (isServerPaginated) {
+      if (currentPage < totalPages) {
+        onPageChange(currentPage + 1);
+      }
+    } else {
+      table.nextPage();
+    }
+  };
+
+  const handlePageClick = (pageNumber: number) => {
+    if (isServerPaginated) {
+      onPageChange(pageNumber);
+    } else {
+      table.setPageIndex(pageNumber - 1);
+    }
+  };
+
+  const canPreviousPage = isServerPaginated ? currentPage > 1 : table.getCanPreviousPage();
+  const canNextPage = isServerPaginated ? currentPage < totalPages : table.getCanNextPage();
 
   return (
     <div className="space-y-4 bg-white rounded-lg shadow-sm border border-black/20 overflow-x-auto">
       {/* Table */}
-      <div className="">
+      <div className="relative">
+        {isLoading && (
+          <div className="absolute inset-0 bg-white/50 flex items-center justify-center z-10">
+            <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+          </div>
+        )}
         <Table dir={dir}>
           <TableHeader className="">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -111,7 +166,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {isLoading ? t("index.loading") : t("index.no_results")}
                 </TableCell>
               </TableRow>
             )}
@@ -122,24 +177,26 @@ export function DataTable<TData, TValue>({
       {/* Pagination */}
       <div className="flex items-center justify-between px-2 py-4 gap-4 flex-wrap">
         <div className="flex items-center gap-2">
-          <Select
-            value={`${table.getState().pagination.pageSize}`}
-            onValueChange={(value) => {
-              table.setPageSize(Number(value));
-            }}
-          >
-            <SelectTrigger className="w-[100px]">
-              <SelectValue>
-                {table.getState().pagination.pageSize} {t("index.rows")}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="10">10 {t("index.rows")}</SelectItem>
-              <SelectItem value="25">25 {t("index.rows")}</SelectItem>
-              <SelectItem value="50">50 {t("index.rows")}</SelectItem>
-              <SelectItem value="100">100 {t("index.rows")}</SelectItem>
-            </SelectContent>
-          </Select>
+          {!isServerPaginated && (
+            <Select
+              value={`${table.getState().pagination.pageSize}`}
+              onValueChange={(value) => {
+                table.setPageSize(Number(value));
+              }}
+            >
+              <SelectTrigger className="w-[100px]">
+                <SelectValue>
+                  {table.getState().pagination.pageSize} {t("index.rows")}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="10">10 {t("index.rows")}</SelectItem>
+                <SelectItem value="25">25 {t("index.rows")}</SelectItem>
+                <SelectItem value="50">50 {t("index.rows")}</SelectItem>
+                <SelectItem value="100">100 {t("index.rows")}</SelectItem>
+              </SelectContent>
+            </Select>
+          )}
         </div>
 
         {/* Page navigation */}
@@ -147,8 +204,8 @@ export function DataTable<TData, TValue>({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
+            onClick={handlePreviousPage}
+            disabled={!canPreviousPage || isLoading}
             className="h-8 w-8 p-0"
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
@@ -173,7 +230,8 @@ export function DataTable<TData, TValue>({
                   key={pageNumber}
                   variant={currentPage === pageNumber ? "default" : "ghost"}
                   size="sm"
-                  onClick={() => table.setPageIndex(pageNumber - 1)}
+                  onClick={() => handlePageClick(pageNumber)}
+                  disabled={isLoading}
                   className={`h-8 w-8 p-0 ${
                     currentPage === pageNumber
                       ? "bg-blue-500 hover:bg-blue-600 text-white"
@@ -189,8 +247,8 @@ export function DataTable<TData, TValue>({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
+            onClick={handleNextPage}
+            disabled={!canNextPage || isLoading}
             className="h-8 w-8 p-0"
           >
             <ChevronRight className="h-4 w-4 rtl:rotate-180" />
@@ -198,7 +256,7 @@ export function DataTable<TData, TValue>({
         </div>
         <div className="flex items-center gap-2">
           <span className="text-sm text-gray-700">
-            {t("index.total_results")} {data.length}
+            {t("index.total_results")} {totalItems}
           </span>
         </div>
       </div>

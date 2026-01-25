@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,10 +17,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 
-import { User, Mail, Phone, Lock, Eye, Camera } from "lucide-react";
+import { User, Mail, Phone, Lock, Eye, Camera, Loader2, Building } from "lucide-react";
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { useCompanyProfile } from "@/hooks";
+import { useAuthActions } from "@/lib/auth-store";
+import { updateCompanyProfile } from "@/components/company/api";
+import type { UpdateProfileRequest } from "@/types/company";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
@@ -29,14 +35,9 @@ const createFormSchema = (t: (key: string) => string) =>
     lastName: z.string().min(1, {
       message: t("index.error_family_name_required"),
     }),
-    username: z
-      .string()
-      .min(3, {
-        message: t("index.error_username_min"),
-      })
-      .regex(/^[a-zA-Z.]+$/, {
-        message: t("index.error_username_format"),
-      }),
+    name: z.string().min(1, {
+      message: t("index.error_company_required"),
+    }),
     email: z.string().email({
       message: t("index.error_email_invalid"),
     }),
@@ -48,22 +49,56 @@ const createFormSchema = (t: (key: string) => string) =>
 
 type ProfileFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
+// Helper to split name into first and last name
+function splitName(fullName: string): { firstName: string; lastName: string } {
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length === 1) {
+    return { firstName: parts[0], lastName: "" };
+  }
+  const firstName = parts[0];
+  const lastName = parts.slice(1).join(" ");
+  return { firstName, lastName };
+}
+
 export default function ProfileForm() {
   const t = useTranslations();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Sample user data - replace with actual data from API
-  const defaultValues: ProfileFormValues = {
-    firstName: "Omar",
-    lastName: "Noaman",
-    username: "EX:Omar.Noaman",
-    email: "0marnoaman@info.com",
-    phone: "+964 750 123 4567",
-    password: "",
-  };
+  const { profile, isLoading, error } = useCompanyProfile();
+  const { setPendingEmailChange } = useAuthActions();
+
+  const form = useForm<ProfileFormValues>({
+    resolver: zodResolver(createFormSchema(t)),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      name: "",
+      email: "",
+      phone: "",
+      password: "",
+    },
+    mode: "onChange",
+  });
+
+  // Update form values when profile data is loaded
+  useEffect(() => {
+    if (profile) {
+      const { firstName, lastName } = splitName(profile.name);
+      form.reset({
+        firstName,
+        lastName,
+        name: profile.name,
+        email: profile.email,
+        phone: profile.phone,
+        password: "",
+      });
+    }
+  }, [profile, form]);
 
   const handleAvatarClick = () => {
     fileInputRef.current?.click();
@@ -72,6 +107,7 @@ export default function ProfileForm() {
   const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
+      setLogoFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         setAvatarPreview(reader.result as string);
@@ -80,21 +116,92 @@ export default function ProfileForm() {
     }
   };
 
-  const form = useForm<ProfileFormValues>({
-    resolver: zodResolver(createFormSchema(t)),
-    defaultValues,
-    mode: "onChange",
-  });
+  async function onSubmit(data: ProfileFormValues) {
+    setIsSubmitting(true);
 
-  function onSubmit(data: ProfileFormValues) {
-    console.log("Profile data:", data);
-    // Handle form submission here
-    alert("Profile updated successfully!");
-    router.push("/my-profile");
+    try {
+      const payload: UpdateProfileRequest = {
+        first_name: data.firstName,
+        last_name: data.lastName,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+      };
+
+      if (logoFile) {
+        payload.logo = logoFile;
+      }
+
+      if (data.password && data.password.trim() !== "") {
+        payload.password = data.password;
+      }
+
+      // Check if email is being changed
+      const emailChanged = profile?.email !== data.email;
+
+      const response = await updateCompanyProfile(payload);
+
+      if (response.success) {
+        if (emailChanged) {
+          // Store new email and redirect to OTP verification
+          setPendingEmailChange(data.email);
+          toast.info(t("index.verify_new_email"));
+          router.push("/my-profile/verify-email");
+        } else {
+          toast.success(t("index.profile_updated_success"));
+          router.push("/my-profile");
+        }
+      } else {
+        toast.error(response.message || t("index.profile_update_failed"));
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("index.profile_update_failed"));
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleCancel() {
     router.push("/my-profile");
+  }
+
+  // Loading skeleton
+  if (isLoading) {
+    return (
+      <div className="bg-white p-6 rounded-lg border border-black/20">
+        <div className="flex flex-col items-center gap-4 pb-6">
+          <Skeleton className="w-24 h-24 rounded-full" />
+        </div>
+        <Skeleton className="h-8 w-48 mb-6" />
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Skeleton className="h-12 w-full" />
+            <Skeleton className="h-12 w-full" />
+          </div>
+          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-12 w-full" />
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="bg-white p-6 rounded-lg border border-black/20">
+        <div className="flex flex-col items-center justify-center py-12">
+          <p className="text-red-500">{error}</p>
+          <Button
+            onClick={() => router.push("/my-profile")}
+            variant="outline"
+            className="mt-4"
+          >
+            {t("index.go_back")}
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -185,29 +292,26 @@ export default function ProfileForm() {
             />
           </div>
 
-          {/* Username */}
+          {/* Company Name */}
           <FormField
             control={form.control}
-            name="username"
+            name="name"
             render={({ field }) => (
               <FormItem className="space-y-2">
                 <FormLabel className="font-medium text-gray-700">
-                  {t("index.username")}
+                  {t("index.company_name")}
                 </FormLabel>
                 <div className="relative">
                   <FormControl>
                     <Input
-                      placeholder="EX:Omar.Noaman"
+                      placeholder={t("index.company_name")}
                       className="w-full ps-12 border-gray-300 rounded-lg h-12"
                       {...field}
                     />
                   </FormControl>
-                  <User className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <Building className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
                 </div>
                 <FormMessage />
-                <p className="text-xs text-gray-500 mt-1">
-                  {t("index.username_hint")}
-                </p>
               </FormItem>
             )}
           />
@@ -297,11 +401,16 @@ export default function ProfileForm() {
             <Button
               type="submit"
               className="flex-1 h-auto text-white font-bold py-2 rounded-md transition-colors"
-              disabled={form.formState.isSubmitting}
+              disabled={isSubmitting}
             >
-              {form.formState.isSubmitting
-                ? t("index.saving")
-                : t("index.save")}
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  {t("index.saving")}
+                </>
+              ) : (
+                t("index.save")
+              )}
             </Button>
 
             <Button
@@ -309,6 +418,7 @@ export default function ProfileForm() {
               onClick={handleCancel}
               variant="ghost"
               className="flex-1 h-auto font-bold py-2 rounded-md transition-colors border-gray-300 hover:bg-gray-50"
+              disabled={isSubmitting}
             >
               {t("index.cancel")}
             </Button>

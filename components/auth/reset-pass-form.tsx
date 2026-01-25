@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -15,40 +16,53 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
-import { Lock, Eye } from "lucide-react";
+import { Lock, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
 import { useTranslations } from "next-intl";
+import { usePasswordResetContext } from "./password-reset-context";
 
 const createFormSchema = (t: (key: string) => string) =>
-  z.object({
-    password: z.string().min(6, {
-      message: t("index.error_password_min"),
-    }),
-    passwordConfirmation: z.string().min(6, {
-      message: t("index.error_password_min"),
-    }),
-  });
+  z
+    .object({
+      password: z.string().min(6, {
+        message: t("index.error_password_min"),
+      }),
+      passwordConfirmation: z.string().min(6, {
+        message: t("index.error_password_min"),
+      }),
+    })
+    .refine((data) => data.password === data.passwordConfirmation, {
+      message: t("index.error_passwords_mismatch"),
+      path: ["passwordConfirmation"],
+    });
 
-type LoginFormValues = z.infer<ReturnType<typeof createFormSchema>>;
+type ResetPassFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
-const defaultValues: LoginFormValues = {
+const defaultValues: ResetPassFormValues = {
   password: "",
   passwordConfirmation: "",
 };
 
 export default function ResetPassForm({ setType }: AuthFormProps) {
   const t = useTranslations();
-  const form = useForm<LoginFormValues>({
+  const { resetPassword, clearState, isLoading, error, clearError } = usePasswordResetContext();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const form = useForm<ResetPassFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
     mode: "onChange",
   });
 
-  function onSubmit(data: LoginFormValues) {
-    console.log("بيانات تسجيل الدخول:", data);
-    setType("login");
-    alert("تم إرسال البيانات بنجاح. تحقق من وحدة التحكم (Console).");
+  async function onSubmit(data: ResetPassFormValues) {
+    clearError();
+    const result = await resetPassword(data.password, data.passwordConfirmation);
+    if (result.success) {
+      clearState();
+      setType("login");
+    }
   }
 
   return (
@@ -72,21 +86,31 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                كلمة المرورالجديدة{" "}
+                كلمة المرور الجديدة
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="أدخل كلمة المرور"
-                    className="w-full pe-12 ps-12  border-gray-300 rounded-lg h-12"
+                    className="w-full pe-12 ps-12 border-gray-300 rounded-lg h-12"
                     {...field}
                   />
                 </FormControl>
                 <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <Eye className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer" />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute end-3 top-1/2 transform -translate-y-1/2"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5 text-gray-400 cursor-pointer" />
+                  ) : (
+                    <Eye className="h-5 w-5 text-gray-400 cursor-pointer" />
+                  )}
+                </button>
               </div>
-              <FormMessage className="" />
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -97,31 +121,48 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                تأكيد كلمة المرورالجديدة{" "}
+                تأكيد كلمة المرور الجديدة
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
-                    type="password"
-                    placeholder="أدخل كلمة المرور"
-                    className="w-full pe-12 ps-12  border-gray-300 rounded-lg h-12"
+                    type={showConfirmPassword ? "text" : "password"}
+                    placeholder="أدخل كلمة المرور مرة أخرى"
+                    className="w-full pe-12 ps-12 border-gray-300 rounded-lg h-12"
                     {...field}
                   />
                 </FormControl>
                 <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <Eye className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer" />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute end-3 top-1/2 transform -translate-y-1/2"
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff className="h-5 w-5 text-gray-400 cursor-pointer" />
+                  ) : (
+                    <Eye className="h-5 w-5 text-gray-400 cursor-pointer" />
+                  )}
+                </button>
               </div>
-              <FormMessage className="" />
+              <FormMessage />
             </FormItem>
           )}
         />
 
+        {/* Error display */}
+        {error && (
+          <div className="text-red-500 text-sm text-center bg-red-50 p-2 rounded border border-red-200">
+            {error}
+          </div>
+        )}
+
         <Button
           type="submit"
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
-          disabled={form.formState.isSubmitting}
+          disabled={isLoading}
         >
-          {form.formState.isSubmitting ? "جاري الارسال..." : "تأكيد"}
+          {isLoading ? "جاري الإرسال..." : "تأكيد"}
         </Button>
       </form>
     </Form>

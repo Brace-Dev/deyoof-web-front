@@ -1,46 +1,18 @@
 "use client";
-import { ChevronLeftCircle } from "lucide-react";
+import { ChevronLeftCircle, RefreshCw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
 import CurrentBalance from "./current-balance";
 import { DataTable } from "./table";
-import { getColumns, Transaction } from "./table/columns";
-
-// Generate dummy transaction data
-const generateDummyData = (): Transaction[] => {
-  const transactions: Transaction[] = [];
-  const dates = [
-    "27 Aug 2026",
-    "26 Aug 2026",
-    "25 Aug 2026",
-    "24 Aug 2026",
-    "23 Aug 2026",
-    "22 Aug 2026",
-    "21 Aug 2026",
-    "20 Aug 2026",
-  ];
-
-  for (let i = 0; i < 48; i++) {
-    const isCredit = i % 2 === 0;
-    const date = dates[i % dates.length];
-    transactions.push({
-      id: `txn-${i + 1}`,
-      date,
-      time: "9:51 AM",
-      amount: 15000,
-      type: isCredit ? "credit" : "debit",
-      description: isCredit
-        ? `شحن رصيدك 15.000 دج من حسابك`
-        : `من حسابك 15.000 دج من حسابك`,
-    });
-  }
-
-  return transactions;
-};
+import { getColumns } from "./table/columns";
+import { useTransactions } from "@/hooks";
+import { toast } from "sonner";
+import { BalanceTableSkeleton, CurrentBalanceSkeleton } from "./skeleton";
+import { Alert, AlertDescription } from "../ui/alert";
 
 export default function MyBalanceComponent() {
   const t = useTranslations();
@@ -49,18 +21,51 @@ export default function MyBalanceComponent() {
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [amount, setAmount] = useState("");
+  const [reason, setReason] = useState("");
 
-  // Generate dummy data
-  const data = useMemo(() => generateDummyData(), []);
+  // Use transactions hook
+  const {
+    transactions,
+    currentBalance,
+    isLoading,
+    isError,
+    // error,
+    pagination,
+    setPage,
+    requestTopup,
+    isTopupLoading,
+    topupError,
+    refetch,
+  } = useTransactions();
 
-  // Get columns with translations
-  const columns = useMemo(() => getColumns(t), [t]);
+  // Get columns with translations and locale
+  const columns = useMemo(() => getColumns(t, locale), [t, locale]);
 
-  const handleSendRequest = () => {
-    // Handle the request submission here
-    console.log("Amount:", amount);
-    setIsDialogOpen(false);
-    // You can add API call or other logic here
+  // Show toast on topup error
+  useEffect(() => {
+    if (topupError) {
+      toast.error(t("index.topup_failed"));
+    }
+  }, [topupError, t]);
+
+  const handleSendRequest = async () => {
+    const amountValue = parseFloat(amount.replace(/,/g, ""));
+    if (isNaN(amountValue) || amountValue <= 0) {
+      toast.error(t("index.invalid_amount"));
+      return;
+    }
+
+    const success = await requestTopup({
+      amount: amountValue,
+      reason: reason || t("index.balance_topup_request"),
+    });
+
+    if (success) {
+      toast.success(t("index.topup_request_sent"));
+      setIsDialogOpen(false);
+      setAmount("");
+      setReason("");
+    }
   };
 
   return (
@@ -84,12 +89,45 @@ export default function MyBalanceComponent() {
           </Button>
         </div>
       </div>
+
+      {/* Error State */}
+      {isError && (
+        <Alert variant="destructive" className="mb-6">
+          <AlertDescription className="flex items-center justify-between">
+            <span>{t("index.fetch_error")}</span>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => refetch()}
+              className="flex items-center gap-2"
+            >
+              <RefreshCw className="h-4 w-4" />
+              {t("index.retry")}
+            </Button>
+          </AlertDescription>
+        </Alert>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
         <div className="lg:col-span-1 order-first md:order-last">
-          <CurrentBalance balance={10000} />
+          {isLoading ? (
+            <CurrentBalanceSkeleton />
+          ) : (
+            <CurrentBalance balance={currentBalance} locale={locale} />
+          )}
         </div>
         <div className="lg:col-span-3 space-y-4">
-        <DataTable columns={columns} data={data} />
+          {isLoading ? (
+            <BalanceTableSkeleton />
+          ) : (
+            <DataTable
+              columns={columns}
+              data={transactions}
+              pagination={pagination}
+              onPageChange={setPage}
+              isLoading={isLoading}
+            />
+          )}
         </div>
       </div>
 
@@ -109,16 +147,29 @@ export default function MyBalanceComponent() {
                 type="text"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                placeholder="100,000 ريال د.ج"
+                placeholder="100,000"
+                className="w-full"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-gray-700">
+                {t("index.reason")}
+              </label>
+              <Input
+                type="text"
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                placeholder={t("index.reason_placeholder")}
                 className="w-full"
               />
             </div>
             <div className="flex gap-3 pt-2">
               <Button
                 onClick={handleSendRequest}
+                disabled={isTopupLoading}
                 className="flex-1 bg-blue-500 hover:bg-blue-700 text-white"
               >
-                {t("index.send_request")}
+                {isTopupLoading ? t("index.sending") : t("index.send_request")}
               </Button>
               <Button
                 onClick={() => setIsDialogOpen(false)}

@@ -1,8 +1,20 @@
+"use client";
+
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import LanguageSwitcher from "./language-switcher";
 import { useTranslations } from "next-intl";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./ui/dialog";
+import { Button } from "./ui/button";
+import { ContactForm } from "./contact/contact-form";
 
 export default function Footer() {
   const t = useTranslations();
@@ -27,13 +39,52 @@ export default function Footer() {
             <h2 className="text-xl font-bold">الدعم</h2>
             <ul>
               <li>
-                <Link href={"/contact-us"}>اتصل بنا</Link>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="hover:bg-transparent text-white! hover:text-white p-0 h-auto w-auto"
+                    >
+                      {t("contact.title")}
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="md:max-w-[80vw] w-full">
+                    <DialogHeader className=" flex flex-col items-start gap-2">
+                      <DialogTitle> {t("contact.need_help")}</DialogTitle>
+                      <DialogDescription className="text-start">
+                        {t("contact.help_description")}
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="no-scrollbar w-full max-h-[80vh] overflow-y-auto px-4">
+                      <div className="flex md:flex-row flex-col gap-6 h-full">
+                        <div className="flex-1">
+                          <div className="mt-6">
+                            <ContactForm />
+                          </div>
+                        </div>
+                        <div className="md:w-80 md:h-full h-96 bg-gray-200/60 rounded-md flex justify-center items-center">
+                          {" "}
+                          <Image
+                            src="/imgs/contact_us.png"
+                            alt="contact us"
+                            width={1000}
+                            height={1000}
+                            quality={100}
+                            className="w-42 my-auto h-full object-contain"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>{" "}
               </li>
               <li>
-                <Link href={"/privacy-policy"}>سياسة الخصوصية</Link>
+                {/* privacy-policy */}
+                <Link href={"/"}>سياسة الخصوصية</Link>
               </li>
               <li>
-                <Link href={"/terms-and-conditions"}>الشروط والأحكام</Link>
+                {/* terms-and-conditions */}
+                <Link href={"/"}>الشروط والأحكام</Link>
               </li>
             </ul>
           </div>
@@ -44,13 +95,13 @@ export default function Footer() {
                 <Link href={"/"}>الرئيسية</Link>
               </li>
               <li>
-                <Link href={"/hotels"}>الفنادق</Link>
+                <Link href={"/search?hotel_type=hotel"}>الفنادق</Link>
               </li>
               <li>
-                <Link href={"/resorts"}>المنتجعات </Link>
+                <Link href={"/search?hotel_type=resort"}>المنتجعات </Link>
               </li>
               <li>
-                <Link href={"/apartments"}>شقق سياحية </Link>
+                <Link href={"/search?hotel_type=hostel"}>نزل </Link>
               </li>
             </ul>
           </div>

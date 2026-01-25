@@ -20,6 +20,7 @@ import {
   AlertDialogCancel,
   AlertDialogContent,
 } from "../ui/alert-dialog";
+import { PasswordResetProvider } from "./password-reset-context";
 
 interface AuthDialogProps {
   // children: React.ReactNode;
@@ -42,14 +43,22 @@ export default function AuthDialog({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
   const [type, setType] = useState<"login" | "otp" | "reset" | "forget">(
-    "login"
+    "login",
   );
+
+  // Reset form type to login when dialog closes
+  useEffect(() => {
+    if (!open) {
+      setType("login");
+    }
+  }, [open]);
+
   // Connect dots → carousel
   const onDotClick = useCallback(
     (index: number) => {
       if (embla) embla.scrollTo(index);
     },
-    [embla]
+    [embla],
   );
 
   // Sync selected index & snaps
@@ -73,9 +82,11 @@ export default function AuthDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="sm:max-w-7xl p-0 bg-[#F3F3F3] overflow-y-scroll max-h-[calc(100vh-2rem)] scrollbar-hide">
         <div className="relative flex flex-col md:flex-row rtl:md:flex-row-reverse gap-6 min-h-[500px] sm:px-14 py-10 px-4">
-          <AlertDialogCancel className="absolute hover:bg-white aspect-square w-auto top-2 end-2 rounded-full h-auto border-none bg-white text-gray-600">
-            X
-          </AlertDialogCancel>
+          <div className="absolute top-2 end-2">
+            <AlertDialogCancel className="  hover:bg-white aspect-square w-auto rounded-full h-auto border-none bg-white text-gray-600">
+              X
+            </AlertDialogCancel>
+          </div>
           <div className="hidden md:block md:w-1/2 p-6 border border-black/10 rounded-md">
             <Carousel
               plugins={[
@@ -84,9 +95,10 @@ export default function AuthDialog({
                 }),
               ]}
               className="relative w-full"
+              dir="ltr"
               setApi={(api) => setEmbla(api ?? null)} // ✅ FIXED
             >
-              <CarouselContent className="rtl:flex-row-reverse">
+              <CarouselContent className=" ">
                 {slides.map((slide) => (
                   <CarouselItem key={slide.id}>
                     <Image
@@ -110,7 +122,7 @@ export default function AuthDialog({
                 ))}
               </CarouselContent>
 
-              <div className="absolute md:-bottom-[50%] start-[50%] translate-x-[50%] ">
+              <div className="absolute md:-bottom-[50%] end-[50%] translate-x-[50%] ">
                 <CarouselDots
                   scrollSnaps={scrollSnaps}
                   selectedIndex={selectedIndex}
@@ -120,15 +132,17 @@ export default function AuthDialog({
             </Carousel>
           </div>
           <div className="w-full md:w-1/2 p-8 bg-white rounded-md shadow-md sm:order-2 -order-1">
-            {type === "login" ? (
-              <LoginForm type={type} setType={setType} />
-            ) : type === "otp" ? (
-              <OTPForm type={type} setType={setType} />
-            ) : type === "reset" ? (
-              <ResetPassForm type={type} setType={setType} />
-            ) : type === "forget" ? (
-              <ForgetPasswordForm type={type} setType={setType} />
-            ) : null}
+            <PasswordResetProvider>
+              {type === "login" ? (
+                <LoginForm type={type} setType={setType} onSuccess={() => onOpenChange(false)} />
+              ) : type === "otp" ? (
+                <OTPForm type={type} setType={setType} />
+              ) : type === "reset" ? (
+                <ResetPassForm type={type} setType={setType} />
+              ) : type === "forget" ? (
+                <ForgetPasswordForm type={type} setType={setType} />
+              ) : null}
+            </PasswordResetProvider>
           </div>
         </div>
       </AlertDialogContent>
