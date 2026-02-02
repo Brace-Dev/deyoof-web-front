@@ -13,7 +13,8 @@
     "error_email_invalid": "Invalid email address",
     "error_subject_required": "Subject is required",
     "error_message_min": "Message must be at least 10 characters",
-    "success_message": "Your message has been sent successfully"
+    "success_message": "Your message has been sent successfully",
+    "error_message": "Failed to send your message. Please try again."
   },
   "index": {
     "login": "Login",

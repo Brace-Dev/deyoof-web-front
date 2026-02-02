@@ -16,9 +16,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-import { Building2, Mail, FileText, MessageSquare } from "lucide-react";
+import { Building2, Mail, FileText, MessageSquare, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { api } from "@/lib/api";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
@@ -53,11 +54,22 @@ export function ContactForm() {
     mode: "onChange",
   });
 
-  function onSubmit(data: ContactFormValues) {
-    console.log("Contact form submitted:", data);
-    toast.success(t("contact.success_message"));
-    form.reset();
+  async function onSubmit(data: ContactFormValues) {
+    try {
+      await api.post("/contact-us", {
+        name: data.companyName,
+        email: data.email,
+        subject: data.subject,
+        message: data.message,
+      });
+      toast.success(t("contact.success_message"));
+      form.reset();
+    } catch {
+      toast.error(t("contact.error_message"));
+    }
   }
+
+  const isSubmitting = form.formState.isSubmitting;
 
   return (
     <Form {...form}>
@@ -157,8 +169,10 @@ export function ContactForm() {
         <div className="flex justify-end">
           <Button
             type="submit"
+            disabled={isSubmitting}
             className="md:w-40 w-full h-auto text-white font-bold py-3 rounded-md px-8 transition-colors"
           >
+            {isSubmitting && <Loader2 className="animate-spin me-2 h-4 w-4" />}
             {t("contact.send")}
           </Button>
         </div>

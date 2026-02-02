@@ -13,7 +13,8 @@
     "error_email_invalid": "البريد الإلكتروني غير صحيح",
     "error_subject_required": "الموضوع مطلوب",
     "error_message_min": "الرسالة يجب أن تكون 10 أحرف على الأقل",
-    "success_message": "تم إرسال رسالتك بنجاح"
+    "success_message": "تم إرسال رسالتك بنجاح",
+    "error_message": "فشل إرسال رسالتك. يرجى المحاولة مرة أخرى."
   },
   "index": {
     "login": "تسجيل الدخول",
