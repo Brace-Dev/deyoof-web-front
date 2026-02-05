@@ -4,7 +4,7 @@ import MobileApps from "@/components/mobile-apps";
 
 export default function Register() {
   return (
-    <div className=" p-6 space-y-6">
+    <div className=" p-6 space-y-6 container mx-auto">
       {/* breadcrumb */}
 
       <Breadcrumb

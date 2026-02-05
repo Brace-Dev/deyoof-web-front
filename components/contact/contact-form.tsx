@@ -56,7 +56,7 @@ export function ContactForm() {
 
   async function onSubmit(data: ContactFormValues) {
     try {
-      await api.post("/contact-us", {
+      await api.post("contact-us", {
         name: data.companyName,
         email: data.email,
         subject: data.subject,

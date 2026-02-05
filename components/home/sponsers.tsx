@@ -37,7 +37,7 @@ export default function Sponsers() {
     <div className="md:py-10 sm:py-6 py-4">
       <CustomizedCarousel
         items={carouselItems}
-        itemBasisClass="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6" 
+        itemBasisClass="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/5"
         className="max-w-none rtl:flex-row-reverse"
       />
     </div>
