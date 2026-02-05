@@ -26,6 +26,16 @@ export default function SearchCard() {
 
   const searchRef = useRef<HTMLDivElement>(null);
 
+  // Initialize searchTerm from destination_id when arriving via destination link
+  useEffect(() => {
+    if (initialFilters.destination_id && destinations.length > 0 && !searchTerm) {
+      const dest = destinations.find(
+        (d) => d.id === initialFilters.destination_id
+      );
+      if (dest) setSearchTerm(dest.name);
+    }
+  }, [destinations, initialFilters.destination_id]);
+
   // Save search to history
   const saveToHistory = (search: string) => {
     if (!search.trim()) return;
@@ -81,16 +91,24 @@ export default function SearchCard() {
     setSearchTerm(destination.name);
     saveToHistory(destination.name);
     setShowSuggestions(false);
-    // Update URL with city filter
-    updateUrl({ ...initialFilters, city: destination.name });
+    updateUrl({
+      ...initialFilters,
+      destination_id: destination.id,
+      city: undefined,
+      search: undefined,
+    });
   };
 
   // Handle search history selection
   const handleSelectHistory = (historyItem: string) => {
     setSearchTerm(historyItem);
     setShowSuggestions(false);
-    // Update URL with city filter
-    updateUrl({ ...initialFilters, city: historyItem });
+    updateUrl({
+      ...initialFilters,
+      search: historyItem,
+      destination_id: undefined,
+      city: undefined,
+    });
   };
 
   // Handle search submission
@@ -98,11 +116,19 @@ export default function SearchCard() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      // Update URL with city filter
-      updateUrl({ ...initialFilters, city: searchValue });
+      updateUrl({
+        ...initialFilters,
+        search: searchValue,
+        destination_id: undefined,
+        city: undefined,
+      });
     } else {
-      // Clear city filter if search is empty
-      updateUrl({ ...initialFilters, city: undefined });
+      updateUrl({
+        ...initialFilters,
+        search: undefined,
+        destination_id: undefined,
+        city: undefined,
+      });
     }
     setShowSuggestions(false);
   };
