@@ -93,6 +93,7 @@ export interface HotelsSearchParams {
   family_allowed?: boolean;
   pets_allowed?: boolean;
   pay_on_arrival?: boolean;
+  destination_id?: number;
 }
 
 // API Response
@@ -129,6 +130,7 @@ export interface HotelsFilterState {
   family_allowed?: boolean;
   pets_allowed?: boolean;
   pay_on_arrival?: boolean;
+  destination_id?: number;
 }
 
 // Facilities API Response

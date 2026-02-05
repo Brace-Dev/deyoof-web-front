@@ -48,6 +48,9 @@ function parseUrlToFilters(
   const payOnArrival = searchParams.get("pay_on_arrival");
   if (payOnArrival === "true") filters.pay_on_arrival = true;
 
+  const destinationId = searchParams.get("destination_id");
+  if (destinationId) filters.destination_id = parseInt(destinationId, 10);
+
   return filters;
 }
 
@@ -71,6 +74,8 @@ function filtersToUrlParams(filters: HotelsFilterState): URLSearchParams {
   if (filters.family_allowed) params.set("family_allowed", "true");
   if (filters.pets_allowed) params.set("pets_allowed", "true");
   if (filters.pay_on_arrival) params.set("pay_on_arrival", "true");
+  if (filters.destination_id !== undefined)
+    params.set("destination_id", filters.destination_id.toString());
 
   return params;
 }

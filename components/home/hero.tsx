@@ -1,26 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { Search, X, MapPin } from "lucide-react";
+import { Search, X, MapPin, Loader2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
 import DateRangePicker from "../date-range-picker";
 import { useRouter } from "@/navigation";
+import { useDestinations } from "@/hooks";
+import type { Destination } from "@/types/hotel";
 
 export default function Hero() {
   const t = useTranslations();
   const router = useRouter();
-  const destinations = [
-    { id: "rotana", name: "فندق روتانا رويال", city: "دبي" },
-    { id: "burj", name: "برج العرب", city: "دبي" },
-    { id: "atlantic", name: "فندق أتلانتس النخلة", city: "دبي" },
-    { id: "ritz", name: "فندق ريتز كارلتون", city: "أبو ظبي" },
-    { id: "four-seasons", name: "فور سيزون", city: "الرياض" },
-    { id: "marriott", name: "فندق ماريوت", city: "جدة" },
-    { id: "hilton", name: "هيلتون", city: "الدوحة" },
-    { id: "intercontinental", name: "إنتركونتيننتال", city: "البحرين" },
-  ];
+  const { destinations, isLoading: isLoadingDestinations } = useDestinations();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -66,7 +59,7 @@ export default function Hero() {
   const filteredDestinations = destinations.filter(
     (destination) =>
       destination.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      destination.city.toLowerCase().includes(searchTerm.toLowerCase()),
+      destination.country.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   // Handle click outside to close suggestions
@@ -87,14 +80,11 @@ export default function Hero() {
   }, []);
 
   // Handle destination selection
-  const handleSelectDestination = (destination: {
-    name: string;
-    city: string;
-  }) => {
-    const searchValue = `${destination.name} - ${destination.city}`;
-    setSearchTerm(searchValue);
-    saveToHistory(searchValue);
+  const handleSelectDestination = (destination: Destination) => {
+    setSearchTerm(destination.name);
+    saveToHistory(destination.name);
     setShowSuggestions(false);
+    router.push(`/search?destination_id=${destination.id}`);
   };
 
   // Handle search history selection
@@ -108,9 +98,7 @@ export default function Hero() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      // console.log("Searching for:", searchValue);
-      Example: router.push(`/search?q=${encodeURIComponent(searchValue)}`);
-      // alert(`سيتم البحث عن: ${searchValue}`);
+      router.push(`/search?search=${encodeURIComponent(searchValue)}`);
     }
   };
 
@@ -213,25 +201,33 @@ export default function Hero() {
                   {/* Common Search Suggestions */}
                   {showSearchHistory && (
                     <>
-                      <div className="px-3 py-2 pb-0 mt-4">
-                        <div className="flex sm:text-lg font-bold items-center gap-2 text-black">
-                          <span className="sm:text-md text-xs">
-                            {t("index.common_destination")}
-                          </span>
-                        </div>
-                      </div>
-                      {destinations.slice(0, 5).map((destination) => (
-                        <div
-                          key={destination.id}
-                          onClick={() => handleSelectDestination(destination)}
-                          className="sm:text-md text-xs flex text-muted-foreground justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
-                        >
-                          <div className="flex gap-2 items-center">
-                            <MapPin className="sm:size-5 size-4" />
-                            <span className="">{destination.name}</span>
+                      {destinations.length > 0 && (
+                        <div className="px-3 py-2 pb-0 mt-4">
+                          <div className="flex sm:text-lg font-bold items-center gap-2 text-black">
+                            <span className="sm:text-md text-xs">
+                              {t("index.common_destination")}
+                            </span>
                           </div>
                         </div>
-                      ))}
+                      )}
+                      {isLoadingDestinations ? (
+                        <div className="flex items-center justify-center py-4">
+                          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+                        </div>
+                      ) : (
+                        destinations.slice(0, 5).map((destination) => (
+                          <div
+                            key={destination.id}
+                            onClick={() => handleSelectDestination(destination)}
+                            className="sm:text-md text-xs flex text-muted-foreground justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                          >
+                            <div className="flex gap-2 items-center">
+                              <MapPin className="sm:size-5 size-4" />
+                              <span>{destination.name}</span>
+                            </div>
+                          </div>
+                        ))
+                      )}
                     </>
                   )}
 
@@ -250,7 +246,7 @@ export default function Hero() {
                                 {destination.name}
                               </span>
                               <span className="text-xs text-gray-500">
-                                {destination.city}
+                                {destination.country}
                               </span>
                             </div>
                           </div>
@@ -309,7 +305,7 @@ export default function Hero() {
           <Button
             onClick={handleSearch}
             disabled={!searchTerm.trim()}
-            className="px-10 sm:min-w-44 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] translate-x-[50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
+            className="px-10 sm:min-w-44 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] rtl:translate-x-[50%] translate-x-[-50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
           >
             <Search className="sm:size-6 size-5" />
             <span>{t("index.search")}</span>
