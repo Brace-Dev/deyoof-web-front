@@ -176,7 +176,7 @@ export default function ContactInfo() {
                     <div className="relative">
                       <FormControl>
                         <Input
-                          placeholder="مثال: عمر"
+                          placeholder={t("index.example_first_name")}
                           className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                           {...field}
                         />
@@ -198,7 +198,7 @@ export default function ContactInfo() {
                     <div className="relative">
                       <FormControl>
                         <Input
-                          placeholder="مثال: نعمان"
+                          placeholder={t("index.example_family_name")}
                           className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                           {...field}
                         />
@@ -222,7 +222,7 @@ export default function ContactInfo() {
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="رقم الموبايل"
+                        placeholder={t("index.mobile_number_placeholder")}
                         className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                         {...field}
                       />
@@ -246,7 +246,7 @@ export default function ContactInfo() {
                     <FormControl>
                       <Input
                         type="email"
-                        placeholder="البريد الإلكتروني"
+                        placeholder={t("index.email_placeholder")}
                         className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                         {...field}
                       />
@@ -295,7 +295,7 @@ export default function ContactInfo() {
                         <div className="relative">
                           <FormControl>
                             <Input
-                              placeholder="مثال: عمر"
+                              placeholder={t("index.example_first_name")}
                               className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                               {...field}
                             />
@@ -317,7 +317,7 @@ export default function ContactInfo() {
                         <div className="relative">
                           <FormControl>
                             <Input
-                              placeholder="مثال: نعمان"
+                              placeholder={t("index.example_family_name")}
                               className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                               {...field}
                             />
@@ -340,7 +340,7 @@ export default function ContactInfo() {
                       <div className="relative">
                         <FormControl>
                           <Input
-                            placeholder="رقم الموبايل"
+                            placeholder={t("index.mobile_number_placeholder")}
                             className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                             {...field}
                           />

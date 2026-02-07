@@ -1,5 +1,5 @@
 "use client";
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import { ChevronUp, Loader2 } from "lucide-react";
 import { AccommodationType, FilterSectionProps } from "./types/types";
 import { Button } from "../ui/button";
@@ -11,19 +11,25 @@ import { useFacilities } from "@/hooks";
 import type { HotelsFilterState } from "@/types/hotel";
 import type { Pagination } from "@/types/global";
 
-const STAR_RATINGS = [
-  { id: "5star", label: "5 نجوم", value: 5 },
-  { id: "4star", label: "4 نجوم", value: 4 },
-  { id: "3star", label: "3 نجوم", value: 3 },
-  { id: "2star", label: "نجمتان", value: 2 },
-  { id: "1star", label: "نجمة واحدة", value: 1 },
-] as const;
+function useStarRatings() {
+  const t = useTranslations();
+  return useMemo(() => [
+    { id: "5star", label: t("index.star_5"), value: 5 },
+    { id: "4star", label: t("index.star_4"), value: 4 },
+    { id: "3star", label: t("index.star_3"), value: 3 },
+    { id: "2star", label: t("index.star_2"), value: 2 },
+    { id: "1star", label: t("index.star_1"), value: 1 },
+  ] as const, [t]);
+}
 
-const ACCOMMODATION_TYPES: AccommodationType[] = [
-  { id: "hotel", label: "فندق", value: "hotel" },
-  { id: "resort", label: "منتجعات", value: "resort" },
-  { id: "hostel", label: "نزل", value: "hostel" },
-];
+function useAccommodationTypes() {
+  const t = useTranslations();
+  return useMemo((): AccommodationType[] => [
+    { id: "hotel", label: t("index.hotel"), value: "hotel" },
+    { id: "resort", label: t("index.resorts"), value: "resort" },
+    { id: "hostel", label: t("index.hostels"), value: "hostel" },
+  ], [t]);
+}
 
 interface HotelFilterSidebarProps {
   onFilterChange?: (filters: Partial<HotelsFilterState>) => void;
@@ -75,6 +81,8 @@ export default function HotelFilterSidebar({
 }: HotelFilterSidebarProps) {
   const t = useTranslations();
   const { facilities, isLoading: facilitiesLoading } = useFacilities();
+  const STAR_RATINGS = useStarRatings();
+  const ACCOMMODATION_TYPES = useAccommodationTypes();
 
   // Initialize state from URL params (initialFilters)
   const [priceRange, setPriceRange] = useState<[number, number]>(() => [

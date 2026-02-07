@@ -78,7 +78,7 @@ export default function CartBar() {
               {items.map((item, index) => (
                 <React.Fragment key={item.id}>
                   <div className="flex items-start justify-between py-4">
-                    <div className="flex-1 text-right">
+                    <div className="flex-1 text-start">
                       <h4 className="font-bold text-base text-gray-900 mb-1">
                         {item.title}
                       </h4>
@@ -104,7 +104,7 @@ export default function CartBar() {
               {/* Taxes and Fees */}
               <div className="border-t border-gray-200" />
               <div className="flex items-center justify-between py-4">
-                <div className="text-right">
+                <div className="text-start">
                   <p className="font-semibold text-base text-gray-900">
                     الضرائب والرسوم
                   </p>
@@ -119,7 +119,7 @@ export default function CartBar() {
               {/* Total */}
               <div className="border-t border-gray-200" />
               <div className="flex items-start justify-between py-4 -mx-6 px-6 rounded-lg">
-                <div className="text-right">
+                <div className="text-start">
                   <p className="font-bold text-lg text-blue-600 mb-1">
                     الإجمالي
                   </p>

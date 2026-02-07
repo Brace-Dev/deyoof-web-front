@@ -25,14 +25,25 @@ export default function SearchCard() {
   });
 
   const searchRef = useRef<HTMLDivElement>(null);
-
+  const hasInitializedFromDestination = useRef(false);
   // Initialize searchTerm from destination_id when arriving via destination link
   useEffect(() => {
-    if (initialFilters.destination_id && destinations.length > 0 && !searchTerm) {
+    // Only proceed if we haven't initialized yet and data is finally available
+    if (
+      !hasInitializedFromDestination.current &&
+      destinations.length > 0 &&
+      initialFilters.destination_id
+    ) {
       const dest = destinations.find(
-        (d) => d.id === initialFilters.destination_id
+        (d) => d.id === initialFilters.destination_id,
       );
-      if (dest) setSearchTerm(dest.name);
+
+      if (dest) {
+        // Set the ref first to prevent any potential re-runs
+        hasInitializedFromDestination.current = true;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setSearchTerm(dest.name);
+      }
     }
   }, [destinations, initialFilters.destination_id]);
 
@@ -65,8 +76,10 @@ export default function SearchCard() {
   // Filter destinations based on search term
   const filteredDestinations = destinations.filter(
     (destination) =>
-      destination.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      destination.country.toLowerCase().includes(searchTerm.toLowerCase())
+      (destination.name &&
+        destination.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (destination.country &&
+        destination.country.toLowerCase().includes(searchTerm.toLowerCase())),
   );
 
   // Handle click outside to close suggestions

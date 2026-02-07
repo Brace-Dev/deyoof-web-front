@@ -69,7 +69,7 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
           />
         </div>
         <h2 className="sm:text-2xl text-lg font-bold text-gray-800">
-          تسجيل الدخول{" "}
+          {t("index.login_title")}
         </h2>
         <FormField
           control={form.control}
@@ -77,7 +77,7 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                رقم الهاتف أو البريد الإلكتروني
+                {t("index.phone_or_email_label")}
               </FormLabel>
               <div className="relative">
                 <FormControl>
@@ -100,13 +100,13 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                كلمة المرور
+                {t("index.password_label")}
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
                     type="password"
-                    placeholder="أدخل كلمة المرور"
+                    placeholder={t("index.enter_password_placeholder")}
                     className="w-full pe-12 ps-12  border-gray-300 rounded-lg h-12"
                     {...field}
                   />
@@ -125,7 +125,7 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
             onClick={() => setType("forget")}
             className="text-gray-600 p-0 h-auto was-validated bg-transparent hover:bg-transparent hover:text-gray-800 transition-colors"
           >
-            نسيت كلمة المرور؟
+            {t("index.forgot_password")}
           </Button>
         </div>
 
@@ -141,17 +141,17 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
           disabled={isLoading}
         >
-          {isLoading ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
+          {isLoading ? t("index.logging_in") : t("index.login_title")}
         </Button>
 
         <div className="text-center mt-6 text-sm">
           <p className="text-gray-600">
-            ليس لديك حساب؟{" "}
+            {t("index.no_account")}{" "}
             <Link
               href="/register"
               className="font-bold text-blue-600 transition-colors"
             >
-              أنشئ حساباً جديداً
+              {t("index.create_new_account")}
             </Link>
           </p>
         </div>

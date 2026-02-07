@@ -58,8 +58,8 @@ export default function Hero() {
   // Filter destinations based on search term
   const filteredDestinations = destinations.filter(
     (destination) =>
-      destination.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      destination.country.toLowerCase().includes(searchTerm.toLowerCase()),
+      (destination.name && destination.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (destination.country && destination.country.toLowerCase().includes(searchTerm.toLowerCase())),
   );
 
   // Handle click outside to close suggestions

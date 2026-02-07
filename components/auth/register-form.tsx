@@ -132,12 +132,12 @@ export function RegisterForm() {
             render={({ field }) => (
               <FormItem className="space-y-2">
                 <FormLabel className="font-medium text-gray-700">
-                  الاسم
+                  {t("index.name_label")}
                 </FormLabel>
                 <div className="relative">
                   <FormControl>
                     <Input
-                      placeholder="الاسم"
+                      placeholder={t("index.name_label")}
                       className="w-full ps-3 border-gray-300 rounded-lg h-12"
                       {...field}
                     />
@@ -156,12 +156,12 @@ export function RegisterForm() {
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="font-medium text-gray-700">
-                    الاسم الأول
+                    {t("index.first_name_label")}
                   </FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="الاسم الأول"
+                        placeholder={t("index.first_name_label")}
                         className="w-full ps-3 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -177,12 +177,12 @@ export function RegisterForm() {
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="font-medium text-gray-700">
-                    الاسم الأخير
+                    {t("index.last_name_label")}
                   </FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="الاسم الأخير"
+                        placeholder={t("index.last_name_label")}
                         className="w-full ps-3 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -201,12 +201,12 @@ export function RegisterForm() {
             render={({ field }) => (
               <FormItem className="space-y-2">
                 <FormLabel className="font-medium text-gray-700">
-                  البريد الإلكتروني
+                  {t("index.email_label")}
                 </FormLabel>
                 <div className="relative">
                   <FormControl>
                     <Input
-                      placeholder="البريد الإلكتروني"
+                      placeholder={t("index.email_label")}
                       className="w-full ps-3 border-gray-300 rounded-lg h-12"
                       {...field}
                     />
@@ -224,7 +224,7 @@ export function RegisterForm() {
             render={({ field }) => (
               <FormItem className="space-y-2">
                 <FormLabel className="font-medium text-gray-700">
-                  رقم الهاتف
+                  {t("index.phone_label")}
                 </FormLabel>
                 <div className="relative">
                   <FormControl>
@@ -248,13 +248,13 @@ export function RegisterForm() {
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="font-medium text-gray-700">
-                    كلمة المرور
+                    {t("index.password_label")}
                   </FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input
                         type="password" // Consider adding state to toggle visibility
-                        placeholder="أدخل كلمة المرور"
+                        placeholder={t("index.enter_password_placeholder")}
                         className="w-full ps-10 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -272,13 +272,13 @@ export function RegisterForm() {
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="font-medium text-gray-700">
-                    تأكيد كلمة المرور
+                    {t("index.confirm_password_label")}
                   </FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input
                         type="password" // Consider adding state to toggle visibility
-                        placeholder="أدخل كلمة المرور"
+                        placeholder={t("index.enter_password_placeholder")}
                         className="w-full ps-10 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -320,14 +320,14 @@ export function RegisterForm() {
             className="w-full bg-teal-500 hover:bg-teal-600 h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
             disabled={isLoading}
           >
-            {isLoading ? "جاري إرسال رمز التحقق..." : "إرسال رمز التحقق"}
+            {isLoading ? t("index.sending_otp") : t("index.send_otp")}
           </Button>
         </form>
       </Form>
       {/* Login Link */}
       <div className="text-center mt-6 text-sm">
         <p className="text-gray-600">
-          لديك حساب؟{" "}
+          {t("index.have_account")}{" "}
           {/* The image says 'تسجيل الدخول' (Login) which matches switching to the Login form */}
           <Button
             type="button"
@@ -335,7 +335,7 @@ export function RegisterForm() {
             onClick={handleLoginClick}
             className="font-bold hover:bg-transparent p-0 w-auto h-auto transition-colors"
           >
-            تسجيل الدخول
+            {t("index.login_title")}
           </Button>
         </p>
       </div>

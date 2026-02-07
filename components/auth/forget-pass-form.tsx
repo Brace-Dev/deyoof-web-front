@@ -64,29 +64,29 @@ export function ForgetPasswordForm({ setType }: AuthFormProps) {
           />
         </div>
         <h2 className="sm:text-2xl text-lg font-bold text-gray-800">
-          نسيت كلمة المرور
+          {t("index.forgot_password_title")}
         </h2>
 
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem className="space-y-2">
-              <FormLabel className=" font-medium text-gray-700">
-                البريد الإلكتروني
+            <FormItem className="space-y-2 text-start">
+              <FormLabel className="text-start font-medium text-gray-700">
+                {t("index.email_label")}
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
                     type="email"
-                    placeholder="أدخل عنوان البريد الإلكتروني"
-                    className="w-full ps-12 border-gray-300 rounded-lg h-12 text-right"
+                    placeholder={t("index.enter_email_placeholder")}
+                    className="w-full ps-12 border-gray-300 rounded-lg h-12 text-start"
                     {...field}
                   />
                 </FormControl>
                 <Mail className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
               </div>
-              <FormMessage className="text-right" />
+              <FormMessage className="text-start" />
             </FormItem>
           )}
         />
@@ -103,17 +103,17 @@ export function ForgetPasswordForm({ setType }: AuthFormProps) {
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
           disabled={isLoading}
         >
-          {isLoading ? "جاري الإرسال..." : "متابعة"}
+          {isLoading ? t("index.submitting") : t("index.continue")}
         </Button>
 
         <div className="text-center mt-4 text-sm">
           <p className="text-gray-600">
-            غيرت رأيك؟{" "}
+            {t("index.changed_mind")}{" "}
             <Button
               onClick={() => setType("login")}
               className="font-bold p-0 h-auto bg-transparent hover:bg-transparent text-blue-600"
             >
-              تسجيل الدخول
+              {t("index.login_title")}
             </Button>
           </p>
         </div>

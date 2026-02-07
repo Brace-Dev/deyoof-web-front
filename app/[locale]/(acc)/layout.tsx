@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { useUser } from "@/hooks";
 import AuthDialog from "@/components/auth/auth-dialog";
+import { useTranslations } from "next-intl";
 
 interface AccLayoutProps {
   children: React.ReactNode;
 }
 
 export default function AccLayout({ children }: AccLayoutProps) {
+  const t = useTranslations();
   const { isLoggedIn, isHydrated } = useUser();
   // Derive dialog visibility directly from auth state - no useEffect needed
   const [showAuthDialog, setShowAuthDialog] = useState(true);
@@ -28,10 +30,10 @@ export default function AccLayout({ children }: AccLayoutProps) {
       <>
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center p-4">
           <h2 className="text-xl font-bold text-gray-800 mb-2">
-            يرجى تسجيل الدخول
+            {t("index.please_login")}
           </h2>
           <p className="text-gray-600 mb-4">
-            للوصول إلى هذه الصفحة، يرجى تسجيل الدخول إلى حسابك
+            {t("index.login_required_message")}
           </p>
         </div>
         <AuthDialog open={showAuthDialog} onOpenChange={setShowAuthDialog} />

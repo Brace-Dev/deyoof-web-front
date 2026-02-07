@@ -109,7 +109,7 @@ export function ContactForm() {
                 <FormControl>
                   <Input
                     type="email"
-                    placeholder="example@company.com"
+                    placeholder={t("index.example_email")}
                     className="w-full ps-12 border-gray-300 rounded-lg h-auto"
                     {...field}
                   />

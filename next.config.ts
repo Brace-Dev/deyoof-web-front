@@ -10,10 +10,12 @@ const nextConfig: NextConfig = {
       {
         protocol: "http",
         hostname: "project.bracedev.com",
+        pathname: "/api/public/attachments/**",
       },
       {
         protocol: "https",
         hostname: "project.bracedev.com",
+        pathname: "/api/public/attachments/**",
       },
     ],
   },

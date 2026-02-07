@@ -256,7 +256,7 @@ export default function ProfileForm() {
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="Ex:Omar"
+                        placeholder={t("index.example_first_name")}
                         className="w-full ps-12 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -279,7 +279,7 @@ export default function ProfileForm() {
                   <div className="relative">
                     <FormControl>
                       <Input
-                        placeholder="Ex:noaman"
+                        placeholder={t("index.example_family_name")}
                         className="w-full ps-12 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
@@ -328,7 +328,7 @@ export default function ProfileForm() {
                 <div className="relative">
                   <FormControl>
                     <Input
-                      placeholder="EX:0marnoaman@info.com"
+                      placeholder={t("index.example_email")}
                       className="w-full ps-12 border-gray-300 rounded-lg h-12"
                       {...field}
                     />

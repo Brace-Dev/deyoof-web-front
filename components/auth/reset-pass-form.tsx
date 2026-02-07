@@ -78,7 +78,7 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
           />
         </div>
         <h2 className="sm:text-2xl text-lg text-center font-bold text-gray-800">
-          كلمة المرور الجديدة{" "}
+          {t("index.new_password_title")}
         </h2>
         <FormField
           control={form.control}
@@ -86,13 +86,13 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                كلمة المرور الجديدة
+                {t("index.new_password_label")}
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
                     type={showPassword ? "text" : "password"}
-                    placeholder="أدخل كلمة المرور"
+                    placeholder={t("index.enter_password_placeholder")}
                     className="w-full pe-12 ps-12 border-gray-300 rounded-lg h-12"
                     {...field}
                   />
@@ -121,13 +121,13 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                تأكيد كلمة المرور الجديدة
+                {t("index.confirm_new_password_label")}
               </FormLabel>
               <div className="relative">
                 <FormControl>
                   <Input
                     type={showConfirmPassword ? "text" : "password"}
-                    placeholder="أدخل كلمة المرور مرة أخرى"
+                    placeholder={t("index.enter_password_again")}
                     className="w-full pe-12 ps-12 border-gray-300 rounded-lg h-12"
                     {...field}
                   />
@@ -162,7 +162,7 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
           disabled={isLoading}
         >
-          {isLoading ? "جاري الإرسال..." : "تأكيد"}
+          {isLoading ? t("index.submitting") : t("index.confirm")}
         </Button>
       </form>
     </Form>

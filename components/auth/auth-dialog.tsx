@@ -9,6 +9,7 @@ import {
 import { CarouselDots } from "../ui/carousel-dots";
 import { useEffect, useState, useCallback } from "react";
 import type { EmblaCarouselType } from "embla-carousel";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Autoplay from "embla-carousel-autoplay";
 import { LoginForm } from "./login-form";
@@ -33,6 +34,7 @@ export default function AuthDialog({
   open,
   onOpenChange,
 }: AuthDialogProps) {
+  const t = useTranslations();
   const slides = [
     { id: 1, img: "/imgs/login.svg" },
     { id: 2, img: "/imgs/forget-pass.svg" },
@@ -81,7 +83,7 @@ export default function AuthDialog({
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="sm:max-w-7xl p-0 bg-[#F3F3F3] overflow-y-scroll max-h-[calc(100vh-2rem)] scrollbar-hide">
-        <div className="relative flex flex-col md:flex-row rtl:md:flex-row-reverse gap-6 min-h-[500px] sm:px-14 py-10 px-4">
+        <div className="relative flex flex-col md:flex-row-reverse rtl:md:flex-row-reverse gap-6 min-h-[500px] sm:px-14 py-10 px-4">
           <div className="absolute top-2 end-2">
             <AlertDialogCancel className="  hover:bg-white aspect-square w-auto rounded-full h-auto border-none bg-white text-gray-600">
               X
@@ -110,13 +112,11 @@ export default function AuthDialog({
                     />
                     <div className="text-black text-center space-y-4 mt-4">
                       <h3 className="text-xl font-bold">
-                        أستكشف <span className="text-primary">عالم</span>{" "}
-                        <span className="text-blue-700">ضيوف</span>
+                        {t("auth_dialog.explore_title")}{" "}
+                        <span className="text-primary">{t("auth_dialog.world")}</span>{" "}
+                        <span className="text-blue-700">{t("auth_dialog.deyoof")}</span>
                       </h3>
-                      <p>
-                        قم بتسجيل الدخول و أستكشف عالم ضيوف حيث نوفر كافة العروض
-                        الحصرية لفنادق العراق
-                      </p>
+                      <p>{t("auth_dialog.explore_description")}</p>
                     </div>
                   </CarouselItem>
                 ))}

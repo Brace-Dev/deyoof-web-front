@@ -68,10 +68,10 @@ export default function OTPForm({ setType }: AuthFormProps) {
         </div>
         <div className="space-y-2">
           <h2 className="sm:text-2xl text-lg text-center font-bold text-gray-800">
-            رمز التحقق
+            {t("index.verification_code")}
           </h2>
           <p className="text-center">
-            يرجى إدخال الرمز الذي تلقيته عبر البريد الإلكتروني
+            {t("index.otp_instruction")}
           </p>
           {email && (
             <p className="text-center text-sm text-gray-500" dir="ltr">
@@ -132,32 +132,32 @@ export default function OTPForm({ setType }: AuthFormProps) {
           className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
           disabled={isLoading}
         >
-          {isLoading ? "جاري الإرسال..." : "تأكيد"}
+          {isLoading ? t("index.submitting") : t("index.confirm")}
         </Button>
 
         <div className="text-center mt-4 text-sm">
           <p className="text-gray-600">
-            لم تستلم الرمز؟{" "}
+            {t("index.didnt_receive_code")}{" "}
             <Button
               type="button"
               onClick={handleResend}
               disabled={isLoading}
               className="font-bold p-0 h-auto bg-transparent hover:bg-transparent text-blue-600"
             >
-              إعادة الإرسال
+              {t("index.resend")}
             </Button>
           </p>
         </div>
 
         <div className="text-center text-sm">
           <p className="text-gray-600">
-            غيرت رأيك؟{" "}
+            {t("index.changed_mind")}{" "}
             <Button
               type="button"
               onClick={() => setType("forget")}
               className="font-bold p-0 h-auto bg-transparent hover:bg-transparent text-blue-600"
             >
-              رجوع
+              {t("index.go_back")}
             </Button>
           </p>
         </div>

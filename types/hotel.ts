@@ -145,7 +145,9 @@ export interface FacilitiesResponse extends ApiResponseBase {
 export interface Destination {
   id: number;
   name: string;
-  country: string;
+  image: string;
+  total_hotels?: number;
+  country?: string;
 }
 
 // Destinations API Response

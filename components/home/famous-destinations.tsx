@@ -22,6 +22,7 @@ function DestinationCard({ imgSrc, title }: DestinationCardProps) {
           src={imgSrc}
           alt={title}
           fill
+          unoptimized
           sizes="(max-width: 640px) 100vw, 50vw"
           className="absolute top-0 object-cover transition-transform duration-500 group-hover:scale-110"
         />
@@ -65,7 +66,7 @@ export default function FamousDestinations() {
   const carouselItems = destinations.map((destination) => ({
     id: destination.id,
     content: (
-      <DestinationCard imgSrc="/imgs/hotel.png" title={destination.name} />
+      <DestinationCard imgSrc={destination.image} title={destination.name} />
     ),
   }));
 

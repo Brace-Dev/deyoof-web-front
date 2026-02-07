@@ -31,12 +31,11 @@ export default function Footer() {
               className="w-28"
             />
             <p className="max-w-md">
-              لوريم إيبسوم دولور سيت أميت، كونسيكتتور أديبيسكنغ إليت. نونك
-              فولتبات ليبرو إت فيلت إنتردوم، أك أليكت أوديو ماتي.
+              {t("index.footer_description")}
             </p>
           </div>
           <div className="space-y-4">
-            <h2 className="text-xl font-bold">الدعم</h2>
+            <h2 className="text-xl font-bold">{t("index.support")}</h2>
             <ul>
               <li>
                 <Dialog>
@@ -80,37 +79,37 @@ export default function Footer() {
               </li>
               <li>
                 {/* privacy-policy */}
-                <Link href={"/"}>سياسة الخصوصية</Link>
+                <Link href={"/"}>{t("index.privacy_policy")}</Link>
               </li>
               <li>
                 {/* terms-and-conditions */}
-                <Link href={"/"}>الشروط والأحكام</Link>
+                <Link href={"/"}>{t("index.terms_conditions")}</Link>
               </li>
             </ul>
           </div>
           <div className="space-y-4">
-            <h2 className="text-xl font-bold">روابط سريعة</h2>
+            <h2 className="text-xl font-bold">{t("index.quick_links")}</h2>
             <ul>
               <li>
-                <Link href={"/"}>الرئيسية</Link>
+                <Link href={"/"}>{t("index.home")}</Link>
               </li>
               <li>
-                <Link href={"/search?hotel_type=hotel"}>الفنادق</Link>
+                <Link href={"/search?hotel_type=hotel"}>{t("index.hotels")}</Link>
               </li>
               <li>
-                <Link href={"/search?hotel_type=resort"}>المنتجعات </Link>
+                <Link href={"/search?hotel_type=resort"}>{t("index.resorts")}</Link>
               </li>
               <li>
-                <Link href={"/search?hotel_type=hostel"}>نزل </Link>
+                <Link href={"/search?hotel_type=hostel"}>{t("index.hostels")}</Link>
               </li>
             </ul>
           </div>
           <div className="space-y-4 flex flex-col items-start">
-            <h2 className="text-xl font-bold">الهاتف المحمول</h2>
+            <h2 className="text-xl font-bold">{t("index.mobile")}</h2>
             <div className="border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
               <div className="text-sm">
-                <p>احصل عليه من</p>
-                <p>متجر التطبيقات</p>
+                <p>{t("index.get_it_from")}</p>
+                <p>{t("index.app_store")}</p>
               </div>
               <div className="max-w-sm border-s border-s-white/40 ps-4">
                 <Image
@@ -124,8 +123,8 @@ export default function Footer() {
             </div>
             <div className="border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
               <div className="text-sm">
-                <p>قم بتنزيله من</p>
-                <p>جوجل بلاي</p>
+                <p>{t("index.download_from")}</p>
+                <p>{t("index.google_play")}</p>
               </div>
               <div className="max-w-sm border-s border-s-white/40 ps-4">
                 <Image
