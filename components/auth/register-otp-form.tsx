@@ -71,7 +71,7 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
       // No pending verification means email is already verified or code expired
       // Clear local pending state and redirect to login
       clearPendingVerification();
-      toast.info("بريدك الإلكتروني تم التحقق منه بالفعل. يرجى تسجيل الدخول");
+      toast.info(t("index.email_already_verified"));
       onSuccess();
     }
   }
@@ -102,13 +102,13 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
               className="p-0 h-auto hover:bg-transparent"
             >
               <ArrowRight className="w-5 h-5 ml-1" />
-              رجوع
+              {t("index.go_back")}
             </Button>
             <h2 className="sm:text-2xl text-lg text-center font-bold text-gray-800">
-              تأكيد البريد الإلكتروني
+              {t("index.verify_email_title")}
             </h2>
             <p className="text-center text-gray-600">
-              يرجى إدخال رمز التحقق الذي تم إرساله إلى
+              {t("index.verify_email_instruction")}
             </p>
             {pendingEmail && (
               <p className="text-center font-medium text-primary">
@@ -169,12 +169,12 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
             className="w-full h-auto text-white font-bold py-3 rounded-md text-lg transition-colors"
             disabled={isLoading}
           >
-            {isLoading ? "جاري التحقق..." : "تأكيد"}
+            {isLoading ? t("index.verifying") : t("index.confirm")}
           </Button>
 
           <div className="text-center mt-4 text-sm">
             <p className="text-gray-600">
-              لم تستلم الرمز؟{" "}
+              {t("index.didnt_receive_code")}{" "}
               <Button
                 type="button"
                 variant="ghost"
@@ -182,7 +182,7 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
                 disabled={isLoading}
                 className="font-bold p-0 h-auto hover:bg-transparent text-primary transition-colors"
               >
-                إعادة الإرسال
+                {t("index.resend")}
               </Button>
             </p>
           </div>

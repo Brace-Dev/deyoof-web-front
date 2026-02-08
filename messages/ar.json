@@ -320,6 +320,10 @@
     "please_login": "يرجى تسجيل الدخول",
     "login_required_message": "للوصول إلى هذه الصفحة، يرجى تسجيل الدخول إلى حسابك",
     "site_title": "ضيوف العراق",
-    "site_description": "موقع حجز الفنادق والسفر"
+    "site_description": "موقع حجز الفنادق والسفر",
+    "verify_email_title": "تأكيد البريد الإلكتروني",
+    "verify_email_instruction": "يرجى إدخال رمز التحقق الذي تم إرساله إلى",
+    "email_already_verified": "بريدك الإلكتروني تم التحقق منه بالفعل. يرجى تسجيل الدخول",
+    "phone_placeholder": "EX: +964 750 123 4567"
   }
 }

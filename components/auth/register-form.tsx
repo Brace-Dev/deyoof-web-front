@@ -17,9 +17,10 @@ import { Input } from "@/components/ui/input";
 // import { Checkbox } from "@/components/ui/checkbox";
 import { Lock, Eye, User, Pen } from "lucide-react";
 import AuthDialog from "./auth-dialog";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAuth, useUser } from "@/hooks";
+import { useAuthActions } from "@/lib/auth-store";
 import { RegisterOTPForm } from "./register-otp-form";
 
 const createFormSchema = (t: (key: string) => string) =>
@@ -70,6 +71,13 @@ export function RegisterForm() {
   const [showOTP, setShowOTP] = useState(false);
   const { register, isLoading } = useAuth();
   const { hasPendingVerification } = useUser();
+  const { clearPendingVerification } = useAuthActions();
+
+  useEffect(() => {
+    return () => {
+      clearPendingVerification();
+    };
+  }, [clearPendingVerification]);
 
   const handleLoginClick = useCallback(() => {
     setIsAuthDialogOpen(true);
@@ -229,7 +237,7 @@ export function RegisterForm() {
                 <div className="relative">
                   <FormControl>
                     <Input
-                      placeholder="EX: +964 750 123 4567"
+                      placeholder={t("index.phone_placeholder")}
                       className="w-full ps-3 border-gray-300 rounded-lg h-12"
                       {...field}
                     />

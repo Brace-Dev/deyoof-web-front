@@ -320,6 +320,10 @@
     "please_login": "Please Login",
     "login_required_message": "To access this page, please log in to your account",
     "site_title": "Deyoof Eleraq",
-    "site_description": "Hotel and travel booking website"
+    "site_description": "Hotel and travel booking website",
+    "verify_email_title": "Verify Email Address",
+    "verify_email_instruction": "Please enter the verification code sent to",
+    "email_already_verified": "Your email is already verified. Please login.",
+    "phone_placeholder": "EX: +964 750 123 4567"
   }
 }
