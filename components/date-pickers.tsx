@@ -49,7 +49,9 @@ export default function DatePickers({
 
   const nights =
     dateFrom && dateTo
-      ? Math.round((dateTo.getTime() - dateFrom.getTime()) / (1000 * 60 * 60 * 24))
+      ? Math.round(
+          (dateTo.getTime() - dateFrom.getTime()) / (1000 * 60 * 60 * 24),
+        )
       : 0;
 
   const durationText =
@@ -76,7 +78,11 @@ export default function DatePickers({
 
   // date_to min is always day after date_from
   const dateToMinDate = dateFrom
-    ? new Date(dateFrom.getFullYear(), dateFrom.getMonth(), dateFrom.getDate() + 1)
+    ? new Date(
+        dateFrom.getFullYear(),
+        dateFrom.getMonth(),
+        dateFrom.getDate() + 1,
+      )
     : new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
 
   return (
@@ -90,10 +96,16 @@ export default function DatePickers({
             height={100}
             className="sm:w-4 w-3"
           />
-          <div>
-            <p className="text-black sm:text-md text-sm">{dateRangeText}</p>
+          <div className="flex-1 flex flex-row justify-between gap-2 items-center">
+            <div >
+              <h2 className="text-sm font-semibold">{t("index.select_date")}</h2>
+              <p className="text-black sm:text-md text-sm">{dateRangeText}</p>
+            </div>
             {durationText && (
-              <p className="text-muted-foreground text-xs">{durationText}</p>
+              <div>
+                <h2 className="text-sm font-semibold">{t("index.duration")}</h2>
+                <p className="text-muted-foreground text-xs">{durationText}</p>
+              </div>
             )}
           </div>
         </div>
