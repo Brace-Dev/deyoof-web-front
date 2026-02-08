@@ -122,6 +122,7 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
         {/* رابط نسيت كلمة المرور */}
         <div className=" text-sm">
           <Button
+            type="button"
             onClick={() => setType("forget")}
             className="text-gray-600 p-0 h-auto was-validated bg-transparent hover:bg-transparent hover:text-gray-800 transition-colors"
           >

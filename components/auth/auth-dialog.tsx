@@ -83,7 +83,7 @@ export default function AuthDialog({
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="sm:max-w-7xl p-0 bg-[#F3F3F3] overflow-y-scroll max-h-[calc(100vh-2rem)] scrollbar-hide">
-        <div className="relative flex flex-col md:flex-row-reverse rtl:md:flex-row-reverse gap-6 min-h-[500px] sm:px-14 py-10 px-4">
+        <div className="relative flex flex-col md:flex-row-reverse rtl:md:flex-row-reverse gap-6 min-h-128 sm:px-14 py-10 px-4">
           <div className="absolute top-2 end-2">
             <AlertDialogCancel className="  hover:bg-white aspect-square w-auto rounded-full h-auto border-none bg-white text-gray-600">
               X

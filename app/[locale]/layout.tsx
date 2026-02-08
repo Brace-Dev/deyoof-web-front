@@ -37,7 +37,7 @@ export default async function RootLayout({
 
   const dir = locale === "ar" ? "rtl" : "ltr";
   return (
-    <html lang={locale} dir={dir} className=" 3xl:text-[1vw]">
+    <html lang={locale} dir={dir} className="2xl:text-[1vw]">
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>

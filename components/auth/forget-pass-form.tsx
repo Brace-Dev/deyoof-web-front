@@ -110,6 +110,7 @@ export function ForgetPasswordForm({ setType }: AuthFormProps) {
           <p className="text-gray-600">
             {t("index.changed_mind")}{" "}
             <Button
+              type="button"
               onClick={() => setType("login")}
               className="font-bold p-0 h-auto bg-transparent hover:bg-transparent text-blue-600"
             >

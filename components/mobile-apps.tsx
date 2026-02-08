@@ -6,7 +6,7 @@ export default function MobileApps() {
   return (
     <div className="pt-20">
       <div className="container mx-auto flex justify-between gap-6 flex-wrap sm:px-0 px-4">
-        <div className="flex gap-8 flex-col max-w-2xl md:pb-0 pb-8">
+        <div className="flex gap-8 flex-col max-w-2xl md:pb-4 pb-8">
           <h2 className="text-3xl font-bold text-gray-600 max-w-xl">
             {t("index.mobile_apps_title")}
           </h2>
@@ -51,7 +51,7 @@ export default function MobileApps() {
           alt="mobile-app"
           width={1000}
           height={1000}
-          className="w-fit object-contain sm:max-w-sm mx-auto md:mx-0 md:order-2 -order-1"
+          className="w-fit mt-auto h-full object-contain sm:max-w-sm mx-auto md:mx-0 md:order-2 -order-1"
         />
       </div>
     </div>

@@ -15,7 +15,7 @@ const AirlineCard: React.FC<AirlineCardProps> = ({ src, alt }) => (
       alt={alt}
       width={1000}
       height={1000}
-      className="w-auto max-h-12 object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+      className="w-full max-h-12 object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
     />
   </div>
 );

@@ -184,7 +184,7 @@ export function DataTable<TData, TValue>({
                 table.setPageSize(Number(value));
               }}
             >
-              <SelectTrigger className="w-[100px]">
+              <SelectTrigger className="w-28">
                 <SelectValue>
                   {table.getState().pagination.pageSize} {t("index.rows")}
                 </SelectValue>

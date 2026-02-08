@@ -156,7 +156,7 @@ export function ContactForm() {
                 <FormControl>
                   <Textarea
                     placeholder={t("contact.message")}
-                    className="w-full ps-12 border-gray-300 rounded-lg min-h-[120px] resize-none"
+                    className="w-full ps-12 border-gray-300 rounded-lg min-h-32 resize-none"
                     {...field}
                   />
                 </FormControl>

@@ -11,7 +11,7 @@ import {
   Menu,
   UserCircle,
 } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import AuthDialog from "./auth/auth-dialog";
 import { usePathname } from "@/navigation";
 import { useUser } from "@/hooks/useUser";
@@ -37,6 +37,10 @@ export default function Header() {
   const handleLoginClick = useCallback(() => {
     setIsAuthDialogOpen(true);
   }, []);
+
+  useEffect(() => {
+    setIsAuthDialogOpen(false);
+  }, [pathname]);
 
   const locale = useLocale();
   const dir = locale === "ar" ? "rtl" : "ltr";

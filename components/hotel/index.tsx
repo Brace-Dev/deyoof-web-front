@@ -27,7 +27,7 @@ export default function HotelComponent({ hotelId }: HotelComponentProps) {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
+      <div className="flex items-center justify-center min-h-100">
         <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     );
@@ -35,7 +35,7 @@ export default function HotelComponent({ hotelId }: HotelComponentProps) {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
+      <div className="flex flex-col items-center justify-center min-h-100 gap-4">
         <p className="text-red-600">{error}</p>
         <Button onClick={refetch} variant="outline">
           {t("index.try_again")}

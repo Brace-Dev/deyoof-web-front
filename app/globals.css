@@ -164,6 +164,9 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+
+  --breakpoint-2xl: 1400px;
+  --breakpoint-3xl: 1792px;
 }
 
 
@@ -181,29 +184,4 @@
   margin-inline: auto;
   padding-inline: 1rem;
 
-  @media (min-width: 640px) {
-    max-width: 640px;
-  }
-
-  @media (min-width: 768px) {
-    max-width: 768px;
-  }
-
-  @media (min-width: 1024px) {
-    max-width: 1024px;
-    padding-inline: 2rem;
-
-  }
-
-  @media (min-width: 1280px) {
-    max-width: 1280px;
-    padding-inline: 3rem;
-
-  }
-
-  @media (min-width: 1536px) {
-    max-width: 1536px;
-    padding-inline: 5rem;
-
-  }
 }

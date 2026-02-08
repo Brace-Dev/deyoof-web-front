@@ -14,7 +14,7 @@ const SponsorCard: React.FC<SponsorCardProps> = ({ src, alt }) => (
       alt={alt}
       width={1000}
       height={1000}
-      className="w-auto max-h-10 opacity-60 transition-opacity duration-300 hover:opacity-100"
+      className="w-full max-h-10 opacity-60 transition-opacity duration-300 hover:opacity-100"
     />
   </div>
 );
