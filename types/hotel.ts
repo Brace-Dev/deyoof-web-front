@@ -94,6 +94,8 @@ export interface HotelsSearchParams {
   pets_allowed?: boolean;
   pay_on_arrival?: boolean;
   destination_id?: number;
+  date_from?: string; // YYYY-MM-DD
+  date_to?: string; // YYYY-MM-DD
 }
 
 // API Response
@@ -131,6 +133,8 @@ export interface HotelsFilterState {
   pets_allowed?: boolean;
   pay_on_arrival?: boolean;
   destination_id?: number;
+  date_from?: string; // YYYY-MM-DD
+  date_to?: string; // YYYY-MM-DD
 }
 
 // Facilities API Response

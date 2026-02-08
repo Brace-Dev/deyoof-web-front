@@ -5,14 +5,39 @@ import { Search, X, MapPin, Loader2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
-import DateRangePicker from "../date-range-picker";
+import DatePickers from "../date-pickers";
 import { useDestinations, useFilterUrl } from "@/hooks";
 import type { Destination } from "@/types/hotel";
+
+function parseDate(str: string | undefined): Date | undefined {
+  if (!str) return undefined;
+  const [y, m, d] = str.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function formatYMD(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
 export default function SearchCard() {
   const t = useTranslations();
   const { destinations, isLoading: destinationsLoading } = useDestinations();
   const { updateUrl, initialFilters } = useFilterUrl();
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const [dateFrom, setDateFrom] = useState<Date | undefined>(
+    parseDate(initialFilters.date_from) || today,
+  );
+  const [dateTo, setDateTo] = useState<Date | undefined>(
+    parseDate(initialFilters.date_to) || tomorrow,
+  );
 
   const [searchTerm, setSearchTerm] = useState(initialFilters.city || "");
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -46,6 +71,41 @@ export default function SearchCard() {
       }
     }
   }, [destinations, initialFilters.destination_id]);
+
+  // Sync dates from URL on initialFilters change
+  useEffect(() => {
+    const fromUrl = parseDate(initialFilters.date_from);
+    const toUrl = parseDate(initialFilters.date_to);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (fromUrl) setDateFrom(fromUrl);
+    if (toUrl) setDateTo(toUrl);
+  }, [initialFilters.date_from, initialFilters.date_to]);
+
+  // Handle date changes and update URL
+  const handleDateFromChange = (date: Date | undefined) => {
+    setDateFrom(date);
+    let newDateTo = dateTo;
+    if (date && dateTo && dateTo <= date) {
+      const nextDay = new Date(date);
+      nextDay.setDate(nextDay.getDate() + 1);
+      newDateTo = nextDay;
+      setDateTo(newDateTo);
+    }
+    updateUrl({
+      ...initialFilters,
+      date_from: date ? formatYMD(date) : undefined,
+      date_to: newDateTo ? formatYMD(newDateTo) : undefined,
+    });
+  };
+
+  const handleDateToChange = (date: Date | undefined) => {
+    setDateTo(date);
+    updateUrl({
+      ...initialFilters,
+      date_from: dateFrom ? formatYMD(dateFrom) : undefined,
+      date_to: date ? formatYMD(date) : undefined,
+    });
+  };
 
   // Save search to history
   const saveToHistory = (search: string) => {
@@ -300,7 +360,12 @@ export default function SearchCard() {
           )}
         </div>
         <div className="w-full h-full border border-black/20 rounded-md p-2">
-          <DateRangePicker />
+          <DatePickers
+            dateFrom={dateFrom}
+            dateTo={dateTo}
+            onDateFromChange={handleDateFromChange}
+            onDateToChange={handleDateToChange}
+          />
         </div>
 
         {/* Search Button */}

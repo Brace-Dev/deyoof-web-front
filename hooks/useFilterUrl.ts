@@ -51,6 +51,12 @@ function parseUrlToFilters(
   const destinationId = searchParams.get("destination_id");
   if (destinationId) filters.destination_id = parseInt(destinationId, 10);
 
+  const dateFrom = searchParams.get("date_from");
+  if (dateFrom) filters.date_from = dateFrom;
+
+  const dateTo = searchParams.get("date_to");
+  if (dateTo) filters.date_to = dateTo;
+
   return filters;
 }
 
@@ -76,6 +82,8 @@ function filtersToUrlParams(filters: HotelsFilterState): URLSearchParams {
   if (filters.pay_on_arrival) params.set("pay_on_arrival", "true");
   if (filters.destination_id !== undefined)
     params.set("destination_id", filters.destination_id.toString());
+  if (filters.date_from) params.set("date_from", filters.date_from);
+  if (filters.date_to) params.set("date_to", filters.date_to);
 
   return params;
 }

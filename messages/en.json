@@ -324,6 +324,9 @@
     "verify_email_title": "Verify Email Address",
     "verify_email_instruction": "Please enter the verification code sent to",
     "email_already_verified": "Your email is already verified. Please login.",
-    "phone_placeholder": "EX: +964 750 123 4567"
+    "phone_placeholder": "EX: +964 750 123 4567",
+    "date_from": "Check-in Date",
+    "date_to": "Check-out Date",
+    "select_date": "Select Date"
   }
 }

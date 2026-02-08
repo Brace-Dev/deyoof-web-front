@@ -35,6 +35,8 @@ const defaultFilters: HotelsFilterState = {
   pets_allowed: undefined,
   pay_on_arrival: undefined,
   destination_id: undefined,
+  date_from: undefined,
+  date_to: undefined,
 };
 
 export function useHotels(

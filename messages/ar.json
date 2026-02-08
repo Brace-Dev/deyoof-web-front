@@ -324,6 +324,9 @@
     "verify_email_title": "تأكيد البريد الإلكتروني",
     "verify_email_instruction": "يرجى إدخال رمز التحقق الذي تم إرساله إلى",
     "email_already_verified": "بريدك الإلكتروني تم التحقق منه بالفعل. يرجى تسجيل الدخول",
-    "phone_placeholder": "EX: +964 750 123 4567"
+    "phone_placeholder": "EX: +964 750 123 4567",
+    "date_from": "تاريخ الوصول",
+    "date_to": "تاريخ المغادرة",
+    "select_date": "اختر التاريخ"
   }
 }

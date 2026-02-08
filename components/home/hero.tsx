@@ -5,16 +5,30 @@ import { Search, X, MapPin, Loader2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
-import DateRangePicker from "../date-range-picker";
+import DatePickers from "../date-pickers";
 import { useRouter } from "@/navigation";
 import { useDestinations } from "@/hooks";
 import type { Destination } from "@/types/hotel";
+
+function formatYMD(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
 export default function Hero() {
   const t = useTranslations();
   const router = useRouter();
   const { destinations, isLoading: isLoadingDestinations } = useDestinations();
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const [dateFrom, setDateFrom] = useState<Date | undefined>(today);
+  const [dateTo, setDateTo] = useState<Date | undefined>(tomorrow);
   const [searchTerm, setSearchTerm] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -84,7 +98,8 @@ export default function Hero() {
     setSearchTerm(destination.name);
     saveToHistory(destination.name);
     setShowSuggestions(false);
-    router.push(`/search?destination_id=${destination.id}`);
+    const dateParams = dateFrom && dateTo ? `&date_from=${formatYMD(dateFrom)}&date_to=${formatYMD(dateTo)}` : "";
+    router.push(`/search?destination_id=${destination.id}${dateParams}`);
   };
 
   // Handle search history selection
@@ -98,7 +113,8 @@ export default function Hero() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      router.push(`/search?search=${encodeURIComponent(searchValue)}`);
+      const dateParams = dateFrom && dateTo ? `&date_from=${formatYMD(dateFrom)}&date_to=${formatYMD(dateTo)}` : "";
+      router.push(`/search?search=${encodeURIComponent(searchValue)}${dateParams}`);
     }
   };
 
@@ -277,13 +293,12 @@ export default function Hero() {
           </div>
 
           <div className="flex gap-4 flex-col">
-            <DateRangePicker />
-            <p className="sm:text-md text-xs">
-              <span>{t("index.last_search_results")}:</span>{" "}
-              <span className="text-black sm:text-md text-xs">
-                الخميس، 9 أغسطس 2025
-              </span>
-            </p>
+            <DatePickers
+              dateFrom={dateFrom}
+              dateTo={dateTo}
+              onDateFromChange={setDateFrom}
+              onDateToChange={setDateTo}
+            />
           </div>
 
           <hr className="border-black/20" />
