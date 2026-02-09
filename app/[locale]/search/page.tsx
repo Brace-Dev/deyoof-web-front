@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import Breadcrumb from "@/components/breadcrumb";
 import MobileApps from "@/components/mobile-apps";
 import SearchResults from "@/components/search-results";
+import { Loader2 } from "lucide-react";
 
 export default function Search() {
   return (
@@ -18,7 +20,15 @@ export default function Search() {
         ]}
       />
       <div>
-        <SearchResults />
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+          }
+        >
+          <SearchResults />
+        </Suspense>
       </div>
       <MobileApps />
     </div>

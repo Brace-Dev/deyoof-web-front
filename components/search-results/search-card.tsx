@@ -7,7 +7,11 @@ import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
 import DatePickers from "../date-pickers";
 import { useDestinations, useFilterUrl } from "@/hooks";
-import type { Destination } from "@/types/hotel";
+import type { Destination, HotelsFilterState } from "@/types/hotel";
+
+interface SearchCardProps {
+  onFiltersChange?: (filters: Partial<HotelsFilterState>) => void;
+}
 
 function parseDate(str: string | undefined): Date | undefined {
   if (!str) return undefined;
@@ -22,7 +26,7 @@ function formatYMD(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-export default function SearchCard() {
+export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   const t = useTranslations();
   const { destinations, isLoading: destinationsLoading } = useDestinations();
   const { updateUrl, initialFilters } = useFilterUrl();
@@ -91,20 +95,24 @@ export default function SearchCard() {
       newDateTo = nextDay;
       setDateTo(newDateTo);
     }
-    updateUrl({
+    const newFilters = {
       ...initialFilters,
       date_from: date ? formatYMD(date) : undefined,
       date_to: newDateTo ? formatYMD(newDateTo) : undefined,
-    });
+    };
+    updateUrl(newFilters as HotelsFilterState);
+    onFiltersChange?.(newFilters);
   };
 
   const handleDateToChange = (date: Date | undefined) => {
     setDateTo(date);
-    updateUrl({
+    const newFilters = {
       ...initialFilters,
       date_from: dateFrom ? formatYMD(dateFrom) : undefined,
       date_to: date ? formatYMD(date) : undefined,
-    });
+    };
+    updateUrl(newFilters as HotelsFilterState);
+    onFiltersChange?.(newFilters);
   };
 
   // Save search to history
@@ -164,45 +172,52 @@ export default function SearchCard() {
     setSearchTerm(destination.name);
     saveToHistory(destination.name);
     setShowSuggestions(false);
-    updateUrl({
+    const newFilters = {
       ...initialFilters,
       destination_id: destination.id,
       city: undefined,
       search: undefined,
-    });
+    };
+    updateUrl(newFilters as HotelsFilterState);
+    onFiltersChange?.(newFilters);
   };
 
   // Handle search history selection
   const handleSelectHistory = (historyItem: string) => {
     setSearchTerm(historyItem);
     setShowSuggestions(false);
-    updateUrl({
+    const newFilters = {
       ...initialFilters,
       search: historyItem,
       destination_id: undefined,
       city: undefined,
-    });
+    };
+    updateUrl(newFilters as HotelsFilterState);
+    onFiltersChange?.(newFilters);
   };
 
   // Handle search submission
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
+    let newFilters;
     if (searchValue) {
       saveToHistory(searchValue);
-      updateUrl({
+      newFilters = {
         ...initialFilters,
         search: searchValue,
         destination_id: undefined,
         city: undefined,
-      });
+      };
     } else {
-      updateUrl({
+      newFilters = {
         ...initialFilters,
         search: undefined,
         destination_id: undefined,
         city: undefined,
-      });
+      };
     }
+    updateUrl(newFilters as HotelsFilterState);
+    onFiltersChange?.(newFilters);
     setShowSuggestions(false);
   };
 

@@ -98,14 +98,23 @@ export default function Hero() {
     setSearchTerm(destination.name);
     saveToHistory(destination.name);
     setShowSuggestions(false);
-    const dateParams = dateFrom && dateTo ? `&date_from=${formatYMD(dateFrom)}&date_to=${formatYMD(dateTo)}` : "";
-    router.push(`/search?destination_id=${destination.id}${dateParams}`);
+    const params = new URLSearchParams();
+    params.set("destination_id", destination.id.toString());
+    if (dateFrom) params.set("date_from", formatYMD(dateFrom));
+    if (dateTo) params.set("date_to", formatYMD(dateTo));
+    router.push(`/search?${params.toString()}`);
   };
 
   // Handle search history selection
   const handleSelectHistory = (historyItem: string) => {
     setSearchTerm(historyItem);
+    saveToHistory(historyItem);
     setShowSuggestions(false);
+    const params = new URLSearchParams();
+    params.set("search", historyItem);
+    if (dateFrom) params.set("date_from", formatYMD(dateFrom));
+    if (dateTo) params.set("date_to", formatYMD(dateTo));
+    router.push(`/search?${params.toString()}`);
   };
 
   // Handle search submission
@@ -113,8 +122,11 @@ export default function Hero() {
     const searchValue = searchTerm.trim();
     if (searchValue) {
       saveToHistory(searchValue);
-      const dateParams = dateFrom && dateTo ? `&date_from=${formatYMD(dateFrom)}&date_to=${formatYMD(dateTo)}` : "";
-      router.push(`/search?search=${encodeURIComponent(searchValue)}${dateParams}`);
+      const params = new URLSearchParams();
+      params.set("search", searchValue);
+      if (dateFrom) params.set("date_from", formatYMD(dateFrom));
+      if (dateTo) params.set("date_to", formatYMD(dateTo));
+      router.push(`/search?${params.toString()}`);
     }
   };
 

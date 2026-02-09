@@ -31,7 +31,7 @@ export default function SearchResults() {
   return (
     <>
       <div className="mb-6">
-        <SearchCard />
+        <SearchCard onFiltersChange={setFilters} />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
         <div className="lg:col-span-1 order-last lg:order-first">
