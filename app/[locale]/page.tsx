@@ -1,4 +1,5 @@
-// import CustomizedCarousel from "@/components/customized-carousel";
+"use client";
+
 import Banner from "@/components/home/banner";
 import ExclusiveOffers from "@/components/home/exclusive-offers";
 import FamousAirlines from "@/components/home/famous-airlines";
@@ -8,18 +9,22 @@ import MobileApps from "@/components/mobile-apps";
 import Partners from "@/components/home/partners";
 import Sponsers from "@/components/home/sponsers";
 import Testimonials from "@/components/home/testimonials";
+import { useMarketingContent } from "@/hooks/useMarketingContent";
 
 export default function Home() {
+  const { sponsors, banners, airlines, partners, testimonials } =
+    useMarketingContent();
+
   return (
     <>
       <Hero />
-      <Sponsers />
+      <Sponsers items={sponsors} />
       <FamousDestinations />
-      <Banner />
+      <Banner items={banners} />
       <ExclusiveOffers />
-      <FamousAirlines />
-      <Partners />
-      <Testimonials />
+      <FamousAirlines items={airlines} />
+      <Partners items={partners} />
+      <Testimonials items={testimonials} />
       <MobileApps />
     </>
   );

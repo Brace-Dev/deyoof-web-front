@@ -3,54 +3,39 @@
 import React, { useState } from "react";
 import { Star } from "lucide-react";
 import Image from "next/image";
+import type { MarketingContent } from "@/types/marketing";
 
-const testimonialsData = [
-  {
-    id: 1,
-    name: "سارة المدني",
-    avatarSrc: "/imgs/avatar.png",
-    review:
-      "لقد خططت مؤخرًا لعطلة عائلية إلى هاواي مع تطبيق ضيوف، حيث استمعوا إلى تفضيلاتنا واعتنوا بكل التفاصيل الصغيرة. مما جعلها تجربة خالية من التوتر بالنسبة لنا.",
-    rating: 5,
-  },
-  {
-    id: 2,
-    name: "جون سميث",
-    avatarSrc: "/imgs/avatar.png",
-    review:
-      "خدمة رائعة! لقد وفروا لي أفضل صفقة طيران وفندق. سأستخدم هذا التطبيق بالتأكيد مرة أخرى لرحلتي القادمة إلى أوروبا.",
-    rating: 4,
-  },
-  {
-    id: 3,
-    name: "أحمد العتيبي",
-    avatarSrc: "/imgs/avatar.png",
-    review:
-      "أفضل منصة حجز رأيتها حتى الآن. كل شيء كان سهلاً، من الحجز إلى الدفع. أوصي بشدة!",
-    rating: 5,
-  },
-  {
-    id: 4,
-    name: "إيميلي كارتر",
-    avatarSrc: "/imgs/avatar.png",
-    review:
-      "تجربة سلسة وممتازة. فريق الدعم كان متعاوناً للغاية وأجاب على جميع استفساراتي بسرعة. شكراً لكم.",
-    rating: 4,
-  },
-  {
-    id: 5,
-    name: "مارك وليامز",
-    avatarSrc: "/imgs/avatar.png",
-    review:
-      "التخطيط لرحلة عمل لم يكن أسهل من هذا. واجهة المستخدم سهلة والخيارات وفيرة. أوصي به بشدة للمحترفين.",
-    rating: 5,
-  },
-];
+interface TestimonialItem {
+  id: number;
+  name: string;
+  avatarSrc: string;
+  review: string;
+  rating: number;
+}
 
-export function TestimonialCarousel() {
+function mapToTestimonial(item: MarketingContent): TestimonialItem {
+  return {
+    id: item.id,
+    name:
+      typeof item.customer_name === "string"
+        ? item.customer_name
+        : typeof item.name === "string"
+          ? item.name
+          : "",
+    avatarSrc: item.image_url,
+    review: typeof item.secondary_text === "string" ? item.secondary_text : "",
+    rating: 5,
+  };
+}
+
+export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
+  const testimonialsData = items.map(mapToTestimonial);
+
   const [activeTestimonial, setActiveTestimonial] = useState(
     testimonialsData[0]
   );
+
+  if (testimonialsData.length === 0) return null;
 
   const renderRating = (rating: number) => {
     return Array.from({ length: 5 }, (_, index) => (
@@ -77,7 +62,7 @@ export function TestimonialCarousel() {
     testimonial,
     size = "default",
   }: {
-    testimonial: (typeof testimonialsData)[0];
+    testimonial: TestimonialItem;
     size?: "default" | "small";
   }) => (
     <button

@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { CustomizedCarousel } from "../customized-carousel";
+import type { MarketingContent } from "@/types/marketing";
 
 interface SponsorCardProps {
   src: string;
@@ -14,23 +15,22 @@ const SponsorCard: React.FC<SponsorCardProps> = ({ src, alt }) => (
       alt={alt}
       width={1000}
       height={1000}
-      className="w-full max-h-10 opacity-60 transition-opacity duration-300 hover:opacity-100"
+      className="w-full max-h-32 object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
     />
   </div>
 );
 
-export default function Sponsers() {
-  const sponsorData = [
-    { id: 1, src: "/imgs/sponser-1.svg", alt: "Sponsor 1" },
-    { id: 2, src: "/imgs/sponser-2.svg", alt: "Sponsor 2" },
-    { id: 3, src: "/imgs/sponser-3.svg", alt: "Sponsor 3" },
-    { id: 4, src: "/imgs/sponser-4.svg", alt: "Sponsor 4" },
-    { id: 5, src: "/imgs/sponser-5.svg", alt: "Sponsor 5" },
-  ];
+export default function Sponsers({ items }: { items: MarketingContent[] }) {
+  if (items.length === 0) return null;
 
-  const carouselItems = sponsorData.map((item) => ({
+  const carouselItems = items.map((item) => ({
     id: item.id,
-    content: <SponsorCard src={item.src} alt={item.alt} />,
+    content: (
+      <SponsorCard
+        src={item.image_url}
+        alt={typeof item.name === "string" ? item.name : `Sponsor ${item.id}`}
+      />
+    ),
   }));
 
   return (
