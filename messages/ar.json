@@ -137,7 +137,6 @@
     "book_for_another_person": "حجز لشخص اخر",
     "booking_summary": "ملخص الحجز",
     "back": "رجوع",
-    "error_first_name_required": "الرجاء إدخال الاسم الأول",
     "error_family_name_required": "الرجاء إدخال اسم العائلة",
     "error_phone_required": "الرجاء إدخال رقم الموبايل",
     "error_email_invalid": "الرجاء إدخال بريد إلكتروني صحيح",
@@ -242,7 +241,6 @@
     "edit_profile": "تعديل الملف الشخصي",
     "copyright": "© 2025 شركة ضيوف جميع الحقوق محفوظة.",
     "stars": "نجوم",
-    "try_again": "حاول مرة أخرى",
     "no_hotels_found": "لا توجد فنادق",
     "showing": "عرض",
     "of": "من",
@@ -327,6 +325,7 @@
     "phone_placeholder": "EX: +964 750 123 4567",
     "date_from": "تاريخ الوصول",
     "date_to": "تاريخ المغادرة",
-    "select_date": "اختر التاريخ"
+    "select_date": "اختر التاريخ",
+    "draft":"طلب جديد"
   }
 }

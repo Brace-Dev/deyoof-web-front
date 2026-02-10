@@ -137,7 +137,6 @@
     "book_for_another_person": "Book for Another Person",
     "booking_summary": "Booking Summary",
     "back": "Back",
-    "error_first_name_required": "Please enter first name",
     "error_family_name_required": "Please enter family name",
     "error_phone_required": "Please enter phone number",
     "error_email_invalid": "Please enter a valid email address",
@@ -242,7 +241,6 @@
     "edit_profile": "Edit Profile",
     "copyright": "© 2025 Deyoof Company. All rights reserved.",
     "stars": "Stars",
-    "try_again": "Try Again",
     "no_hotels_found": "No hotels found",
     "showing": "Showing",
     "of": "of",
@@ -327,6 +325,7 @@
     "phone_placeholder": "EX: +964 750 123 4567",
     "date_from": "Check-in Date",
     "date_to": "Check-out Date",
-    "select_date": "Select Date"
+    "select_date": "Select Date",
+    "draft": "draft"
   }
 }

@@ -1,14 +1,17 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { Eye, FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  Eye,
+  //  FileText
+} from "lucide-react";
+// import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import type { Reservation } from "@/types/company";
 
 // Function that creates columns with translations
 export const getColumns = (
-  t: (key: string) => string
+  t: (key: string) => string,
 ): ColumnDef<Reservation>[] => [
   {
     accessorKey: "hotel_name",
@@ -30,11 +33,10 @@ export const getColumns = (
     ),
     cell: ({ row }) => {
       const rooms = row.original.rooms;
-      const roomInfo = rooms.length > 0 ? `${rooms[0].name} (x${rooms[0].quantity})` : "-";
+      const roomInfo =
+        rooms.length > 0 ? `${rooms[0].name} (x${rooms[0].quantity})` : "-";
       return (
-        <div className="text-sm font-medium text-gray-900">
-          {roomInfo}
-        </div>
+        <div className="text-sm font-medium text-gray-900">{roomInfo}</div>
       );
     },
   },
@@ -86,20 +88,21 @@ export const getColumns = (
     ),
     cell: ({ row }) => {
       const reservation = row.original;
-      const statusConfig: Record<string, { label: string; className: string }> = {
-        pending: {
-          label: t("index.status_pending"),
-          className: "bg-blue-100 text-blue-800",
-        },
-        confirmed: {
-          label: t("index.status_accepted"),
-          className: "bg-green-100 text-green-800",
-        },
-        cancelled: {
-          label: t("index.status_cancelled"),
-          className: "bg-red-100 text-red-800",
-        },
-      };
+      const statusConfig: Record<string, { label: string; className: string }> =
+        {
+          pending: {
+            label: t("index.status_pending"),
+            className: "bg-blue-100 text-blue-800",
+          },
+          confirmed: {
+            label: t("index.status_accepted"),
+            className: "bg-green-100 text-green-800",
+          },
+          cancelled: {
+            label: t("index.status_cancelled"),
+            className: "bg-red-100 text-red-800",
+          },
+        };
 
       const config = statusConfig[reservation.state] || statusConfig.pending;
 
@@ -121,16 +124,19 @@ export const getColumns = (
       const reservation = row.original;
       return (
         <div className="flex items-center gap-2">
-          <Link href={`/my-bookings/${reservation.id}`} className="p-0 hover:bg-gray-100">
+          <Link
+            href={`/my-bookings/${reservation.id}`}
+            className="p-0 hover:bg-gray-100"
+          >
             <Eye className="h-4 w-4 text-gray-600" />
           </Link>
-          <Button
+          {/* <Button
             variant="ghost"
             size="sm"
             className="h-8 w-8 p-0 hover:bg-gray-100"
           >
             <FileText className="h-4 w-4 text-gray-600" />
-          </Button>
+          </Button> */}
         </div>
       );
     },
