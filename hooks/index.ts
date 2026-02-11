@@ -12,3 +12,4 @@ export { useFilterUrl } from "./useFilterUrl";
 export { useCreateReservation } from "./useCreateReservation";
 export { useDestinations } from "./useDestinations";
 export { useExclusiveOffers } from "./useExclusiveOffers";
+export { useSystemSettings } from "./useSystemSettings";

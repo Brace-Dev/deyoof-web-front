@@ -7,6 +7,7 @@ import type {
   DestinationsResponse,
 } from "@/types/hotel";
 import type { MarketingContentResponse } from "@/types/marketing";
+import type { SystemSettingsResponse } from "@/types/system-settings";
 
 export async function getHotels(params?: HotelsSearchParams) {
   return api.get<HotelsResponse>("hotels", { params });
@@ -30,4 +31,8 @@ export async function getDestinations() {
 
 export async function getMarketingContent() {
   return api.get<MarketingContentResponse>("marketing-content");
+}
+
+export async function getSystemSettings() {
+  return api.get<SystemSettingsResponse>("public/system-settings");
 }

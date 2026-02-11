@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import DatePickers from "../date-pickers";
 import { useRouter } from "@/navigation";
 import { useDestinations } from "@/hooks";
-import type { Destination } from "@/types/hotel";
+import type { Destination, SearchHistoryItem } from "@/types/hotel";
 
 function formatYMD(date: Date): string {
   const y = date.getFullYear();
@@ -22,21 +22,22 @@ export default function Hero() {
   const router = useRouter();
   const { destinations, isLoading: isLoadingDestinations } = useDestinations();
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  const [dateFrom, setDateFrom] = useState<Date | undefined>(today);
-  const [dateTo, setDateTo] = useState<Date | undefined>(tomorrow);
+  const [dateFrom, setDateFrom] = useState<Date | undefined>(undefined);
+  const [dateTo, setDateTo] = useState<Date | undefined>(undefined);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   // Initialize search history with localStorage data using lazy initial state
-  const [searchHistory, setSearchHistory] = useState<string[]>(() => {
+  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(() => {
     if (typeof window !== "undefined") {
       const savedHistory = localStorage.getItem("searchHistory");
-      return savedHistory ? JSON.parse(savedHistory) : [];
+      if (savedHistory) {
+        const parsed = JSON.parse(savedHistory);
+        return parsed.map((item: string | SearchHistoryItem) =>
+          typeof item === "string" ? { text: item } : item
+        );
+      }
     }
     return [];
   });
@@ -44,12 +45,16 @@ export default function Hero() {
   const searchRef = useRef<HTMLDivElement>(null);
 
   // Save search to history
-  const saveToHistory = (search: string) => {
-    if (!search.trim()) return;
+  const saveToHistory = (text: string, destination?: Destination) => {
+    if (!text.trim()) return;
 
+    const item: SearchHistoryItem = {
+      text,
+      destination: destination ? { id: destination.id, name: destination.name } : undefined,
+    };
     const newHistory = [
-      search,
-      ...searchHistory.filter((item) => item !== search),
+      item,
+      ...searchHistory.filter((h) => h.text !== text),
     ].slice(0, 5);
     setSearchHistory(newHistory);
     localStorage.setItem("searchHistory", JSON.stringify(newHistory));
@@ -58,7 +63,7 @@ export default function Hero() {
   // Remove item from history
   const removeFromHistory = (itemToRemove: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const newHistory = searchHistory.filter((item) => item !== itemToRemove);
+    const newHistory = searchHistory.filter((item) => item.text !== itemToRemove);
     setSearchHistory(newHistory);
     localStorage.setItem("searchHistory", JSON.stringify(newHistory));
   };
@@ -96,38 +101,40 @@ export default function Hero() {
   // Handle destination selection
   const handleSelectDestination = (destination: Destination) => {
     setSearchTerm(destination.name);
-    saveToHistory(destination.name);
+    setSelectedDestination(destination);
+    saveToHistory(destination.name, destination);
     setShowSuggestions(false);
-    const params = new URLSearchParams();
-    params.set("destination_id", destination.id.toString());
-    if (dateFrom) params.set("date_from", formatYMD(dateFrom));
-    if (dateTo) params.set("date_to", formatYMD(dateTo));
-    router.push(`/search?${params.toString()}`);
   };
 
   // Handle search history selection
-  const handleSelectHistory = (historyItem: string) => {
-    setSearchTerm(historyItem);
-    saveToHistory(historyItem);
+  const handleSelectHistory = (item: SearchHistoryItem) => {
+    setSearchTerm(item.text);
+    if (item.destination) {
+      const dest = destinations.find((d) => d.id === item.destination!.id);
+      setSelectedDestination(
+        dest ?? ({ id: item.destination.id, name: item.destination.name, image: "" } as Destination)
+      );
+    } else {
+      setSelectedDestination(null);
+    }
     setShowSuggestions(false);
-    const params = new URLSearchParams();
-    params.set("search", historyItem);
-    if (dateFrom) params.set("date_from", formatYMD(dateFrom));
-    if (dateTo) params.set("date_to", formatYMD(dateTo));
-    router.push(`/search?${params.toString()}`);
   };
 
   // Handle search submission
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
-    if (searchValue) {
+    if (!searchValue) return;
+    const params = new URLSearchParams();
+    if (selectedDestination && selectedDestination.name === searchValue) {
+      saveToHistory(searchValue, selectedDestination);
+      params.set("destination_id", selectedDestination.id.toString());
+    } else {
       saveToHistory(searchValue);
-      const params = new URLSearchParams();
       params.set("search", searchValue);
-      if (dateFrom) params.set("date_from", formatYMD(dateFrom));
-      if (dateTo) params.set("date_to", formatYMD(dateTo));
-      router.push(`/search?${params.toString()}`);
     }
+    if (dateFrom) params.set("date_from", formatYMD(dateFrom));
+    if (dateTo) params.set("date_to", formatYMD(dateTo));
+    router.push(`/search?${params.toString()}`);
   };
 
   // Handle Enter key press
@@ -176,6 +183,7 @@ export default function Hero() {
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
+                    setSelectedDestination(null);
                     setShowSuggestions(true);
                   }}
                   onFocus={() => setShowSuggestions(true)}
@@ -204,19 +212,19 @@ export default function Hero() {
                           {t("index.clear")}
                         </button>
                       </div>
-                      {searchHistory.map((historyItem, index) => (
+                      {searchHistory.map((item, index) => (
                         <div
                           key={index}
-                          onClick={() => handleSelectHistory(historyItem)}
+                          onClick={() => handleSelectHistory(item)}
                           className="flex justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                         >
                           <div className="flex items-center gap-3">
                             <span className="text-gray-700 sm:text-md text-xs">
-                              {historyItem}
+                              {item.text}
                             </span>
                           </div>
                           <button
-                            onClick={(e) => removeFromHistory(historyItem, e)}
+                            onClick={(e) => removeFromHistory(item.text, e)}
                             className="text-gray-400 hover:text-gray-600"
                           >
                             <X className="w-4 h-4" />

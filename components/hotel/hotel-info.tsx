@@ -36,25 +36,16 @@ function formatTime(decimalTime: number): string {
   return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
 }
 
-// Default reviews for display (API doesn't provide reviews yet)
-const defaultReviews = [
-  {
-    id: 1,
-    reviewer: "أحمد محمد",
-    date: "24 Oct 2024",
-    rating: 5,
-    comment:
-      "تجربة رائعة جداً، الفندق نظيف والخدمة ممتازة. الموقع مثالي والإطلالة خيالية على نهر دجلة.",
-  },
-  {
-    id: 2,
-    reviewer: "سارة علي",
-    date: "20 Oct 2024",
-    rating: 4,
-    comment:
-      "فندق جميل ومريح، الغرف واسعة ونظيفة. الإفطار متنوع وشهي. أنصح بالإقامة فيه.",
-  },
-];
+function formatReviewDate(isoDate: string, locale: string): string {
+  return new Date(isoDate).toLocaleDateString(
+    locale === "ar" ? "ar-EG" : "en-US",
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    },
+  );
+}
 
 interface HotelInfoProp {
   hotelId: number;
@@ -84,12 +75,24 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
   const checkOutTime = hotel ? formatTime(hotel.check_out_time) : "12:00";
   const logoUrl = hotel?.logo_url ? hotel.logo_url : "/imgs/hotel-logo.png";
 
-  // Reviews data (using defaults for now)
-  const reviews = defaultReviews;
-  const scoreRating = 8.6;
-  const ratingLabel = "ممتاز";
-  const reviewCount = 196;
   const t = useTranslations("index");
+
+  // Reviews data from API
+  const reviews = hotel?.reviews ?? [];
+  const reviewCount = reviews.length;
+  const avgRating =
+    reviewCount > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
+      : 0;
+  const scoreRating = Math.round(avgRating * 2 * 10) / 10; // scale 1-5 → 2-10
+  const ratingLabel =
+    scoreRating >= 8
+      ? t("excellent_rating")
+      : scoreRating >= 6
+        ? t("very_good_rating")
+        : scoreRating >= 4
+          ? t("good_rating")
+          : t("acceptable_rating");
   const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
@@ -241,33 +244,35 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
         </div>
       )}
 
-      {/* Rating Score Card */}
-      <div className="space-y-3">
-        <div className="flex gap-2 items-center justify-between">
-          <h2 className="font-bold">{t("reviews_ratings")}</h2>
-          <Button
-            onClick={() => setIsReviewsDialogOpen(true)}
-            className="p-0 h-auto px-0! w-auto hover:bg-transparent bg-transparent hover:text-blue-600 text-blue-600"
-          >
-            {t("show_all")}
-            <ChevronRight className="rtl:rotate-180" />
-          </Button>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="text-blue-600 rounded-lg px-4 py-2 text-center">
-            <div className="text-2xl font-bold">{scoreRating}</div>
-          </div>
-          <div className="flex-1">
-            <p className="text-lg font-bold text-gray-900 flex gap-2 items-center">
-              <ThumbsUp className="bg-blue-600 p-1 rounded-full fill-white" />
-              <span>{ratingLabel}</span>
-            </p>
-            <p className="text-sm text-gray-600">
-              {reviewCount} {t("reviews")}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 pb-3 border-b border-gray-200">
+      {/* Rating Score Card & Latest Reviews - hidden when no reviews */}
+      {reviews.length > 0 && (
+        <>
+          <div className="space-y-3">
+            <div className="flex gap-2 items-center justify-between">
+              <h2 className="font-bold">{t("reviews_ratings")}</h2>
+              <Button
+                onClick={() => setIsReviewsDialogOpen(true)}
+                className="p-0 h-auto px-0! w-auto hover:bg-transparent bg-transparent hover:text-blue-600 text-blue-600"
+              >
+                {t("show_all")}
+                <ChevronRight className="rtl:rotate-180" />
+              </Button>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="text-blue-600 rounded-lg px-4 py-2 text-center">
+                <div className="text-2xl font-bold">{scoreRating}</div>
+              </div>
+              <div className="flex-1">
+                <p className="text-lg font-bold text-gray-900 flex gap-2 items-center">
+                  <ThumbsUp className="bg-blue-600 p-1 rounded-full fill-white" />
+                  <span>{ratingLabel}</span>
+                </p>
+                <p className="text-sm text-gray-600">
+                  {reviewCount} {t("reviews")}
+                </p>
+              </div>
+            </div>
+            {/* <div className="flex items-center gap-2 pb-3 border-b border-gray-200">
           <span className="text-sm text-gray-700 border rounded-full px-3 py-1">
             {t("trip_advisor")}
           </span>
@@ -277,57 +282,61 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
           <span className="text-sm text-gray-700 border rounded-full px-3 py-1">
             {t("room_rating")}
           </span>
-        </div>
-      </div>
-
-      {/* Latest Reviews Section */}
-      <div className="space-y-3">
-        <h3 className="text-base font-bold text-gray-900">
-          {t("latest_reviews")} ({reviews.length})
-        </h3>
-        <Carousel
-          dir={dir}
-          className="relative w-full"
-          setApi={(api) => setReviewsEmbla(api ?? null)}
-        >
-          <CarouselContent>
-            {reviews.map((review) => (
-              <CarouselItem key={review.id}>
-                <div className="border w-full border-gray-200 rounded-lg p-3 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-gray-900">
-                      {review.reviewer}
-                    </span>
-                    <span className="text-xs text-gray-500">{review.date}</span>
-                  </div>
-                  <div className="flex gap-0.5">
-                    {[...Array(5)].map((_, index) => (
-                      <Star
-                        key={index}
-                        className={`w-3 h-3 ${
-                          index < review.rating
-                            ? "fill-yellow-400 text-yellow-400"
-                            : "fill-gray-200 text-gray-200"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    {review.comment}
-                  </p>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="mt-2">
-            <CarouselDots
-              scrollSnaps={reviewsScrollSnaps}
-              selectedIndex={reviewsSelectedIndex}
-              onDotClick={onReviewsDotClick}
-            />
+        </div> */}
           </div>
-        </Carousel>
-      </div>
+
+          {/* Latest Reviews Section */}
+          <div className="space-y-3">
+            <h3 className="text-base font-bold text-gray-900">
+              {t("latest_reviews")} ({reviews.length})
+            </h3>
+            <Carousel
+              dir={dir}
+              className="relative w-full"
+              setApi={(api) => setReviewsEmbla(api ?? null)}
+            >
+              <CarouselContent>
+                {reviews.map((review) => (
+                  <CarouselItem key={review.id}>
+                    <div className="border w-full border-gray-200 rounded-lg p-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-gray-900">
+                          {review.customer_name}
+                        </span>
+                        <span className="text-xs text-gray-500">
+                          {formatReviewDate(review.create_date, locale)}
+                        </span>
+                      </div>
+                      <div className="flex gap-0.5">
+                        {[...Array(5)].map((_, index) => (
+                          <Star
+                            key={index}
+                            className={`w-3 h-3 ${
+                              index < review.rating
+                                ? "fill-yellow-400 text-yellow-400"
+                                : "fill-gray-200 text-gray-200"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <p className="text-sm text-gray-700 leading-relaxed">
+                        {review.content}
+                      </p>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="mt-2">
+                <CarouselDots
+                  scrollSnaps={reviewsScrollSnaps}
+                  selectedIndex={reviewsSelectedIndex}
+                  onDotClick={onReviewsDotClick}
+                />
+              </div>
+            </Carousel>
+          </div>
+        </>
+      )}
 
       {/* amenities*/}
       {hotelFacilities.length > 0 && (
@@ -441,9 +450,11 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-gray-900">
-                    {review.reviewer}
+                    {review.customer_name}
                   </span>
-                  <span className="text-xs text-gray-500">{review.date}</span>
+                  <span className="text-xs text-gray-500">
+                    {formatReviewDate(review.create_date, locale)}
+                  </span>
                 </div>
                 <div className="flex gap-0.5">
                   {[...Array(5)].map((_, index) => (
@@ -458,7 +469,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
                   ))}
                 </div>
                 <p className="text-sm text-gray-700 leading-relaxed">
-                  {review.comment}
+                  {review.content}
                 </p>
               </div>
             ))}

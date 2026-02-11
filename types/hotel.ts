@@ -11,6 +11,14 @@ export interface HotelImage {
   url: string;
 }
 
+export interface HotelReview {
+  id: number;
+  customer_name: string;
+  rating: number;
+  content: string;
+  create_date: string;
+}
+
 // Room sub-entities
 export interface RoomFacility {
   facility_id: number;
@@ -109,6 +117,7 @@ export interface HotelsResponse extends ApiResponseBase {
 // Extended Hotel with room_info (from hotels/{id} endpoint)
 export interface HotelDetails extends Hotel {
   room_info: RoomInfo[];
+  reviews: HotelReview[];
 }
 
 // API Response for single hotel
@@ -152,6 +161,12 @@ export interface Destination {
   image: string;
   total_hotels?: number;
   country?: string;
+}
+
+// Search history item (stored in localStorage)
+export interface SearchHistoryItem {
+  text: string;
+  destination?: { id: number; name: string };
 }
 
 // Destinations API Response

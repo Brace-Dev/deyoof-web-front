@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
 import DatePickers from "../date-pickers";
 import { useDestinations, useFilterUrl } from "@/hooks";
-import type { Destination, HotelsFilterState } from "@/types/hotel";
+import type { Destination, HotelsFilterState, SearchHistoryItem } from "@/types/hotel";
 
 interface SearchCardProps {
   onFiltersChange?: (filters: Partial<HotelsFilterState>) => void;
@@ -31,24 +31,25 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   const { destinations, isLoading: destinationsLoading } = useDestinations();
   const { updateUrl, initialFilters } = useFilterUrl();
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
   const [dateFrom, setDateFrom] = useState<Date | undefined>(
-    parseDate(initialFilters.date_from) || today,
+    parseDate(initialFilters.date_from),
   );
   const [dateTo, setDateTo] = useState<Date | undefined>(
-    parseDate(initialFilters.date_to) || tomorrow,
+    parseDate(initialFilters.date_to),
   );
 
-  const [searchTerm, setSearchTerm] = useState(initialFilters.city || "");
+  const [searchTerm, setSearchTerm] = useState(initialFilters.search || "");
+  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [searchHistory, setSearchHistory] = useState<string[]>(() => {
+  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(() => {
     if (typeof window !== "undefined") {
       const savedHistory = localStorage.getItem("searchHistory");
-      return savedHistory ? JSON.parse(savedHistory) : [];
+      if (savedHistory) {
+        const parsed = JSON.parse(savedHistory);
+        return parsed.map((item: string | SearchHistoryItem) =>
+          typeof item === "string" ? { text: item } : item
+        );
+      }
     }
     return [];
   });
@@ -72,6 +73,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
         hasInitializedFromDestination.current = true;
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setSearchTerm(dest.name);
+        setSelectedDestination(dest);
       }
     }
   }, [destinations, initialFilters.destination_id]);
@@ -85,43 +87,31 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
     if (toUrl) setDateTo(toUrl);
   }, [initialFilters.date_from, initialFilters.date_to]);
 
-  // Handle date changes and update URL
+  // Handle date changes (local state only, search triggers on button click)
   const handleDateFromChange = (date: Date | undefined) => {
     setDateFrom(date);
-    let newDateTo = dateTo;
     if (date && dateTo && dateTo <= date) {
       const nextDay = new Date(date);
       nextDay.setDate(nextDay.getDate() + 1);
-      newDateTo = nextDay;
-      setDateTo(newDateTo);
+      setDateTo(nextDay);
     }
-    const newFilters = {
-      ...initialFilters,
-      date_from: date ? formatYMD(date) : undefined,
-      date_to: newDateTo ? formatYMD(newDateTo) : undefined,
-    };
-    updateUrl(newFilters as HotelsFilterState);
-    onFiltersChange?.(newFilters);
   };
 
   const handleDateToChange = (date: Date | undefined) => {
     setDateTo(date);
-    const newFilters = {
-      ...initialFilters,
-      date_from: dateFrom ? formatYMD(dateFrom) : undefined,
-      date_to: date ? formatYMD(date) : undefined,
-    };
-    updateUrl(newFilters as HotelsFilterState);
-    onFiltersChange?.(newFilters);
   };
 
   // Save search to history
-  const saveToHistory = (search: string) => {
-    if (!search.trim()) return;
+  const saveToHistory = (text: string, destination?: Destination) => {
+    if (!text.trim()) return;
 
+    const item: SearchHistoryItem = {
+      text,
+      destination: destination ? { id: destination.id, name: destination.name } : undefined,
+    };
     const newHistory = [
-      search,
-      ...searchHistory.filter((item) => item !== search),
+      item,
+      ...searchHistory.filter((h) => h.text !== text),
     ].slice(0, 5);
     setSearchHistory(newHistory);
     localStorage.setItem("searchHistory", JSON.stringify(newHistory));
@@ -130,7 +120,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   // Remove item from history
   const removeFromHistory = (itemToRemove: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const newHistory = searchHistory.filter((item) => item !== itemToRemove);
+    const newHistory = searchHistory.filter((item) => item.text !== itemToRemove);
     setSearchHistory(newHistory);
     localStorage.setItem("searchHistory", JSON.stringify(newHistory));
   };
@@ -170,43 +160,48 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   // Handle destination selection
   const handleSelectDestination = (destination: Destination) => {
     setSearchTerm(destination.name);
-    saveToHistory(destination.name);
+    setSelectedDestination(destination);
+    saveToHistory(destination.name, destination);
     setShowSuggestions(false);
-    const newFilters = {
-      ...initialFilters,
-      destination_id: destination.id,
-      city: undefined,
-      search: undefined,
-    };
-    updateUrl(newFilters as HotelsFilterState);
-    onFiltersChange?.(newFilters);
   };
 
   // Handle search history selection
-  const handleSelectHistory = (historyItem: string) => {
-    setSearchTerm(historyItem);
+  const handleSelectHistory = (item: SearchHistoryItem) => {
+    setSearchTerm(item.text);
+    if (item.destination) {
+      const dest = destinations.find((d) => d.id === item.destination!.id);
+      setSelectedDestination(
+        dest ?? ({ id: item.destination.id, name: item.destination.name, image: "" } as Destination)
+      );
+    } else {
+      setSelectedDestination(null);
+    }
     setShowSuggestions(false);
-    const newFilters = {
-      ...initialFilters,
-      search: historyItem,
-      destination_id: undefined,
-      city: undefined,
-    };
-    updateUrl(newFilters as HotelsFilterState);
-    onFiltersChange?.(newFilters);
   };
 
   // Handle search submission
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
     let newFilters;
-    if (searchValue) {
+    if (selectedDestination && selectedDestination.name === searchValue) {
+      saveToHistory(searchValue, selectedDestination);
+      newFilters = {
+        ...initialFilters,
+        destination_id: selectedDestination.id,
+        search: undefined,
+        city: undefined,
+        date_from: dateFrom ? formatYMD(dateFrom) : undefined,
+        date_to: dateTo ? formatYMD(dateTo) : undefined,
+      };
+    } else if (searchValue) {
       saveToHistory(searchValue);
       newFilters = {
         ...initialFilters,
         search: searchValue,
         destination_id: undefined,
         city: undefined,
+        date_from: dateFrom ? formatYMD(dateFrom) : undefined,
+        date_to: dateTo ? formatYMD(dateTo) : undefined,
       };
     } else {
       newFilters = {
@@ -214,6 +209,8 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
         search: undefined,
         destination_id: undefined,
         city: undefined,
+        date_from: dateFrom ? formatYMD(dateFrom) : undefined,
+        date_to: dateTo ? formatYMD(dateTo) : undefined,
       };
     }
     updateUrl(newFilters as HotelsFilterState);
@@ -257,6 +254,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
+              setSelectedDestination(null);
               setShowSuggestions(true);
             }}
             onFocus={() => setShowSuggestions(true)}
@@ -282,17 +280,17 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
                       {t("index.clear")}
                     </button>
                   </div>
-                  {searchHistory.map((historyItem, index) => (
+                  {searchHistory.map((item, index) => (
                     <div
                       key={index}
-                      onClick={() => handleSelectHistory(historyItem)}
+                      onClick={() => handleSelectHistory(item)}
                       className="flex justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                     >
                       <span className="text-gray-700 text-sm">
-                        {historyItem}
+                        {item.text}
                       </span>
                       <button
-                        onClick={(e) => removeFromHistory(historyItem, e)}
+                        onClick={(e) => removeFromHistory(item.text, e)}
                         className="text-gray-400 hover:text-gray-600"
                       >
                         <X className="w-4 h-4" />

@@ -1,8 +1,9 @@
 "use client";
 
-import { Facebook, Instagram, Twitter } from "lucide-react";
+import { Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
+import { FaTiktok, FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/navigation";
 import LanguageSwitcher from "./language-switcher";
 import { useTranslations } from "next-intl";
 import {
@@ -15,9 +16,14 @@ import {
 } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { ContactForm } from "./contact/contact-form";
+import { useSystemSettings } from "@/hooks";
 
 export default function Footer() {
   const t = useTranslations();
+  const { settings } = useSystemSettings();
+
+  const socialLinks = settings?.social_links;
+
   return (
     <div className="py-8 bg-(--dark-bg) text-white">
       <div className="flex sm:flex-nowrap flex-wrap gap-4 container sm:px-0 px-4">
@@ -31,7 +37,13 @@ export default function Footer() {
               className="w-28"
             />
             <p className="max-w-md">
-              {t("index.footer_description")}
+              <div
+                className="prose-content"
+                style={{ color: "white" }}
+                dangerouslySetInnerHTML={{
+                  __html: settings?.footer_description || "",
+                }}
+              />
             </p>
           </div>
           <div className="space-y-4">
@@ -78,12 +90,12 @@ export default function Footer() {
                 </Dialog>{" "}
               </li>
               <li>
-                {/* privacy-policy */}
-                <Link href={"/"}>{t("index.privacy_policy")}</Link>
+                <Link href="/privacy-policy">{t("index.privacy_policy")}</Link>
               </li>
               <li>
-                {/* terms-and-conditions */}
-                <Link href={"/"}>{t("index.terms_conditions")}</Link>
+                <Link href="/terms-and-conditions">
+                  {t("index.terms_conditions")}
+                </Link>
               </li>
             </ul>
           </div>
@@ -91,22 +103,31 @@ export default function Footer() {
             <h2 className="text-xl font-bold">{t("index.quick_links")}</h2>
             <ul>
               <li>
-                <Link href={"/"}>{t("index.home")}</Link>
+                <Link href="/">{t("index.home")}</Link>
               </li>
               <li>
-                <Link href={"/search?hotel_type=hotel"}>{t("index.hotels")}</Link>
+                <Link href="/search?hotel_type=hotel">{t("index.hotels")}</Link>
               </li>
               <li>
-                <Link href={"/search?hotel_type=resort"}>{t("index.resorts")}</Link>
+                <Link href="/search?hotel_type=resort">
+                  {t("index.resorts")}
+                </Link>
               </li>
               <li>
-                <Link href={"/search?hotel_type=hostel"}>{t("index.hostels")}</Link>
+                <Link href="/search?hotel_type=hostel">
+                  {t("index.hostels")}
+                </Link>
               </li>
             </ul>
           </div>
           <div className="space-y-4 flex flex-col items-start">
             <h2 className="text-xl font-bold">{t("index.mobile")}</h2>
-            <div className="border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
+            <a
+              href={settings?.mobile_app_links.ios || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44"
+            >
               <div className="text-sm">
                 <p>{t("index.get_it_from")}</p>
                 <p>{t("index.app_store")}</p>
@@ -120,8 +141,13 @@ export default function Footer() {
                   className="w-6"
                 />
               </div>
-            </div>
-            <div className="border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44">
+            </a>
+            <a
+              href={settings?.mobile_app_links.android || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border py-2 px-4 rounded-md flex items-center gap-4 justify-between min-w-44"
+            >
               <div className="text-sm">
                 <p>{t("index.download_from")}</p>
                 <p>{t("index.google_play")}</p>
@@ -135,7 +161,7 @@ export default function Footer() {
                   className="w-6"
                 />
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -143,33 +169,78 @@ export default function Footer() {
       <div className="container py-2 flex justify-between items-center flex-wrap gap-4">
         <div className="flex items-center gap-4">
           <ul className="flex items-center gap-3">
-            <li>
-              <Link
-                href="https://facebook.com"
-                target="_blank"
-                className="hover:text-blue-400 transition-colors"
-              >
-                <Facebook className="w-5 h-5" />
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="https://instagram.com"
-                target="_blank"
-                className="hover:text-pink-400 transition-colors"
-              >
-                <Instagram className="w-5 h-5" />
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="https://twitter.com"
-                target="_blank"
-                className="hover:text-blue-300 transition-colors"
-              >
-                <Twitter className="w-5 h-5" />
-              </Link>
-            </li>
+            {socialLinks?.facebook && (
+              <li>
+                <a
+                  href={socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  <Facebook className="w-5 h-5" />
+                </a>
+              </li>
+            )}
+            {socialLinks?.instgram && (
+              <li>
+                <a
+                  href={socialLinks.instgram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-pink-400 transition-colors"
+                >
+                  <Instagram className="w-5 h-5" />
+                </a>
+              </li>
+            )}
+            {socialLinks?.x && (
+              <li>
+                <a
+                  href={socialLinks.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-300 transition-colors"
+                >
+                  <Twitter className="w-5 h-5" />
+                </a>
+              </li>
+            )}
+            {socialLinks?.tiktok && (
+              <li>
+                <a
+                  href={socialLinks.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white/80 transition-colors"
+                >
+                  <FaTiktok className="w-5 h-5" />
+                </a>
+              </li>
+            )}
+            {socialLinks?.whatsapp && (
+              <li>
+                <a
+                  href={`https://wa.me/${socialLinks.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-green-400 transition-colors"
+                >
+                  <FaWhatsapp className="w-5 h-5" />
+                </a>
+              </li>
+            )}
+            {socialLinks?.linkedin && (
+              <li>
+                <a
+                  href={socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  <Linkedin className="w-5 h-5" />
+                </a>
+              </li>
+            )}
           </ul>
           <LanguageSwitcher />
         </div>
