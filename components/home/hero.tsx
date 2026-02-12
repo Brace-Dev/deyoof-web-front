@@ -168,9 +168,9 @@ export default function Hero() {
                 alt=""
                 width={100}
                 height={100}
-                className="sm:w-4 w-3"
+                className="sm:w-3 w-3"
               />
-              <h3 className="sm:text-md text-sm">
+              <h3 className="text-sm">
                 {t("index.destination_or_hotel")}
               </h3>
             </div>
@@ -248,7 +248,7 @@ export default function Hero() {
                       )}
                       {isLoadingDestinations ? (
                         <div className="flex items-center justify-center py-4">
-                          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+                          <Loader2 className="size-4 animate-spin text-muted-foreground" />
                         </div>
                       ) : (
                         destinations.slice(0, 5).map((destination) => (
@@ -258,7 +258,7 @@ export default function Hero() {
                             className="sm:text-md text-xs flex text-muted-foreground justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                           >
                             <div className="flex gap-2 items-center">
-                              <MapPin className="sm:size-5 size-4" />
+                              <MapPin className="size-4" />
                               <span>{destination.name}</span>
                             </div>
                           </div>
@@ -303,7 +303,7 @@ export default function Hero() {
                           {t("index.search_for")}
                           {searchTerm}
                         </span>
-                        <Search className="w-4 h-4 text-blue-600" />
+                        <Search className="size-5 text-blue-600" />
                       </div>
                     </>
                   )}
@@ -340,9 +340,9 @@ export default function Hero() {
           <Button
             onClick={handleSearch}
             disabled={!searchTerm.trim()}
-            className="px-10 sm:min-w-44 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] rtl:translate-x-[50%] translate-x-[-50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
+            className="px-10 sm:min-w-32 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] rtl:translate-x-[50%] translate-x-[-50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
           >
-            <Search className="sm:size-6 size-5" />
+            <Search className="size-5" />
             <span>{t("index.search")}</span>
           </Button>
         </div>

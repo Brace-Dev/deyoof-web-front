@@ -46,13 +46,14 @@ function isNoPendingVerificationError(error: string): boolean {
     "no pending verification",
   ];
   return errorPatterns.some((pattern) =>
-    error.toLowerCase().includes(pattern.toLowerCase())
+    error.toLowerCase().includes(pattern.toLowerCase()),
   );
 }
 
 export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
   const t = useTranslations();
-  const { verifyEmail, resendVerification, isLoading, error, clearError } = useAuth();
+  const { verifyEmail, resendVerification, isLoading, error, clearError } =
+    useAuth();
   const { pendingEmail } = useUser();
   const { clearPendingVerification } = useAuthActions();
 
@@ -66,6 +67,10 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
     clearError();
     const result = await verifyEmail(data.pin);
     if (result.success) {
+      toast.success(t("index.email_verified_success"));
+      // reset form
+      form.reset();
+      clearPendingVerification();
       onSuccess();
     } else if (result.error && isNoPendingVerificationError(result.error)) {
       // No pending verification means email is already verified or code expired
@@ -148,7 +153,6 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
                         className="border rounded-md! w-14 h-12 mx-auto text-lg"
                         index={5}
                       />
-             
                     </InputOTPGroup>
                   </InputOTP>
                 </FormControl>

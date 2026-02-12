@@ -72,6 +72,8 @@ export function RegisterForm() {
   const { register, isLoading } = useAuth();
   const { hasPendingVerification } = useUser();
   const { clearPendingVerification } = useAuthActions();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -100,22 +102,24 @@ export function RegisterForm() {
     });
 
     if (result.success) {
+      form.reset();
       setShowOTP(true);
     }
   }
 
+  const handleVerificationSuccess = () => {
+    setShowOTP(false); // Switch back from OTP view to Register view
+    setIsAuthDialogOpen(true); // Now the dialog will be visible in the Register view
+  };
   // Show OTP form after successful registration
   if (showOTP || hasPendingVerification) {
     return (
       <RegisterOTPForm
         onBack={() => setShowOTP(false)}
-        onSuccess={() => setIsAuthDialogOpen(true)}
+        onSuccess={() => handleVerificationSuccess()}
       />
     );
   }
-
-  // Helper state for toggling password visibility
-  // const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className="p-4 bg-white shadow-md border border-black/20 rounded-md">
@@ -261,14 +265,17 @@ export function RegisterForm() {
                   <div className="relative">
                     <FormControl>
                       <Input
-                        type="password" // Consider adding state to toggle visibility
+                        type={showPassword ? "text" : "password"} // Consider adding state to toggle visibility
                         placeholder={t("index.enter_password_placeholder")}
                         className="w-full ps-10 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
                     </FormControl>
                     <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Eye className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer" />
+                    <Eye
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer"
+                    />
                   </div>
                   <FormMessage />
                 </FormItem>
@@ -285,14 +292,19 @@ export function RegisterForm() {
                   <div className="relative">
                     <FormControl>
                       <Input
-                        type="password" // Consider adding state to toggle visibility
+                        type={showConfirmPassword ? "text" : "password"} // Consider adding state to toggle visibility
                         placeholder={t("index.enter_password_placeholder")}
                         className="w-full ps-10 border-gray-300 rounded-lg h-12"
                         {...field}
                       />
                     </FormControl>
                     <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Eye className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer" />
+                    <Eye
+                      onClick={() =>
+                        setShowConfirmPassword(!showConfirmPassword)
+                      }
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer"
+                    />
                   </div>
                   <FormMessage />
                 </FormItem>
@@ -347,9 +359,7 @@ export function RegisterForm() {
           </Button>
         </p>
       </div>
-      <AuthDialog open={isAuthDialogOpen} onOpenChange={setIsAuthDialogOpen}>
-        {/* {authComponent} */}
-      </AuthDialog>
+      <AuthDialog open={isAuthDialogOpen} onOpenChange={setIsAuthDialogOpen} />
     </div>
   );
 }

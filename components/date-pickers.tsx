@@ -89,17 +89,21 @@ export default function DatePickers({
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <div className="flex items-center gap-2 cursor-pointer">
-          <Image
-            src="/icons/calendar-icon.svg"
-            alt=""
-            width={100}
-            height={100}
-            className="sm:w-4 w-3"
-          />
           <div className="flex-1 flex flex-row justify-between gap-2 items-center">
-            <div >
-              <h2 className="text-sm font-semibold">{t("index.select_date")}</h2>
-              <p className="text-black sm:text-md text-sm">{dateRangeText}</p>
+            <div>
+              <div className="flex gap-2">
+                <Image
+                  src="/icons/calendar-icon.svg"
+                  alt=""
+                  width={100}
+                  height={100}
+                  className="sm:w-3 w-3"
+                />
+                <h2 className="text-sm font-semibold">
+                  {t("index.select_date")}
+                </h2>
+              </div>
+              <p className="ps-2 mt-2 text-sm">{dateRangeText}</p>
             </div>
             {durationText && (
               <div>
