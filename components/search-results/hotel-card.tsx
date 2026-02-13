@@ -37,6 +37,7 @@ export default function HotelCard({ hotel }: HotelCardProps) {
             alt={hotel.name}
             fill
             className="object-cover"
+            loading="lazy"
           />
           {/* <Button
             variant={"ghost"}
@@ -62,6 +63,7 @@ export default function HotelCard({ hotel }: HotelCardProps) {
                     alt="logo"
                     width={1000}
                     height={1000}
+                    loading="lazy"
                     className="w-6 h-6"
                   />
                   <span>{hotel.name}</span>

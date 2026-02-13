@@ -23,6 +23,7 @@ function DestinationCard({ imgSrc, title }: DestinationCardProps) {
           alt={title}
           fill
           unoptimized
+          loading="lazy"
           sizes="(max-width: 640px) 100vw, 50vw"
           className="absolute top-0 object-cover transition-transform duration-500 group-hover:scale-110"
         />
@@ -40,7 +41,7 @@ function DestinationCard({ imgSrc, title }: DestinationCardProps) {
               className="relative border px-6! text-white w-auto rounded-full hover:bg-transparent hover:text-white"
             >
               <div className="w-full h-full rounded-full backdrop-blur-xs absolute"></div>
-              <ArrowLeft className="size-4 relative z-50" />
+              <ArrowLeft className="size-4 relative z-50 rotate-180 rtl:rotate-0" />
             </Button>
           </div>
         </div>

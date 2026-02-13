@@ -19,7 +19,16 @@ import {
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 
-import { User, Mail, Phone, Lock, Eye, Camera, Loader2, Building } from "lucide-react";
+import {
+  User,
+  Mail,
+  Phone,
+  Lock,
+  Eye,
+  Camera,
+  Loader2,
+  Building,
+} from "lucide-react";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { useCompanyProfile } from "@/hooks";
@@ -155,7 +164,9 @@ export default function ProfileForm() {
         toast.error(response.message || t("index.profile_update_failed"));
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("index.profile_update_failed"));
+      toast.error(
+        err instanceof Error ? err.message : t("index.profile_update_failed"),
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -220,6 +231,7 @@ export default function ProfileForm() {
                 width={96}
                 height={96}
                 className="w-full h-full object-cover"
+                loading="eager"
               />
             ) : (
               <User className="w-12 h-12 text-gray-400" />

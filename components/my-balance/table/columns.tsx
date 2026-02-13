@@ -7,7 +7,7 @@ import type { Transaction } from "@/types/company";
 // Function that creates columns with translations and locale
 export const getColumns = (
   t: (key: string) => string,
-  locale: string
+  locale: string,
 ): ColumnDef<Transaction>[] => {
   const dateLocale = locale === "ar" ? "ar-IQ" : "en-US";
 
@@ -21,16 +21,22 @@ export const getColumns = (
       ),
       cell: ({ row }) => {
         const transaction = row.original;
-        const formattedDate = new Date(transaction.date).toLocaleDateString(dateLocale, {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        });
-        const formattedTime = new Date(transaction.date).toLocaleTimeString(dateLocale, {
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        });
+        const formattedDate = new Date(transaction.date).toLocaleDateString(
+          dateLocale,
+          {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          },
+        );
+        const formattedTime = new Date(transaction.date).toLocaleTimeString(
+          dateLocale,
+          {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          },
+        );
         return (
           <div className="flex items-center gap-3">
             <Image
@@ -39,6 +45,7 @@ export const getColumns = (
               height={100}
               width={100}
               className="w-8"
+              loading="eager"
             />
             <div className="flex flex-col items-start text-sm">
               <span className="font-medium text-gray-900">
@@ -61,7 +68,9 @@ export const getColumns = (
         const formattedAmount = transaction.amount.toLocaleString(dateLocale);
         return (
           <div className="flex min-w-80 flex-col justify-center items-center text-sm">
-            <span className={`font-medium ${isCredit ? "text-green-600" : "text-red-600"}`}>
+            <span
+              className={`font-medium ${isCredit ? "text-green-600" : "text-red-600"}`}
+            >
               {isCredit ? `+ ${formattedAmount}` : `- ${formattedAmount}`}
             </span>
           </div>
@@ -75,17 +84,25 @@ export const getColumns = (
       ),
       cell: ({ row }) => {
         const transaction = row.original;
-        const formattedDate = new Date(transaction.created_date).toLocaleDateString(dateLocale, {
+        const formattedDate = new Date(
+          transaction.created_date,
+        ).toLocaleDateString(dateLocale, {
           day: "2-digit",
           month: "short",
           year: "numeric",
         });
-        const formattedTime = new Date(transaction.created_date).toLocaleTimeString(dateLocale, {
+        const formattedTime = new Date(
+          transaction.created_date,
+        ).toLocaleTimeString(dateLocale, {
           hour: "numeric",
           minute: "2-digit",
           hour12: true,
         });
-        return <div>{formattedDate} {formattedTime}</div>;
+        return (
+          <div>
+            {formattedDate} {formattedTime}
+          </div>
+        );
       },
     },
   ];

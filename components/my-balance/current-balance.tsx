@@ -26,6 +26,7 @@ export default function CurrentBalance({
           width={80}
           height={80}
           className="object-contain"
+          loading="eager"
         />
       </div>
 

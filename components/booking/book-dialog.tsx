@@ -52,6 +52,7 @@ export default function BookDialog({
           {/* Success Icon */}
           <div className="w-32 h-32">
             <Image
+              loading="lazy"
               src="/imgs/book_success.png"
               alt="Success"
               width={128}

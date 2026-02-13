@@ -64,6 +64,7 @@ function BookingSummaryContent({
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-md flex items-center justify-center shrink-0">
             <Image
+              loading="lazy"
               src={hotelLogo || "/imgs/hotel-logo.png"}
               alt={hotelName || t("index.hotel")}
               width={48}
@@ -98,7 +99,10 @@ function BookingSummaryContent({
                     </div>
                   </div>
                   <div className="flex items-center justify-between text-xs text-gray-500">
-                    <span>{(room.pricePerNight * room.quantity).toLocaleString()} IQD</span>
+                    <span>
+                      {(room.pricePerNight * room.quantity).toLocaleString()}{" "}
+                      IQD
+                    </span>
                   </div>
                 </div>
               ))
@@ -163,7 +167,8 @@ function BookingSummaryContent({
 
 // Wrapper that uses cart data - calls useCart unconditionally
 function BookingSummaryWithCart({ status }: { status?: BookingStatus }) {
-  const { items, hotelName, hotelLogo, checkInDate, nights, totalPrice } = useCart();
+  const { items, hotelName, hotelLogo, checkInDate, nights, totalPrice } =
+    useCart();
 
   return (
     <BookingSummaryContent
@@ -184,7 +189,10 @@ interface BookingSummaryProps {
   reservation?: ReservationDetails;
 }
 
-export default function BookingSummary({ status, reservation }: BookingSummaryProps) {
+export default function BookingSummary({
+  status,
+  reservation,
+}: BookingSummaryProps) {
   // If reservation is provided, use it directly (no cart needed)
   if (reservation) {
     return (

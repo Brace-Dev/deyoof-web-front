@@ -46,7 +46,8 @@ const defaultValues: ResetPassFormValues = {
 
 export default function ResetPassForm({ setType }: AuthFormProps) {
   const t = useTranslations();
-  const { resetPassword, clearState, isLoading, error, clearError } = usePasswordResetContext();
+  const { resetPassword, clearState, isLoading, error, clearError } =
+    usePasswordResetContext();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -58,7 +59,10 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
 
   async function onSubmit(data: ResetPassFormValues) {
     clearError();
-    const result = await resetPassword(data.password, data.passwordConfirmation);
+    const result = await resetPassword(
+      data.password,
+      data.passwordConfirmation,
+    );
     if (result.success) {
       clearState();
       setType("login");
@@ -70,6 +74,7 @@ export default function ResetPassForm({ setType }: AuthFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div className="border-b border-black/20 pb-2">
           <Image
+            loading="lazy"
             src="/imgs/logo.svg"
             alt=""
             width={1000}

@@ -73,6 +73,7 @@ const OfferCard: React.FC<OfferCardProps & { perNightText: string }> = ({
           src={imgSrc}
           alt={title}
           fill
+          loading="lazy"
           sizes="(max-width: 640px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-110 rounded-lg"
         />
@@ -221,7 +222,7 @@ export default function ExclusiveOffers() {
           className="flex justify-center items-center gap-4 border rounded-full py-2 px-4"
         >
           <span>{t("index.see_all")}</span>
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4 rotate-180 rtl:rotate-0" />
         </Link>
       </div>
     </div>

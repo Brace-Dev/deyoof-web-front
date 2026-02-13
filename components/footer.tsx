@@ -35,6 +35,7 @@ export default function Footer() {
               width={500}
               height={500}
               className="w-28"
+              loading="eager"
             />
             <p className="max-w-md">
               <div
@@ -81,6 +82,7 @@ export default function Footer() {
                             width={1000}
                             height={1000}
                             quality={100}
+                            loading="lazy"
                             className="w-42 my-auto h-full object-contain"
                           />
                         </div>
@@ -139,6 +141,7 @@ export default function Footer() {
                   width={100}
                   height={100}
                   className="w-6"
+                  loading="lazy"
                 />
               </div>
             </a>
@@ -159,6 +162,7 @@ export default function Footer() {
                   width={100}
                   height={100}
                   className="w-6"
+                  loading="lazy"
                 />
               </div>
             </a>

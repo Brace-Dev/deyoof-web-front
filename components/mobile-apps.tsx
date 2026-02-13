@@ -59,6 +59,7 @@ export default function MobileApps() {
               </div>
               <div className="max-w-sm border-s border-s-white/40 ps-4">
                 <Image
+                  loading="lazy"
                   src="/imgs/apple-store.svg"
                   alt="apply"
                   width={100}
@@ -79,6 +80,7 @@ export default function MobileApps() {
               </div>
               <div className="max-w-sm border-s border-s-white/40 ps-4">
                 <Image
+                  loading="lazy"
                   src="/imgs/play-store.svg"
                   alt="apply"
                   width={100}
@@ -90,6 +92,7 @@ export default function MobileApps() {
           </div>
         </div>
         <Image
+          loading="lazy"
           src={"/imgs/mobile-screen.png"}
           alt="mobile-app"
           width={1000}

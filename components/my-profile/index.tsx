@@ -38,11 +38,12 @@ export default function MyProfile() {
         <div className="relative">
           <div className="w-24 h-24 rounded-full overflow-hidden">
             <Image
-              src={profile.logo }
+              src={profile.logo}
               alt={profile.name}
               width={500}
               height={500}
               className="w-full h-full object-cover"
+              loading="eager"
             />
           </div>
           <Link

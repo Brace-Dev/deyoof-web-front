@@ -122,7 +122,14 @@ export default function HotelRoom({
       <div className="flex lg:flex-row flex-col gap-4 p-4">
         {/* Room Image - Right Side */}
         <div className="relative sm:min-w-64 min-h-52 h-full shrink-0 rounded-xl overflow-hidden">
-          <Image src={image} alt={title} fill className="object-cover" />
+          <Image
+            src={image}
+            alt={title}
+            width={100}
+            height={100}
+            loading="lazy"
+            className="object-cover w-full h-full rounded-xl"
+          />
           {/* <Button
             variant="ghost"
             onClick={() => setIsFavorite(!isFavorite)}

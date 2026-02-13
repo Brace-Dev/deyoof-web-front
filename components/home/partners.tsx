@@ -17,6 +17,7 @@ const PartnerCard: React.FC<PartnerCardProps> = ({ src, alt }) => (
       alt={alt}
       width={1000}
       height={1000}
+      loading="lazy"
       className="w-full max-h-32 object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
     />
   </div>

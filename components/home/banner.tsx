@@ -9,6 +9,7 @@ export default function Banner({ items }: { items: MarketingContent[] }) {
   return (
     <div className="container md:py-10 sm:py-6 py-4 mx-auto sm:px-0 px-4">
       <Image
+        loading="lazy"
         src={banner.image_url}
         alt={typeof banner.name === "string" ? banner.name : ""}
         width={800}

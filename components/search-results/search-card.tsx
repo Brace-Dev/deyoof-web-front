@@ -7,7 +7,11 @@ import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
 import DatePickers from "../date-pickers";
 import { useDestinations, useFilterUrl } from "@/hooks";
-import type { Destination, HotelsFilterState, SearchHistoryItem } from "@/types/hotel";
+import type {
+  Destination,
+  HotelsFilterState,
+  SearchHistoryItem,
+} from "@/types/hotel";
 
 interface SearchCardProps {
   onFiltersChange?: (filters: Partial<HotelsFilterState>) => void;
@@ -39,20 +43,23 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   );
 
   const [searchTerm, setSearchTerm] = useState(initialFilters.search || "");
-  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
+  const [selectedDestination, setSelectedDestination] =
+    useState<Destination | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(() => {
-    if (typeof window !== "undefined") {
-      const savedHistory = localStorage.getItem("searchHistory");
-      if (savedHistory) {
-        const parsed = JSON.parse(savedHistory);
-        return parsed.map((item: string | SearchHistoryItem) =>
-          typeof item === "string" ? { text: item } : item
-        );
+  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(
+    () => {
+      if (typeof window !== "undefined") {
+        const savedHistory = localStorage.getItem("searchHistory");
+        if (savedHistory) {
+          const parsed = JSON.parse(savedHistory);
+          return parsed.map((item: string | SearchHistoryItem) =>
+            typeof item === "string" ? { text: item } : item,
+          );
+        }
       }
-    }
-    return [];
-  });
+      return [];
+    },
+  );
 
   const searchRef = useRef<HTMLDivElement>(null);
   const hasInitializedFromDestination = useRef(false);
@@ -107,7 +114,9 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
 
     const item: SearchHistoryItem = {
       text,
-      destination: destination ? { id: destination.id, name: destination.name } : undefined,
+      destination: destination
+        ? { id: destination.id, name: destination.name }
+        : undefined,
     };
     const newHistory = [
       item,
@@ -120,7 +129,9 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   // Remove item from history
   const removeFromHistory = (itemToRemove: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const newHistory = searchHistory.filter((item) => item.text !== itemToRemove);
+    const newHistory = searchHistory.filter(
+      (item) => item.text !== itemToRemove,
+    );
     setSearchHistory(newHistory);
     localStorage.setItem("searchHistory", JSON.stringify(newHistory));
   };
@@ -171,7 +182,12 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
     if (item.destination) {
       const dest = destinations.find((d) => d.id === item.destination!.id);
       setSelectedDestination(
-        dest ?? ({ id: item.destination.id, name: item.destination.name, image: "" } as Destination)
+        dest ??
+          ({
+            id: item.destination.id,
+            name: item.destination.name,
+            image: "",
+          } as Destination),
       );
     } else {
       setSelectedDestination(null);
@@ -243,6 +259,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
               alt=""
               width={16}
               height={16}
+              loading="lazy"
               className="w-4 h-4"
             />
             <label className="text-sm text-gray-600">
@@ -286,9 +303,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
                       onClick={() => handleSelectHistory(item)}
                       className="flex justify-between items-center px-3 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                     >
-                      <span className="text-gray-700 text-sm">
-                        {item.text}
-                      </span>
+                      <span className="text-gray-700 text-sm">{item.text}</span>
                       <button
                         onClick={(e) => removeFromHistory(item.text, e)}
                         className="text-gray-400 hover:text-gray-600"

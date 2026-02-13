@@ -25,22 +25,25 @@ export default function Hero() {
   const [dateFrom, setDateFrom] = useState<Date | undefined>(undefined);
   const [dateTo, setDateTo] = useState<Date | undefined>(undefined);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
+  const [selectedDestination, setSelectedDestination] =
+    useState<Destination | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   // Initialize search history with localStorage data using lazy initial state
-  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(() => {
-    if (typeof window !== "undefined") {
-      const savedHistory = localStorage.getItem("searchHistory");
-      if (savedHistory) {
-        const parsed = JSON.parse(savedHistory);
-        return parsed.map((item: string | SearchHistoryItem) =>
-          typeof item === "string" ? { text: item } : item
-        );
+  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(
+    () => {
+      if (typeof window !== "undefined") {
+        const savedHistory = localStorage.getItem("searchHistory");
+        if (savedHistory) {
+          const parsed = JSON.parse(savedHistory);
+          return parsed.map((item: string | SearchHistoryItem) =>
+            typeof item === "string" ? { text: item } : item,
+          );
+        }
       }
-    }
-    return [];
-  });
+      return [];
+    },
+  );
 
   const searchRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +53,9 @@ export default function Hero() {
 
     const item: SearchHistoryItem = {
       text,
-      destination: destination ? { id: destination.id, name: destination.name } : undefined,
+      destination: destination
+        ? { id: destination.id, name: destination.name }
+        : undefined,
     };
     const newHistory = [
       item,
@@ -63,7 +68,9 @@ export default function Hero() {
   // Remove item from history
   const removeFromHistory = (itemToRemove: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const newHistory = searchHistory.filter((item) => item.text !== itemToRemove);
+    const newHistory = searchHistory.filter(
+      (item) => item.text !== itemToRemove,
+    );
     setSearchHistory(newHistory);
     localStorage.setItem("searchHistory", JSON.stringify(newHistory));
   };
@@ -77,8 +84,10 @@ export default function Hero() {
   // Filter destinations based on search term
   const filteredDestinations = destinations.filter(
     (destination) =>
-      (destination.name && destination.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
-      (destination.country && destination.country.toLowerCase().includes(searchTerm.toLowerCase())),
+      (destination.name &&
+        destination.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (destination.country &&
+        destination.country.toLowerCase().includes(searchTerm.toLowerCase())),
   );
 
   // Handle click outside to close suggestions
@@ -112,7 +121,12 @@ export default function Hero() {
     if (item.destination) {
       const dest = destinations.find((d) => d.id === item.destination!.id);
       setSelectedDestination(
-        dest ?? ({ id: item.destination.id, name: item.destination.name, image: "" } as Destination)
+        dest ??
+          ({
+            id: item.destination.id,
+            name: item.destination.name,
+            image: "",
+          } as Destination),
       );
     } else {
       setSelectedDestination(null);
@@ -152,6 +166,7 @@ export default function Hero() {
     <div className="relative h-[calc(100vh)] text-muted-foreground text-lg">
       <div className="">
         <Image
+          loading="eager"
           src={"/imgs/hero.png"}
           alt=""
           width={5000}
@@ -164,15 +179,14 @@ export default function Hero() {
           <div className="space-y-2">
             <div className="flex gap-2 items-center">
               <Image
+                loading="eager"
                 src={"icons/map-pin-icon.svg"}
                 alt=""
                 width={100}
                 height={100}
                 className="sm:w-3 w-3"
               />
-              <h3 className="text-sm">
-                {t("index.destination_or_hotel")}
-              </h3>
+              <h3 className="text-sm">{t("index.destination_or_hotel")}</h3>
             </div>
 
             {/* Custom Search Input */}

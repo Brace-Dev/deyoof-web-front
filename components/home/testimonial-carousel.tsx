@@ -32,7 +32,7 @@ export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
   const testimonialsData = items.map(mapToTestimonial);
 
   const [activeTestimonial, setActiveTestimonial] = useState(
-    testimonialsData[0]
+    testimonialsData[0],
   );
 
   if (testimonialsData.length === 0) return null;
@@ -50,7 +50,7 @@ export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
 
   // Filter out active testimonial from avatar list
   const filteredTestimonials = testimonialsData.filter(
-    (t) => t.id !== activeTestimonial.id
+    (t) => t.id !== activeTestimonial.id,
   );
 
   // Split for desktop layout
@@ -80,6 +80,7 @@ export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
         alt={testimonial.name}
         width={112}
         height={112}
+        loading="lazy"
         className="object-cover w-full h-full"
       />
     </button>
@@ -106,6 +107,7 @@ export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
                 alt={activeTestimonial.name}
                 width={80}
                 height={80}
+                loading="lazy"
                 className="object-cover w-full h-full"
               />
             </div>
@@ -153,6 +155,7 @@ export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
                 alt={activeTestimonial.name}
                 width={96}
                 height={96}
+                loading="lazy"
                 className="object-cover w-full h-full"
               />
             </div>

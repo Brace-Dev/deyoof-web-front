@@ -104,6 +104,7 @@ export default function AuthDialog({
                 {slides.map((slide) => (
                   <CarouselItem key={slide.id}>
                     <Image
+                      loading="eager"
                       src={slide.img}
                       alt=""
                       width={1000}
@@ -113,8 +114,12 @@ export default function AuthDialog({
                     <div className="text-black text-center space-y-4 mt-4">
                       <h3 className="text-xl font-bold">
                         {t("auth_dialog.explore_title")}{" "}
-                        <span className="text-primary">{t("auth_dialog.world")}</span>{" "}
-                        <span className="text-blue-700">{t("auth_dialog.deyoof")}</span>
+                        <span className="text-primary">
+                          {t("auth_dialog.world")}
+                        </span>{" "}
+                        <span className="text-blue-700">
+                          {t("auth_dialog.deyoof")}
+                        </span>
                       </h3>
                       <p>{t("auth_dialog.explore_description")}</p>
                     </div>
@@ -134,7 +139,11 @@ export default function AuthDialog({
           <div className="w-full md:w-1/2 p-8 bg-white rounded-md shadow-md sm:order-2 -order-1">
             <PasswordResetProvider>
               {type === "login" ? (
-                <LoginForm type={type} setType={setType} onSuccess={() => onOpenChange(false)} />
+                <LoginForm
+                  type={type}
+                  setType={setType}
+                  onSuccess={() => onOpenChange(false)}
+                />
               ) : type === "otp" ? (
                 <OTPForm type={type} setType={setType} />
               ) : type === "reset" ? (

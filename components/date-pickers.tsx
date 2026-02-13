@@ -97,6 +97,7 @@ export default function DatePickers({
                   alt=""
                   width={100}
                   height={100}
+                  loading="lazy"
                   className="sm:w-3 w-3"
                 />
                 <h2 className="text-sm font-semibold">

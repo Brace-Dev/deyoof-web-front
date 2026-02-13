@@ -17,12 +17,17 @@ const AirlineCard: React.FC<AirlineCardProps> = ({ src, alt }) => (
       alt={alt}
       width={1000}
       height={1000}
+      loading="lazy"
       className="w-full max-h-32 object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
     />
   </div>
 );
 
-export default function FamousAirlines({ items }: { items: MarketingContent[] }) {
+export default function FamousAirlines({
+  items,
+}: {
+  items: MarketingContent[];
+}) {
   const t = useTranslations();
 
   if (items.length === 0) return null;

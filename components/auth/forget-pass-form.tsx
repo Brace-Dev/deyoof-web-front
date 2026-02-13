@@ -36,7 +36,8 @@ const defaultValues: ForgetPasswordFormValues = {
 
 export function ForgetPasswordForm({ setType }: AuthFormProps) {
   const t = useTranslations();
-  const { requestReset, isLoading, error, clearError } = usePasswordResetContext();
+  const { requestReset, isLoading, error, clearError } =
+    usePasswordResetContext();
   const form = useForm<ForgetPasswordFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
@@ -56,6 +57,7 @@ export function ForgetPasswordForm({ setType }: AuthFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div className="border-b border-black/20 pb-2">
           <Image
+            loading="lazy"
             src="/imgs/logo.svg"
             alt=""
             width={1000}

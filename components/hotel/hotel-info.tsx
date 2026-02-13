@@ -166,7 +166,14 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
     <div className="bg-white rounded-md shadow-md p-4 space-y-6">
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <Image className="w-10" src={logoUrl} alt="" height={50} width={50} />
+          <Image
+            className="w-10"
+            src={logoUrl}
+            alt=""
+            height={50}
+            width={50}
+            loading="eager"
+          />
           <div>
             <h2>{hotelName}</h2>
             <p className="text-xs">{hotelLocation}</p>
@@ -195,7 +202,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
       {/* Image Carousel */}
       <div className=" ">
         <Carousel
-          dir={dir}
+          dir={"ltr"}
           className="relative w-full"
           setApi={(api) => setEmbla(api ?? null)}
         >
@@ -206,14 +213,16 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
                   <Image
                     src={img}
                     alt={`Hotel image ${idx + 1}`}
-                    fill
+                    width={1000}
+                    height={1000}
                     className="object-cover"
+                    loading="eager"
                   />
                 </div>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className="absolute bottom-0 end-[50%] -translate-x-1/2">
+          <div className="absolute bottom-0 start-[50%] -translate-x-1/2">
             <CarouselDots
               scrollSnaps={scrollSnaps}
               selectedIndex={selectedIndex}

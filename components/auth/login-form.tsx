@@ -61,6 +61,7 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div className="border-b border-black/20 pb-2">
           <Image
+            loading="lazy"
             src="/imgs/logo.svg"
             alt=""
             width={1000}

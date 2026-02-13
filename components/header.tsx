@@ -39,6 +39,7 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsAuthDialogOpen(false);
   }, [pathname]);
 
@@ -54,6 +55,7 @@ export default function Header() {
         <div className="w-full container mx-auto flex justify-between items-center sm:px-0 px-4">
           <Link href={"/"} className="shrink-0">
             <Image
+              loading="eager"
               src={"/imgs/logo.svg"}
               alt="logo"
               width={1000}
@@ -85,6 +87,7 @@ export default function Header() {
                       <div className="flex gap-2 items-center">
                         {profile?.logo ? (
                           <Image
+                            loading="eager"
                             src={profile?.logo || user.logo}
                             alt=""
                             height={100}
@@ -107,6 +110,7 @@ export default function Header() {
                         <div className="flex border w-full p-2 rounded-lg border-black/20 text-xs gap-2 justify-between items-center">
                           <div className="flex gap-2 items-center">
                             <Image
+                              loading="eager"
                               src={"/imgs/deyoof-balance.svg"}
                               alt=""
                               height={100}
@@ -196,6 +200,7 @@ export default function Header() {
                   <div>
                     <div className="flex gap-2 items-center">
                       <Image
+                        loading="eager"
                         src={profile?.logo || user.logo || "/imgs/acc_logo.png"}
                         alt=""
                         height={100}
@@ -213,6 +218,7 @@ export default function Header() {
                       <div className="flex border w-full p-2 rounded-lg border-black/20 text-xs gap-2 justify-between items-center">
                         <div className="flex gap-2 items-center">
                           <Image
+                            loading="eager"
                             src={"/imgs/deyoof-balance.svg"}
                             alt=""
                             height={100}

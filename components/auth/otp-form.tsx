@@ -34,7 +34,8 @@ const defaultValues: OTPFormValues = {
 
 export default function OTPForm({ setType }: AuthFormProps) {
   const t = useTranslations();
-  const { email, verifyCode, resendCode, isLoading, error, clearError } = usePasswordResetContext();
+  const { email, verifyCode, resendCode, isLoading, error, clearError } =
+    usePasswordResetContext();
   const form = useForm<OTPFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
@@ -59,6 +60,7 @@ export default function OTPForm({ setType }: AuthFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div className="border-b border-black/20 pb-2">
           <Image
+            loading="lazy"
             src="/imgs/logo.svg"
             alt=""
             width={1000}
@@ -70,9 +72,7 @@ export default function OTPForm({ setType }: AuthFormProps) {
           <h2 className="sm:text-2xl text-lg text-center font-bold text-gray-800">
             {t("index.verification_code")}
           </h2>
-          <p className="text-center">
-            {t("index.otp_instruction")}
-          </p>
+          <p className="text-center">{t("index.otp_instruction")}</p>
           {email && (
             <p className="text-center text-sm text-gray-500" dir="ltr">
               {email}
