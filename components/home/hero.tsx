@@ -149,7 +149,7 @@ export default function Hero() {
   const showFilteredResults = showSuggestions && searchTerm;
 
   return (
-    <div className="relative h-[calc(100vh+10rem)] text-muted-foreground text-lg">
+    <div className="relative h-[calc(100vh)] text-muted-foreground text-lg">
       <div className="">
         <Image
           src={"/imgs/hero.png"}
@@ -159,8 +159,8 @@ export default function Hero() {
           className="absolute top-0 left-0 w-full h-full object-cover"
         />
       </div>
-      <div className="h-screen w-full flex justify-center items-center relative">
-        <div className="relative md:p-8 sm:p-6 p-4 rounded-lg w-full max-w-5xl mx-8 bg-white space-y-4">
+      <div className="h-full w-full flex justify-center items-center relative">
+        <div className="relative md:p-8 sm:p-6 p-4 rounded-lg w-full max-w-3xl mx-8 bg-white space-y-4">
           <div className="space-y-2">
             <div className="flex gap-2 items-center">
               <Image
