@@ -203,7 +203,7 @@ export default function HotelRoom({
                   </p>
                   <div className="flex gap-2 items-center">
                     <span className="text-xl font-bold text-blue-400">
-                      IQD {pricePerNight.toLocaleString()}.00
+                      IQD {pricePerNight.toLocaleString()}
                     </span>
                     <span className="text-sm text-gray-600">
                       {t("iqd_per_night")}

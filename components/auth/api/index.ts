@@ -16,7 +16,10 @@ export interface RegisterData {
   name: string;
   first_name: string;
   last_name: string;
+  commercial_register: string;
+  address: string;
   [key: string]: unknown;
+  
 }
 
 export interface VerifyEmailData {

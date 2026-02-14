@@ -329,6 +329,12 @@
     "date_from": "Check-in Date",
     "date_to": "Check-out Date",
     "select_date": "Select Date",
-    "draft": "draft"
+    "draft": "draft",
+    "error_commercial_register_required": "Commercial register is required",
+    "error_address_required": "Address is required",
+    "commercial_register_label": "Commercial Register",
+    "address_label": "Address",
+    "commercial_register_placeholder": "Enter commercial register",
+    "address_placeholder": "Enter address"
   }
 }

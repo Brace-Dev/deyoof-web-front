@@ -61,7 +61,7 @@ export default function BookDetails({ id }: BookDetailsProps) {
         <div className="flex items-center gap-4">
           <h2 className="text-xl font-bold">{t("index.booking_details")}</h2>
           <div className="bg-blue-100 text-blue-500 p-2 rounded text-xs">
-            {t(`index.${reservation.state}`)}
+           {reservation.state}
           </div>
         </div>
         <div className="flex gap-4 items-center">

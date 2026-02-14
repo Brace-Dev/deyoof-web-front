@@ -9,7 +9,8 @@ import { useRouter } from "@/navigation";
 
 export default function CartBar() {
   const navigate = useRouter();
-  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate } = useCart();
+  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate } =
+    useCart();
   const t = useTranslations("index");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
 
@@ -19,9 +20,12 @@ export default function CartBar() {
 
   const buildBookingUrl = () => {
     const params = new URLSearchParams();
-    params.set('rooms', items.map(item => `${item.id}:${item.quantity}`).join(','));
-    if (checkInDate) params.set('check_in', checkInDate);
-    if (checkOutDate) params.set('check_out', checkOutDate);
+    params.set(
+      "rooms",
+      items.map((item) => `${item.id}:${item.quantity}`).join(","),
+    );
+    if (checkInDate) params.set("check_in", checkInDate);
+    if (checkOutDate) params.set("check_out", checkOutDate);
     return `/hotel/${hotelId}/booking?${params.toString()}`;
   };
 
@@ -43,7 +47,7 @@ export default function CartBar() {
               >
                 <ChevronUp className="w-5 h-5 text-gray-600" />
                 <p className="text-lg font-bold text-gray-900">
-                  IQD {totalPrice.toLocaleString()}.00
+                  IQD {totalPrice.toLocaleString()}
                 </p>
               </button>
             </div>
@@ -102,8 +106,8 @@ export default function CartBar() {
               ))}
 
               {/* Taxes and Fees */}
-              <div className="border-t border-gray-200" />
-              <div className="flex items-center justify-between py-4">
+              {/* <div className="border-t border-gray-200" /> */}
+              {/* <div className="flex items-center justify-between py-4">
                 <div className="text-start">
                   <p className="font-semibold text-base text-gray-900">
                     الضرائب والرسوم
@@ -114,7 +118,7 @@ export default function CartBar() {
                     IQD {totalPrice.toLocaleString()}.00
                   </p>
                 </div>
-              </div>
+              </div> */}
 
               {/* Total */}
               <div className="border-t border-gray-200" />
@@ -127,7 +131,7 @@ export default function CartBar() {
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-lg text-blue-600">
-                    IQD {(totalPrice * 2).toLocaleString()}.00
+                    IQD {totalPrice.toLocaleString()}.00
                   </p>
                 </div>
               </div>

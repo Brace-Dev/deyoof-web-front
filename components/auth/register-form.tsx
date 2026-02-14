@@ -41,6 +41,12 @@ const createFormSchema = (t: (key: string) => string) =>
       phone: z.string().regex(/^\+?[0-9\s-]{10,20}$/, {
         message: t("index.error_phone_invalid"),
       }),
+      address: z.string().min(1, {
+        message: t("index.error_address_required"),
+      }),
+      commercial_register: z.string().min(1, {
+        message: t("index.error_commercial_register_required"),
+      }),
       password: z.string().min(6, {
         message: t("index.error_password_min"),
       }),
@@ -63,6 +69,8 @@ const defaultValues: RegisterFormValues = {
   phone: "",
   password: "",
   confirmPassword: "",
+  commercial_register: "",
+  address: "",
 };
 
 export function RegisterForm() {
@@ -99,6 +107,8 @@ export function RegisterForm() {
       email: data.email,
       phone: data.phone,
       password: data.password,
+      commercial_register: data.commercial_register,
+      address: data.address,
     });
 
     if (result.success) {
@@ -138,28 +148,50 @@ export function RegisterForm() {
           </div>
 
           {/* Name field */}
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem className="space-y-2">
-                <FormLabel className="font-medium text-gray-700">
-                  {t("index.name_label")}
-                </FormLabel>
-                <div className="relative">
-                  <FormControl>
-                    <Input
-                      placeholder={t("index.name_label")}
-                      className="w-full ps-3 border-gray-300 rounded-lg h-12"
-                      {...field}
-                    />
-                  </FormControl>
-                </div>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem className="space-y-2">
+                  <FormLabel className="font-medium text-gray-700">
+                    {t("index.name_label")}
+                  </FormLabel>
+                  <div className="relative">
+                    <FormControl>
+                      <Input
+                        placeholder={t("index.name_label")}
+                        className="w-full ps-3 border-gray-300 rounded-lg h-12"
+                        {...field}
+                      />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="commercial_register"
+              render={({ field }) => (
+                <FormItem className="space-y-2">
+                  <FormLabel className="font-medium text-gray-700">
+                    {t("index.commercial_register_label")}
+                  </FormLabel>
+                  <div className="relative">
+                    <FormControl>
+                      <Input
+                        placeholder={t("index.commercial_register_placeholder")}
+                        className="w-full ps-3 border-gray-300 rounded-lg h-12"
+                        {...field}
+                      />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
           {/* First Name and Last Name fields on one line */}
           <div className="grid grid-cols-2 gap-4">
             <FormField
@@ -205,6 +237,28 @@ export function RegisterForm() {
               )}
             />
           </div>
+          {/* address field */}
+          <FormField
+            control={form.control}
+            name="address"
+            render={({ field }) => (
+              <FormItem className="space-y-2">
+                <FormLabel className="font-medium text-gray-700">
+                  {t("index.address_label")}
+                </FormLabel>
+                <div className="relative">
+                  <FormControl>
+                    <Input
+                      placeholder={t("index.address_placeholder")}
+                      className="w-full ps-3 border-gray-300 rounded-lg h-12"
+                      {...field}
+                    />
+                  </FormControl>
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
           {/* Email field */}
           <FormField

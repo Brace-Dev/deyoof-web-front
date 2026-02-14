@@ -10,10 +10,7 @@ import {
   resendVerification as resendVerificationApi,
   type RegisterData,
 } from "@/components/auth/api";
-import {
-  useAuthActions,
-  usePendingVerification,
-} from "@/lib/auth-store";
+import { useAuthActions, usePendingVerification } from "@/lib/auth-store";
 
 export function useAuth() {
   const router = useRouter();
@@ -46,7 +43,7 @@ export function useAuth() {
         setIsLoading(false);
       }
     },
-    [storeLogin, router]
+    [storeLogin, router],
   );
 
   const register = useCallback(
@@ -67,7 +64,7 @@ export function useAuth() {
         setIsLoading(false);
       }
     },
-    [setPendingVerification]
+    [setPendingVerification],
   );
 
   const verifyEmail = useCallback(
@@ -97,7 +94,7 @@ export function useAuth() {
         setIsLoading(false);
       }
     },
-    [pendingVerification, clearPendingVerification]
+    [pendingVerification, clearPendingVerification],
   );
 
   const resendVerification = useCallback(async () => {

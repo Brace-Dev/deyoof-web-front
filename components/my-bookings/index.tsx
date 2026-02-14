@@ -1,22 +1,21 @@
 "use client";
 
-import { useMemo } from "react";
+// import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { DataTable } from "./table";
 import { getColumns } from "./table/columns";
 import { useReservations } from "@/hooks";
+import InvoiceDialog from "./table/invoice-dialog";
+import { useInvoiceDialog } from "@/hooks/use-invoice-dialog";
 
 export default function MyBookings() {
+  const invoiceDialog = useInvoiceDialog();
   const t = useTranslations();
-  const columns = useMemo(() => getColumns(t), [t]);
+
+  const columns = getColumns(t, invoiceDialog.openInvoiceDialog);
 
   // Use reservations hook
-  const {
-    reservations,
-    isLoading,
-    pagination,
-    setPage,
-  } = useReservations();
+  const { reservations, isLoading, pagination, setPage } = useReservations();
 
   return (
     <>
@@ -32,6 +31,11 @@ export default function MyBookings() {
           pagination={pagination}
           onPageChange={setPage}
           isLoading={isLoading}
+        />
+        <InvoiceDialog
+          open={invoiceDialog.open}
+          onOpenChange={invoiceDialog.setOpen}
+          reservation={invoiceDialog.selectedReservation}
         />
       </div>
     </>

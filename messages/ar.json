@@ -329,6 +329,12 @@
     "date_from": "تاريخ الوصول",
     "date_to": "تاريخ المغادرة",
     "select_date": "اختر التاريخ",
-    "draft":"طلب جديد"
+    "draft": "طلب جديد",
+    "error_commercial_register_required": "السجل التجاري مطلوب",
+    "error_address_required": "العنوان مطلوب",
+    "commercial_register_label": "السجل التجاري",
+    "address_label": "العنوان",
+      "commercial_register_placeholder": "أدخل السجل التجاري",
+      "address_placeholder": "أدخل العنوان"
   }
 }

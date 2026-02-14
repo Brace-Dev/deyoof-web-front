@@ -108,7 +108,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const nights = calculateNights(bookingInfo.checkInDate, bookingInfo.checkOutDate);
   const totalPrice = items.reduce(
-    (sum, item) => sum + item.pricePerNight * item.quantity * nights,
+    (sum, item) => sum + item.pricePerNight * item.quantity ,
     0
   );
 

@@ -13,22 +13,29 @@ import type { Pagination } from "@/types/global";
 
 function useStarRatings() {
   const t = useTranslations();
-  return useMemo(() => [
-    { id: "5star", label: t("index.star_5"), value: 5 },
-    { id: "4star", label: t("index.star_4"), value: 4 },
-    { id: "3star", label: t("index.star_3"), value: 3 },
-    { id: "2star", label: t("index.star_2"), value: 2 },
-    { id: "1star", label: t("index.star_1"), value: 1 },
-  ] as const, [t]);
+  return useMemo(
+    () =>
+      [
+        { id: "5star", label: t("index.star_5"), value: 5 },
+        { id: "4star", label: t("index.star_4"), value: 4 },
+        { id: "3star", label: t("index.star_3"), value: 3 },
+        { id: "2star", label: t("index.star_2"), value: 2 },
+        { id: "1star", label: t("index.star_1"), value: 1 },
+      ] as const,
+    [t],
+  );
 }
 
 function useAccommodationTypes() {
   const t = useTranslations();
-  return useMemo((): AccommodationType[] => [
-    { id: "hotel", label: t("index.hotel"), value: "hotel" },
-    { id: "resort", label: t("index.resorts"), value: "resort" },
-    { id: "hostel", label: t("index.hostels"), value: "hostel" },
-  ], [t]);
+  return useMemo(
+    (): AccommodationType[] => [
+      { id: "hotel", label: t("index.hotel"), value: "hotel" },
+      { id: "resort", label: t("index.resorts"), value: "resort" },
+      { id: "hostel", label: t("index.hostels"), value: "hostel" },
+    ],
+    [t],
+  );
 }
 
 interface HotelFilterSidebarProps {
@@ -44,7 +51,7 @@ function FilterSection({
   children,
   defaultOpen = true,
 }: FilterSectionProps) {
-  const t = useTranslations();
+  // const t = useTranslations();
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
 
   return (
@@ -54,7 +61,7 @@ function FilterSection({
         onClick={() => setIsOpen(!isOpen)}
       >
         <h4 className="font-semibold text-lg text-gray-800 dark:text-gray-100">
-          {t(`index.${title}`)}
+          {title}
         </h4>
         <ChevronUp
           className={`
@@ -92,29 +99,29 @@ export default function HotelFilterSidebar({
   const [selectedStars, setSelectedStars] = useState<number[]>(() =>
     initialFilters?.rating
       ? initialFilters.rating.split(",").map((r) => parseInt(r, 10))
-      : []
+      : [],
   );
   const [freeCancellation, setFreeCancellation] = useState<boolean>(
-    () => initialFilters?.refund_policy ?? false
+    () => initialFilters?.refund_policy ?? false,
   );
   const [familyAllowed, setFamilyAllowed] = useState<boolean>(
-    () => initialFilters?.family_allowed ?? false
+    () => initialFilters?.family_allowed ?? false,
   );
   const [petsAllowed, setPetsAllowed] = useState<boolean>(
-    () => initialFilters?.pets_allowed ?? false
+    () => initialFilters?.pets_allowed ?? false,
   );
   const [payOnArrival, setPayOnArrival] = useState<boolean>(
-    () => initialFilters?.pay_on_arrival ?? false
+    () => initialFilters?.pay_on_arrival ?? false,
   );
   const [selectedFacilities, setSelectedFacilities] = useState<number[]>(() =>
     initialFilters?.facilities
       ? initialFilters.facilities.split(",").map((id) => parseInt(id, 10))
-      : []
+      : [],
   );
   const [selectedAccommodationTypes, setSelectedAccommodationTypes] = useState<
     string[]
   >(() =>
-    initialFilters?.hotel_type ? initialFilters.hotel_type.split(",") : []
+    initialFilters?.hotel_type ? initialFilters.hotel_type.split(",") : [],
   );
 
   // Debounce timer ref
@@ -122,6 +129,7 @@ export default function HotelFilterSidebar({
 
   // Sync local state when initialFilters prop changes (URL navigation)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPriceRange([
       initialFilters?.min_price ?? 15581,
       initialFilters?.max_price ?? 70000,
@@ -129,7 +137,7 @@ export default function HotelFilterSidebar({
     setSelectedStars(
       initialFilters?.rating
         ? initialFilters.rating.split(",").map((r) => parseInt(r, 10))
-        : []
+        : [],
     );
     setFreeCancellation(initialFilters?.refund_policy ?? false);
     setFamilyAllowed(initialFilters?.family_allowed ?? false);
@@ -138,10 +146,10 @@ export default function HotelFilterSidebar({
     setSelectedFacilities(
       initialFilters?.facilities
         ? initialFilters.facilities.split(",").map((id) => parseInt(id, 10))
-        : []
+        : [],
     );
     setSelectedAccommodationTypes(
-      initialFilters?.hotel_type ? initialFilters.hotel_type.split(",") : []
+      initialFilters?.hotel_type ? initialFilters.hotel_type.split(",") : [],
     );
   }, [initialFilters]);
 
@@ -155,7 +163,7 @@ export default function HotelFilterSidebar({
         onFilterChange?.(filters);
       }, 300);
     },
-    [onFilterChange]
+    [onFilterChange],
   );
 
   // Cleanup on unmount
@@ -175,7 +183,7 @@ export default function HotelFilterSidebar({
         max_price: range[1],
       });
     },
-    [debouncedFilterChange]
+    [debouncedFilterChange],
   );
 
   const handleFreeCancellationChange = useCallback(
@@ -187,7 +195,7 @@ export default function HotelFilterSidebar({
         });
       }
     },
-    [debouncedFilterChange]
+    [debouncedFilterChange],
   );
 
   const handleFamilyAllowedChange = useCallback(
@@ -199,7 +207,7 @@ export default function HotelFilterSidebar({
         });
       }
     },
-    [debouncedFilterChange]
+    [debouncedFilterChange],
   );
 
   const handlePetsAllowedChange = useCallback(
@@ -211,7 +219,7 @@ export default function HotelFilterSidebar({
         });
       }
     },
-    [debouncedFilterChange]
+    [debouncedFilterChange],
   );
 
   const handlePayOnArrivalChange = useCallback(
@@ -223,7 +231,7 @@ export default function HotelFilterSidebar({
         });
       }
     },
-    [debouncedFilterChange]
+    [debouncedFilterChange],
   );
 
   const handleStarToggle = useCallback(
@@ -241,7 +249,7 @@ export default function HotelFilterSidebar({
         debouncedFilterChange({ rating });
       }
     },
-    [selectedStars, debouncedFilterChange]
+    [selectedStars, debouncedFilterChange],
   );
 
   const handleAccommodationTypeToggle = useCallback(
@@ -256,7 +264,7 @@ export default function HotelFilterSidebar({
         });
       }
     },
-    [selectedAccommodationTypes, debouncedFilterChange]
+    [selectedAccommodationTypes, debouncedFilterChange],
   );
 
   const handleFacilityToggle = useCallback(
@@ -272,7 +280,7 @@ export default function HotelFilterSidebar({
         newFacilities.length > 0 ? newFacilities.join(",") : undefined;
       debouncedFilterChange({ facilities: facilitiesString });
     },
-    [selectedFacilities, debouncedFilterChange]
+    [selectedFacilities, debouncedFilterChange],
   );
 
   const handleClear = useCallback(() => {
