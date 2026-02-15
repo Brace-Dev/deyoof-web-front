@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { z } from "zod";
@@ -26,6 +27,7 @@ import { RegisterOTPForm } from "./register-otp-form";
 const createFormSchema = (t: (key: string) => string) =>
   z
     .object({
+      image: z.any().optional(), // Or z.instanceof(File).optional()
       name: z.string().min(1, {
         message: t("index.error_name_required"),
       }),
@@ -62,6 +64,7 @@ const createFormSchema = (t: (key: string) => string) =>
 type RegisterFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues: RegisterFormValues = {
+  image: undefined,
   name: "",
   first_name: "",
   last_name: "",
@@ -100,16 +103,20 @@ export function RegisterForm() {
   });
 
   async function onSubmit(data: RegisterFormValues) {
-    const result = await register({
-      name: data.name,
-      first_name: data.first_name,
-      last_name: data.last_name,
-      email: data.email,
-      phone: data.phone,
-      password: data.password,
-      commercial_register: data.commercial_register,
-      address: data.address,
-    });
+
+    const formData = new FormData();
+    if(data.image){
+      formData.append("image", data.image);
+    }
+    formData.append("name", data.name);
+    formData.append("first_name", data.first_name);
+    formData.append("last_name", data.last_name);
+    formData.append("email", data.email);
+    formData.append("phone", data.phone);
+    formData.append("password", data.password);
+    formData.append("commercial_register", data.commercial_register);
+    formData.append("address", data.address);
+    const result = await register(formData);
 
     if (result.success) {
       form.reset();
@@ -125,7 +132,7 @@ export function RegisterForm() {
   if (showOTP || hasPendingVerification) {
     return (
       <RegisterOTPForm
-        onBack={() => setShowOTP(false)}
+        onBack={() => setShowOTP(!showOTP)}
         onSuccess={() => handleVerificationSuccess()}
       />
     );
@@ -137,14 +144,48 @@ export function RegisterForm() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           {/* Placeholder for Profile Picture/Image Upload */}
           <div className="flex justify-center mb-6">
-            <div className="relative w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center">
-              {/* Using a placeholder circle as in the image */}
-              <User className="w-12 h-12 text-gray-500" />
-              <div className="absolute bottom-0 end-0 bg-white p-1 rounded-full border border-gray-300 cursor-pointer">
-                {/* This pencil icon represents the edit/upload feature */}
-                <Pen className="size-4" />
-              </div>
-            </div>
+            <FormField
+              control={form.control}
+              name="image"
+              render={({ field: { value, onChange, ...fieldProps } }) => (
+                <FormItem className="flex flex-col items-center justify-center mb-6">
+                  <FormControl>
+                    <div className="relative">
+                      <label
+                        htmlFor="profile-upload"
+                        className="relative w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer border-2 border-dashed border-gray-300 hover:border-teal-500 transition-all"
+                      >
+                        {value ? (
+                          <img
+                            src={URL.createObjectURL(value)}
+                            alt="Profile preview"
+                            className="w-full h-full object-cover  rounded-full"
+                          />
+                        ) : (
+                          <User className="w-12 h-12 text-gray-500" />
+                        )}
+
+                        <div className="absolute bottom-0 end-0 z-10 bg-white p-1.5 rounded-full border border-gray-300 shadow-sm">
+                          <Pen className="size-3.5 text-gray-600" />
+                        </div>
+                      </label>
+                      <Input
+                        {...fieldProps}
+                        id="profile-upload"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          if (file) onChange(file);
+                        }}
+                      />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </div>
 
           {/* Name field */}

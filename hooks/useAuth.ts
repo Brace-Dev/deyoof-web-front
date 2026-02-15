@@ -8,7 +8,6 @@ import {
   register as registerApi,
   verifyEmail as verifyEmailApi,
   resendVerification as resendVerificationApi,
-  type RegisterData,
 } from "@/components/auth/api";
 import { useAuthActions, usePendingVerification } from "@/lib/auth-store";
 
@@ -47,12 +46,13 @@ export function useAuth() {
   );
 
   const register = useCallback(
-    async (data: RegisterData) => {
+    async (data: FormData) => {
       setIsLoading(true);
       setError(null);
       try {
         await registerApi(data);
-        setPendingVerification(data.email);
+        const email = data.get("email") as string;
+        setPendingVerification(email);
         toast.success("تم إرسال رمز التحقق إلى بريدك الإلكتروني");
         return { success: true };
       } catch (err) {

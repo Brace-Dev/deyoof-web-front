@@ -10,6 +10,7 @@ import type {
 } from "../types/auth-form-types";
 
 export interface RegisterData {
+  image : File;
   phone: string;
   email: string;
   password: string;
@@ -42,7 +43,7 @@ export async function login(data: { email: string; password: string }) {
   return response;
 }
 
-export async function register(data: RegisterData) {
+export async function register(data: FormData) {
   const response = await api.post<RegisterationResponse>(
     "auth/company/register",
     data,
