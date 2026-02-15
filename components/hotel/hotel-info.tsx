@@ -173,7 +173,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
             alt=""
             height={50}
             width={50}
-            loading="eager"
+            loading="lazy"
             unoptimized
           />
           <div>
@@ -218,7 +218,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
                     width={1000}
                     height={1000}
                     className="object-cover"
-                    loading="eager"
+                    loading="lazy"
                     unoptimized
                   />
                 </div>
