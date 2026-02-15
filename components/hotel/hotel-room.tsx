@@ -1,5 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
-// "use client";
+"use client";
 // import React, { useState } from "react";
 // import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -19,6 +18,7 @@ import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import { CarouselDots } from "../ui/carousel-dots";
 import { EmblaCarouselType } from "embla-carousel";
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 interface HotelInfoProp {
   hotelId: number;
@@ -198,13 +198,14 @@ export default function HotelRoom({
                 {room_images.map((img, idx) => (
                   <CarouselItem key={idx}>
                     <div className="relative w-full h-48 rounded-lg overflow-hidden">
-                      <img
+                      <Image
                         src={img.image_url || "/imgs/place.png"}
                         alt={`Room image ${idx + 1}`}
                         width={500}
                         height={500}
                         className="object-cover"
                         loading="lazy"
+                        unoptimized
                       />
                     </div>
                   </CarouselItem>
