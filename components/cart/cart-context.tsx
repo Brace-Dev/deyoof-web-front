@@ -1,4 +1,5 @@
 "use client";
+import { RoomImage } from "@/types/hotel";
 import React, { createContext, useContext, useState, useCallback } from "react";
 
 interface RoomInCart {
@@ -6,7 +7,7 @@ interface RoomInCart {
   title: string;
   pricePerNight: number;
   quantity: number;
-  image: string;
+  room_images: RoomImage[];
   adults: number;
   children: number;
   beds: number;

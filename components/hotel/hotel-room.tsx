@@ -1,19 +1,24 @@
+/* eslint-disable @next/next/no-img-element */
 // "use client";
 // import React, { useState } from "react";
-import Image from "next/image";
+// import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   // Heart,
   Users,
-  Bed,
   Check,
   X,
   Plus,
   Minus,
+  Scan,
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { useCart } from "../cart/cart-context";
 import type { RoomInfo } from "@/types/hotel";
+import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
+import { CarouselDots } from "../ui/carousel-dots";
+import { EmblaCarouselType } from "embla-carousel";
+import { useCallback, useEffect, useState } from "react";
 
 interface HotelInfoProp {
   hotelId: number;
@@ -48,13 +53,56 @@ export default function HotelRoom({
   images,
   facilities,
   hotelInfo,
+  quantity
 }: HotelRoomProps) {
   // Derived values for display
   const title = name;
   const adults = adults_capacity;
   const children = children_capacity;
   const pricePerNight = base_price_per_night;
-  const image = images?.[0]?.image_url || "/imgs/hotel.png";
+  const roomQuantity = quantity;
+  const room_images =
+    images && images.length > 0
+      ? images
+      : [
+          {
+            id: 0,
+            name: "Default Image",
+            sequence: 0,
+            image_url: "/imgs/place.png",
+          },
+        ]; // Fallback image if none provided
+  // Carousel state
+  const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  console.log(room_images);
+  // Connect dots → carousel
+  const onDotClick = useCallback(
+    (index: number) => {
+      if (embla) embla.scrollTo(index);
+    },
+    [embla],
+  );
+
+  // Sync selected index & snaps
+  useEffect(() => {
+    if (!embla) return;
+
+    const updateSlides = () => {
+      setSelectedIndex(embla.selectedScrollSnap());
+      setScrollSnaps(embla.scrollSnapList());
+    };
+
+    embla.on("select", updateSlides);
+    updateSlides();
+
+    return () => {
+      embla.off("select", updateSlides);
+    };
+  }, [embla]);
+
   // Convert facilities to amenities format for display
   const amenities =
     facilities?.map((f) => ({
@@ -96,18 +144,28 @@ export default function HotelRoom({
       });
     }
 
-    if (roomCount === 0) {
-      addRoom({
-        id: roomId,
-        title,
-        pricePerNight,
-        image,
-        adults,
-        children,
-        beds: 1, // Default bed count as it's not in API response
-      });
+    if (roomCount === 0 ) {
+      if(roomCount < roomQuantity){
+
+        addRoom({
+          id: roomId,
+          title,
+          pricePerNight,
+          room_images,
+          adults,
+          children,
+          beds: 1, // Default bed count as it's not in API response
+        });
+      }else{
+        // If room is out of stock, you might want to show a message or disable the button instead of adding to cart
+        alert(t("room_out_of_stock"));
+      }
     } else {
-      updateQuantity(roomId, roomCount + 1);
+        if(roomCount < roomQuantity){
+          updateQuantity(roomId, roomCount + 1);}
+        else{
+          alert(t("room_out_of_stock"));
+        }
     }
   };
 
@@ -122,14 +180,46 @@ export default function HotelRoom({
       <div className="flex lg:flex-row flex-col gap-4 p-4">
         {/* Room Image - Right Side */}
         <div className="relative sm:min-w-64 min-h-52 h-full shrink-0 rounded-xl overflow-hidden">
-          <Image
+          {/* <Image
             src={image}
             alt={title}
             width={100}
             height={100}
             loading="lazy"
             className="object-cover w-full h-full rounded-xl"
-          />
+          /> */}
+          <div className="w-75">
+            <Carousel
+              dir={"ltr"}
+              className="relative w-full"
+              setApi={(api) => setEmbla(api ?? null)}
+            >
+              <CarouselContent>
+                {room_images.map((img, idx) => (
+                  <CarouselItem key={idx}>
+                    <div className="relative w-full h-48 rounded-lg overflow-hidden">
+                      <img
+                        src={img.image_url || "/imgs/place.png"}
+                        alt={`Room image ${idx + 1}`}
+                        width={500}
+                        height={500}
+                        className="object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="absolute bottom-0 start-[50%] -translate-x-1/2">
+                <CarouselDots
+                  scrollSnaps={scrollSnaps}
+                  selectedIndex={selectedIndex}
+                  onDotClick={onDotClick}
+                />
+              </div>
+            </Carousel>
+          </div>
+
           {/* <Button
             variant="ghost"
             onClick={() => setIsFavorite(!isFavorite)}
@@ -150,9 +240,9 @@ export default function HotelRoom({
           <div>
             <div className="flex flex-col justify-between items-start mb-4">
               <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-              <span className="text-sm font-normal text-gray-500 mr-2">
+              {/* <span className="text-sm font-normal text-gray-500 mr-2">
                 {id}
-              </span>
+              </span> */}
             </div>
 
             {/* Guest Information */}
@@ -166,7 +256,7 @@ export default function HotelRoom({
 
               {room_size > 0 && (
                 <div className="flex items-center gap-2 text-gray-700">
-                  <Bed className="w-5 h-5" />
+                  <Scan className="w-5 h-5" />
                   <span className="text-sm">
                     {room_size} {t("sqm")}
                   </span>

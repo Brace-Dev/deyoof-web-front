@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React from "react";
+// import React from "react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+// import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import BookingDetailsCard from "./booking-details-card";
 import { useCart } from "../cart/cart-context";
@@ -63,12 +64,10 @@ function BookingSummaryContent({
       <div className="p-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-md flex items-center justify-center shrink-0">
-            <Image
+            <img
               loading="lazy"
               src={hotelLogo || "/imgs/hotel-logo.png"}
               alt={hotelName || t("index.hotel")}
-              width={48}
-              height={48}
               className="rounded-md object-contain"
             />
           </div>

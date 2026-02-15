@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+// import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,7 +52,7 @@ export default function BookDialog({
         <div className="flex flex-col items-center space-y-6 py-4">
           {/* Success Icon */}
           <div className="w-32 h-32">
-            <Image
+            <img
               loading="lazy"
               src="/imgs/book_success.png"
               alt="Success"

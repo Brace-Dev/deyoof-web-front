@@ -2,16 +2,19 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import React from "react";
 
-export default function Breadcrumb({
-  title,
-  links,
-}: {
+
+interface BreadcrumbProps {
   title?: string;
   links: {
     title: string;
+    noTranslation?: boolean;
     link?: string;
   }[];
-}) {
+}
+export default function Breadcrumb({
+  title,
+  links,
+}: BreadcrumbProps) {
   const t = useTranslations();
   return (
     <div className="space-y-2">
@@ -20,10 +23,17 @@ export default function Breadcrumb({
         {links.map((el, index) => (
           <React.Fragment key={index}>
             {el.link ? (
-              <Link href={"/"}>{t(el.title)}</Link>
+              el.noTranslation ? (
+                <Link href={el.link}>{el.title}</Link>
+              ) : (
+                <Link href={el.link}>{t(el.title)}</Link>
+              )
+            ) : el.noTranslation ? (
+              <div>{el.title}</div>
             ) : (
               <div>{t(el.title)}</div>
             )}
+
             {index < links.length - 1 && <div>/</div>}
           </React.Fragment>
         ))}

@@ -6,6 +6,7 @@ import { Button } from "../ui/button";
 import { ChevronUp } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { useRouter } from "@/navigation";
+import { useCompanyBalance } from "@/hooks";
 
 export default function CartBar() {
   const navigate = useRouter();
@@ -13,6 +14,7 @@ export default function CartBar() {
     useCart();
   const t = useTranslations("index");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const { balance, isLoading: balanceLoading } = useCompanyBalance();
 
   if (totalItems === 0 || !hotelId) {
     return null;
@@ -32,7 +34,7 @@ export default function CartBar() {
   return (
     <>
       {/* Cart Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
+      <div className="fixed -bottom-6 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
         {/* Cart Summary Bar */}
         <div className="p-4 container mx-auto sm:px-0 px-4">
           <div className="max-w-4xl px-4 ms-auto flex flex-col items-center justify-end gap-4">
@@ -55,6 +57,9 @@ export default function CartBar() {
             {/* Action Buttons */}
             <div className="flex items-center gap-3 w-full">
               <Button
+                disabled={
+                  balanceLoading || balance === null || balance < totalPrice
+                }
                 className="bg-blue-800 w-full rounded-sm hover:bg-blue-900 text-white px-6 py-2"
                 onClick={() => {
                   navigate.push(buildBookingUrl());

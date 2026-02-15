@@ -37,7 +37,7 @@ export default function Footer() {
               className="w-28"
               loading="eager"
             />
-            <p className="max-w-md">
+            <div className="max-w-md">
               <div
                 className="prose-content"
                 style={{ color: "white" }}
@@ -45,7 +45,7 @@ export default function Footer() {
                   __html: settings?.footer_description || "",
                 }}
               />
-            </p>
+            </div>
           </div>
           <div className="space-y-4">
             <h2 className="text-xl font-bold">{t("index.support")}</h2>

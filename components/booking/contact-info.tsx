@@ -41,9 +41,9 @@ const createFormSchema = (t: (key: string) => string) =>
       .optional()
       .or(z.literal("")),
     bookForAnotherPerson: z.boolean(),
-    otherPersonFirstName: z.string().optional(),
-    otherPersonFamilyName: z.string().optional(),
-    otherPersonPhone: z.string().optional(),
+    client_name: z.string().optional(),
+    client_email: z.string().optional(),
+    client_phone: z.string().optional(),
   });
 
 type ContactFormValues = z.infer<ReturnType<typeof createFormSchema>>;
@@ -86,9 +86,9 @@ export default function ContactInfo() {
     phoneNumber: user?.phone || "",
     email: user?.email || "",
     bookForAnotherPerson: false,
-    otherPersonFirstName: "",
-    otherPersonFamilyName: "",
-    otherPersonPhone: "",
+    client_name: "",
+    client_email: "",
+    client_phone: "",
   };
 
   const form = useForm<ContactFormValues>({
@@ -138,6 +138,9 @@ export default function ContactInfo() {
       nights: nights,
       check_in_date: checkInDate,
       check_out_date: checkOutDate,
+      client_name: data.bookForAnotherPerson ? data.client_name : `${data.firstName} ${data.familyName}`,
+      client_email: data.bookForAnotherPerson ? data.client_email : data.email,
+      client_phone: data.bookForAnotherPerson ? data.client_phone : data.phoneNumber,
     };
 
     // Call the API
@@ -286,7 +289,7 @@ export default function ContactInfo() {
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
-                    name="otherPersonFirstName"
+                    name="client_name"
                     render={({ field }) => (
                       <FormItem className="space-y-2">
                         <FormLabel className="text-sm font-medium text-gray-700">
@@ -306,7 +309,7 @@ export default function ContactInfo() {
                     )}
                   />
 
-                  <FormField
+                  {/* <FormField
                     control={form.control}
                     name="otherPersonFamilyName"
                     render={({ field }) => (
@@ -326,12 +329,12 @@ export default function ContactInfo() {
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
+                  /> */}
                 </div>
 
                 <FormField
                   control={form.control}
-                  name="otherPersonPhone"
+                  name="client_phone"
                   render={({ field }) => (
                     <FormItem className="space-y-2">
                       <FormLabel className="text-sm font-medium text-gray-700">
@@ -341,6 +344,27 @@ export default function ContactInfo() {
                         <FormControl>
                           <Input
                             placeholder={t("index.mobile_number_placeholder")}
+                            className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
+                            {...field}
+                          />
+                        </FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="client_email"
+                  render={({ field }) => (
+                    <FormItem className="space-y-2">
+                      <FormLabel className="text-sm font-medium text-gray-700">
+                        {t("index.email")}
+                      </FormLabel>
+                      <div className="relative">
+                        <FormControl>
+                          <Input
+                            placeholder={t("index.email_placeholder")}
                             className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                             {...field}
                           />

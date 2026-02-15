@@ -1,15 +1,14 @@
 import { useTranslations } from "next-intl";
 
-
 interface GuestInfoProps {
   firstName: string;
   familyName: string;
   phoneNumber: string;
   email?: string;
   otherPerson?: {
-    firstName: string;
-    familyName: string;
-    phoneNumber: string;
+    name: string;
+    phone: string;
+    email: string;
   };
 }
 
@@ -66,6 +65,19 @@ export default function GuestInfoDisplay({
                 <label className="text-sm font-medium text-gray-700">
                   {t("index.book_for_another_person")}
                 </label>
+                <button
+                  type="button"
+                  disabled={otherPerson ? false : true}
+                  className={`relative bg-gray-200 inline-flex h-6.5 w-12 items-center rounded-full transition-colors `}
+                >
+                  <span
+                    className={`absolute h-5 w-5 transform rounded-full transition-transform ${
+                      otherPerson
+                        ? "-translate-x-1 bg-gray-400"
+                        : "-translate-x-6 bg-white"
+                    }`}
+                  />
+                </button>
               </div>
 
               <div className="space-y-4">
@@ -74,9 +86,7 @@ export default function GuestInfoDisplay({
                     <label className="text-sm font-medium text-gray-700">
                       {t("index.name")}
                     </label>
-                    <div className="">
-                      {otherPerson.firstName + " " + otherPerson.familyName}
-                    </div>
+                    <div className="">{otherPerson.name}</div>
                   </div>
                 </div>
 
@@ -84,15 +94,20 @@ export default function GuestInfoDisplay({
                   <label className="text-sm font-medium text-gray-700">
                     {t("index.phone_num")}
                   </label>
-                  <div className="">{otherPerson.phoneNumber}</div>
+                  <div className="">{otherPerson.phone}</div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-gray-700">
+                    {t("index.email")}
+                  </label>
+                  <div className="">{otherPerson.email}</div>
                 </div>
               </div>
             </div>
           )}
         </div>
       </div>
-
-   
     </div>
   );
 }

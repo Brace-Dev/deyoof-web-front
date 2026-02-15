@@ -335,6 +335,11 @@
     "commercial_register_label": "Commercial Register",
     "address_label": "Address",
     "commercial_register_placeholder": "Enter commercial register",
-    "address_placeholder": "Enter address"
+    "address_placeholder": "Enter address",
+    "room_out_of_stock": "Sorry, you have reached the maximum number of available rooms for this type. Please choose another room type or modify your dates.",
+    "booking_failed": "Failed to complete booking. Please try again or contact support if the problem persists.",
+    "balance_too_low": "Your current balance is insufficient to complete this booking. Please top up your balance or choose a less expensive room.",
+    "top_up_balance": "Top Up Balance",
+    "insufficient_balance": "Insufficient Balance"
   }
 }

@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 
 export default function Booking() {
   const q = useParams();
+
   return (
     <div className="py-6 space-y-6 container mx-auto sm:px-0 px-4">
       <Breadcrumb
@@ -18,6 +19,7 @@ export default function Booking() {
           },
           {
             title: `${q.id}`,
+            noTranslation: true,
             link: `/hotel/${q.id}`,
           },
           {

@@ -1,4 +1,5 @@
 import Breadcrumb from "@/components/breadcrumb";
+import CartBar from "@/components/cart/cart-bar";
 import HotelComponent from "@/components/hotel";
 
 interface HotelPageProps {
@@ -26,6 +27,7 @@ export default async function Hotel({ params }: HotelPageProps) {
       <div>
         <HotelComponent hotelId={hotelId} />
       </div>
+      <CartBar />
     </div>
   );
 }

@@ -3,19 +3,18 @@
 import { ColumnDef } from "@tanstack/react-table";
 import {
   Eye,
-  // FileText,
+  FileText,
   //  FileText
 } from "lucide-react";
 // import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import type { Reservation } from "@/types/company";
-// import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 // Function that creates columns with translations
 export const getColumns = (
   t: (key: string) => string,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  onDownloadInvoice?: (reservation: Reservation) => void,
+  onDownloadInvoice: (reservation: Reservation) => void,
 ): ColumnDef<Reservation>[] => [
   {
     accessorKey: "hotel_name",
@@ -134,7 +133,7 @@ export const getColumns = (
           >
             <Eye className="h-4 w-4 text-gray-600" />
           </Link>
-          {/* <Button
+          <Button
             variant="ghost"
             size="sm"
             className="h-8 w-8 p-0 hover:bg-gray-100"
@@ -145,7 +144,7 @@ export const getColumns = (
             title={t("index.download_invoice") || "Download Invoice"}
           >
             <FileText className="h-4 w-4 text-gray-600" />
-          </Button> */}
+          </Button>
         </div>
       );
     },

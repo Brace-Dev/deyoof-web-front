@@ -78,6 +78,8 @@ export default function BookDetails({ id }: BookDetailsProps) {
           familyName=""
           phoneNumber={reservation.phone}
           email={reservation.email}
+          otherPerson={reservation.customer}
+          
         />
         <BookingSummary status={bookingStatus} reservation={reservation} />
       </div>

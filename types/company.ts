@@ -44,9 +44,17 @@ export interface Reservation {
   id: number;
   hotel_name: string;
   rooms: ReservationRoom[];
+  check_in_date: string;
+  check_out_date: string;
   amount: number;
   state: "confirmed" | "pending" | "cancelled";
   created_date: string;
+  hotel_id: number;
+  company_user: string;
+  phone: string;
+  email: string;
+  customer: { id: number; name: string; email: string; phone: string };
+  nights: 1;
 }
 
 // API Response types

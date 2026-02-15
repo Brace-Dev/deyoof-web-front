@@ -35,7 +35,7 @@ export default function MyBookings() {
         <InvoiceDialog
           open={invoiceDialog.open}
           onOpenChange={invoiceDialog.setOpen}
-          reservation={invoiceDialog.selectedReservation}
+          reservationId={invoiceDialog.selectedReservation?.id}
         />
       </div>
     </>

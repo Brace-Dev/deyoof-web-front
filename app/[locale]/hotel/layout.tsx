@@ -1,4 +1,3 @@
-import CartBar from "@/components/cart/cart-bar";
 import { CartProvider } from "@/components/cart/cart-context";
 
 export default function HotelLayout({
@@ -9,7 +8,6 @@ export default function HotelLayout({
   return (
     <CartProvider>
       <div className="pb-10">{children}</div>
-      <CartBar />
     </CartProvider>
   );
 }

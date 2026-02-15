@@ -188,7 +188,7 @@ export default function ExclusiveOffers() {
                   : ""
               }`}
             >
-              {el.title}
+              {t(`index.${el.title}`)}
             </div>
           </div>
         ))}

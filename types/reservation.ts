@@ -1,5 +1,9 @@
 export interface CreateReservationRequest {
   hotel_id: number;
+  // company_email:string;
+  client_name?: string;
+  client_email?: string;
+  client_phone?: string;
   rooms: Array<{ id: number; quantity: number }>;
   nights: number;
   check_in_date: string;
@@ -30,8 +34,14 @@ export interface ReservationData {
   check_out_date: string;
   nights: number;
   total_amount: number;
-  state: string;
+  state: "confirmed" | "pending" | "cancelled";
   payment_status: string;
+  customer: {
+    id: number;
+    name: string;
+    email: string;
+    phone: string;
+  };
 }
 
 export interface CreateReservationResponse {
@@ -66,6 +76,12 @@ export interface ReservationDetails {
   phone: string;
   email: string;
   created_date: string;
+  customer: {
+    id: number;
+    name: string;
+    email: string;
+    phone: string;
+  };
 }
 
 export interface GetReservationResponse {

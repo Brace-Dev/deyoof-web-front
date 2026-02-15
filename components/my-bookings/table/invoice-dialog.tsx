@@ -2,42 +2,50 @@
 
 import React, { useRef, useState } from "react";
 import { Download, Loader2 } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";    
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import InvoiceComponent from "./invoice-component";
-import type { Reservation, CompanyUser } from "@/types/company";
+import type { CompanyUser } from "@/types/company";
 import { getReservation } from "@/components/booking/api";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface InvoiceDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  reservation: Reservation | null;
+  reservationId?: number;
   companyUser?: CompanyUser;
 }
 
 const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
   open,
   onOpenChange,
-  reservation,
+  reservationId,
   companyUser,
 }) => {
   const invoiceRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { data, isLoading, isError } = useQuery({
-    queryKey: queryKeys.reservation(reservation?.id?.toString() || ""),
-    queryFn: () => getReservation(reservation?.id?.toString() || ""),
-    enabled: !!reservation?.id,
+  const {
+    data: reservation,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: queryKeys.reservation(reservationId?.toString() || ""),
+    queryFn: () =>
+      getReservation(reservationId?.toString() || "").then(
+        (res) => res.data.reservation,
+      ),
+    enabled: !!reservationId,
   });
-  console.log(reservation,"res")
+  console.log(reservation, "res");
   const handleDownloadPNG = async () => {
     if (!invoiceRef.current) return;
 
@@ -53,6 +61,19 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
         useCORS: true,
         allowTaint: true,
         backgroundColor: "#ffffff",
+        onclone: (clonedDocument) => {
+          // Remove or simplify CSS variables and modern color functions
+          // that html2canvas doesn't support (like lab(), lch(), etc.)
+          const style = clonedDocument.createElement("style");
+          style.textContent = `
+            * {
+              color: inherit !important;
+              background-color: inherit !important;
+              border-color: inherit !important;
+            }
+          `;
+          clonedDocument.head.appendChild(style);
+        },
       });
 
       // Convert canvas to blob
@@ -79,14 +100,30 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
 
   if (!reservation) return null;
 
+  if (isLoading) {
+    return (
+      <div>
+        <p className="text-center py-4">جاري تحميل الفاتورة...</p>
+      </div>
+    );
+  }
+  if (isError) {
+    return (
+      <div>
+        <p className="text-center py-4 text-red-500">
+          حدث خطأ أثناء تحميل الفاتورة. الرجاء المحاولة لاحقًا.
+        </p>
+      </div>
+    );
+  }
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-3xl p-0">
-        <DialogHeader className="border-b border-gray-200 px-6 py-4">
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent className="max-h-[90vh] sm:max-w-5xl p-0">
+        <AlertDialogHeader className="border-b border-gray-200 px-6 py-4">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-lg font-semibold text-gray-900">
+            <AlertDialogTitle className="text-lg font-semibold text-gray-900">
               فاتورة الحجز #{reservation.id.toString().padStart(6, "0")}
-            </DialogTitle>
+            </AlertDialogTitle>
             <Button
               onClick={handleDownloadPNG}
               disabled={isDownloading}
@@ -106,9 +143,9 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
               )}
             </Button>
           </div>
-        </DialogHeader>
+        </AlertDialogHeader>
 
-        <ScrollArea className="h-[calc(90vh-80px)]">
+        <ScrollArea className="h-[calc(90vh-80px)] w-full pb-4">
           <div className="p-6">
             <InvoiceComponent
               ref={invoiceRef}
@@ -116,9 +153,14 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
               companyUser={companyUser}
             />
           </div>
+          <AlertDialogFooter className="flex w-full px-4">
+            <AlertDialogCancel className="me-auto w-auto px-8">
+              إغلاق
+            </AlertDialogCancel>
+          </AlertDialogFooter>
         </ScrollArea>
-      </DialogContent>
-    </Dialog>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 };
 
