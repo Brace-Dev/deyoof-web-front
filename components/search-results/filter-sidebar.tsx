@@ -60,7 +60,7 @@ function FilterSection({
         className="flex justify-between items-center py-4 cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <h4 className="font-semibold text-lg text-gray-800 dark:text-gray-100">
+        <h4 className="font-semibold font-sans text-lg text-gray-800 dark:text-gray-100">
           {t(`index.${title}`)}
         </h4>
         <ChevronUp
