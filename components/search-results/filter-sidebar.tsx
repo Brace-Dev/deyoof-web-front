@@ -51,7 +51,7 @@ function FilterSection({
   children,
   defaultOpen = true,
 }: FilterSectionProps) {
-  // const t = useTranslations();
+  const t = useTranslations();
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
 
   return (
@@ -61,7 +61,7 @@ function FilterSection({
         onClick={() => setIsOpen(!isOpen)}
       >
         <h4 className="font-semibold text-lg text-gray-800 dark:text-gray-100">
-          {title}
+          {t(title)}
         </h4>
         <ChevronUp
           className={`
