@@ -224,14 +224,17 @@ export default function ProfileForm() {
             onClick={handleAvatarClick}
             className="w-24 h-24 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors group relative"
           >
-            {avatarPreview ? (
+            {profile?.logo || avatarPreview ? (
               <Image
-                src={avatarPreview}
+                // Prioritize the local preview if the user just picked a file,
+                // otherwise show the existing profile logo.
+                src={avatarPreview || profile?.logo || ""}
                 alt="Profile"
                 width={96}
                 height={96}
                 className="w-full h-full object-cover"
                 loading="eager"
+                unoptimized={!!avatarPreview} // Helpful for base64/blob previews
               />
             ) : (
               <User className="w-12 h-12 text-gray-400" />
