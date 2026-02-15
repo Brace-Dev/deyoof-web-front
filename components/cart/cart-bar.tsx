@@ -30,6 +30,20 @@ export default function CartBar() {
     if (checkOutDate) params.set("check_out", checkOutDate);
     return `/hotel/${hotelId}/booking?${params.toString()}`;
   };
+  const handleBookingClick = () => {
+    // Check if balance is insufficient
+    if (balance === null || balance < totalPrice) {
+      alert(
+        t("insufficient_balance_alert") ||
+          "Your balance is insufficient. Please top up your account to continue.",
+      );
+      navigate.push("/my-balance");
+      return;
+    }
+
+    // If balance is okay, proceed to booking
+    navigate.push(buildBookingUrl());
+  };
 
   return (
     <>
@@ -57,15 +71,12 @@ export default function CartBar() {
             {/* Action Buttons */}
             <div className="flex items-center gap-3 w-full">
               <Button
-                disabled={
-                  balanceLoading || balance === null || balance < totalPrice
-                }
+                // Remove the disabled prop so the button is clickable
+                disabled={balanceLoading}
                 className="bg-blue-800 w-full rounded-sm hover:bg-blue-900 text-white px-6 py-2"
-                onClick={() => {
-                  navigate.push(buildBookingUrl());
-                }}
+                onClick={handleBookingClick}
               >
-                {t("book_now")}
+                {balanceLoading ? t("loading") : t("book_now")}
               </Button>
             </div>
           </div>
