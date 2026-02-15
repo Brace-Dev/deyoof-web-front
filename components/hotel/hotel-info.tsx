@@ -174,7 +174,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
             height={50}
             width={50}
             loading="lazy"
-            
+            unoptimized
           />
           <div>
             <h2>{hotelName}</h2>
@@ -219,7 +219,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
                     height={1000}
                     className="object-cover"
                     loading="lazy"
-                    
+                    unoptimized
                   />
                 </div>
               </CarouselItem>
