@@ -7,9 +7,8 @@ import type { Transaction } from "@/types/company";
 // Function that creates columns with translations and locale
 export const getColumns = (
   t: (key: string) => string,
-  locale: string,
 ): ColumnDef<Transaction>[] => {
-  const dateLocale = locale === "ar" ? "ar-IQ" : "en-US";
+  const dateLocale = "en-US";
 
   return [
     {

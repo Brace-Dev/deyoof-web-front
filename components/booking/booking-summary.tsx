@@ -12,10 +12,10 @@ import type { ReservationDetails } from "@/types/reservation";
 type BookingStatus = "onrequest" | "accepted";
 
 // Helper function to format date for display
-function formatDate(dateString: string | null, locale: string): string {
+function formatDate(dateString: string | null): string {
   if (!dateString) return "";
   const date = new Date(dateString);
-  return date.toLocaleDateString(locale === "ar" ? "ar-IQ" : "en-US", {
+  return date.toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -49,7 +49,7 @@ function BookingSummaryContent({
   const days = nights + 1;
 
   // Format check-in date for display
-  const checkInFormatted = formatDate(checkInDate, "ar");
+  const checkInFormatted = formatDate(checkInDate);
 
   return (
     <div className="rounded-lg shadow-md bg-white overflow-hidden h-fit w-full">

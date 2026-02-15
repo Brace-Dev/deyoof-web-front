@@ -39,7 +39,7 @@ export default function MyBalanceComponent() {
   } = useTransactions();
 
   // Get columns with translations and locale
-  const columns = useMemo(() => getColumns(t, locale), [t, locale]);
+  const columns = useMemo(() => getColumns(t), [t]);
 
   // Show toast on topup error
   useEffect(() => {
