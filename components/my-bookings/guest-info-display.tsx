@@ -61,7 +61,7 @@ export default function GuestInfoDisplay({
           {/* Booked for Another Person Section */}
           {otherPerson && (
             <div className="space-y-4 border-gray-200">
-              <div className="flex items-center justify-between py-2">
+              {/* <div className="flex items-center justify-between py-2">
                 <label className="text-sm font-medium text-gray-700">
                   {t("index.book_for_another_person")}
                 </label>
@@ -78,13 +78,13 @@ export default function GuestInfoDisplay({
                     }`}
                   />
                 </button>
-              </div>
+              </div> */}
 
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-gray-700">
-                      {t("index.name")}
+                      {t("index.passenger_name")}
                     </label>
                     <div className="">{otherPerson.name}</div>
                   </div>
@@ -97,12 +97,12 @@ export default function GuestInfoDisplay({
                   <div className="">{otherPerson.phone}</div>
                 </div>
 
-                <div className="space-y-2">
+                {/* <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">
                     {t("index.email")}
                   </label>
                   <div className="">{otherPerson.email}</div>
-                </div>
+                </div> */}
               </div>
             </div>
           )}

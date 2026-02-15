@@ -27,7 +27,8 @@ export default function BookDetails({ id }: BookDetailsProps) {
   const reservation = data?.data?.reservation;
 
   // Map API state to component status
-  const bookingStatus: BookingStatus = reservation?.state === "accepted" ? "accepted" : "onrequest";
+  const bookingStatus: BookingStatus =
+    reservation?.state === "accepted" ? "accepted" : "onrequest";
 
   // Loading state
   if (isLoading) {
@@ -60,8 +61,20 @@ export default function BookDetails({ id }: BookDetailsProps) {
       <div className="flex flex-wrap justify-between items-center">
         <div className="flex items-center gap-4">
           <h2 className="text-xl font-bold">{t("index.booking_details")}</h2>
-          <div className="bg-blue-100 text-blue-500 p-2 rounded text-xs">
-           {reservation.state}
+          <div
+            className={`bg-blue-100  p-2 rounded text-xs
+            ${
+              reservation.state == "cancelled"
+                ? "text-red-500 bg-red-200"
+                : reservation.state == "draft"
+                  ? "text-blue-500 bg-blue-200"
+                  : reservation.state == "confirmed"
+                    ? "text-green-500 bg-green-200"
+                    : "text-blue-500 bg-blue-200"
+            }
+            `}
+          >
+            {reservation.state}
           </div>
         </div>
         <div className="flex gap-4 items-center">
@@ -79,7 +92,6 @@ export default function BookDetails({ id }: BookDetailsProps) {
           phoneNumber={reservation.phone}
           email={reservation.email}
           otherPerson={reservation.customer}
-          
         />
         <BookingSummary status={bookingStatus} reservation={reservation} />
       </div>

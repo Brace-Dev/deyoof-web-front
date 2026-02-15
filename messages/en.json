@@ -340,6 +340,8 @@
     "booking_failed": "Failed to complete booking. Please try again or contact support if the problem persists.",
     "balance_too_low": "Your current balance is insufficient to complete this booking. Please top up your balance or choose a less expensive room.",
     "top_up_balance": "Top Up Balance",
-    "insufficient_balance": "Insufficient Balance"
+    "insufficient_balance": "Insufficient Balance",
+    "download_invoice": "download invoice",
+    "passenger_name":"passenger name"
   }
 }
