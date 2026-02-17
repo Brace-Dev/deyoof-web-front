@@ -68,6 +68,12 @@ export default function MyBalanceComponent() {
     }
   };
 
+  const formatNumber = (value: string) => {
+    // Remove all non-digits
+    const digits = value.replace(/\D/g, "");
+    // Add commas every 3 digits
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  };
   return (
     <>
       <div className="mb-6 flex items-center justify-between">
@@ -146,7 +152,10 @@ export default function MyBalanceComponent() {
               <Input
                 type="text"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => {
+                  const formatted = formatNumber(e.target.value);
+                  setAmount(formatted);
+                }}
                 placeholder="100,000"
                 className="w-full"
               />
