@@ -246,12 +246,12 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   const showFilteredResults = showSuggestions && searchTerm;
 
   return (
-    <div className="bg-white shadow-sm border border-black/20 rounded-lg p-4">
+    <div className="bg-white shadow-md rounded-xl p-4">
       <div className="flex flex-wrap justify-center sm:justify-normal lg:flex-nowrap sm:gap-6 gap-4 items-center h-full">
         {/* Destination Search */}
         <div
           ref={searchRef}
-          className="relative border border-black/20 rounded-md p-2 w-full h-fit"
+          className="relative border border-black/20 rounded-lg p-2 w-full h-fit"
         >
           <div className="flex gap-2 items-center">
             <Image
@@ -287,7 +287,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
               {showSearchHistory && searchHistory.length > 0 && (
                 <>
                   <div className="px-3 pb-2 flex justify-between items-center">
-                    <span className="text-sm font-bold text-black">
+                    <span className="text-sm text-gray-500">
                       {t("index.last_search_results")}
                     </span>
                     <button
@@ -319,7 +319,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
               {showSearchHistory && (
                 <>
                   <div className="px-3 py-2 pb-0 mt-4">
-                    <span className="text-sm font-bold text-black">
+                    <span className="text-sm text-gray-500">
                       {t("index.common_destination")}
                     </span>
                   </div>
@@ -387,7 +387,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
             </div>
           )}
         </div>
-        <div className="w-full h-full border border-black/20 rounded-md p-2">
+        <div className="w-full h-full border border-black/20 rounded-lg p-2">
           <DatePickers
             dateFrom={dateFrom}
             dateTo={dateTo}

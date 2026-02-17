@@ -100,7 +100,7 @@ export default function DatePickers({
                   loading="lazy"
                   className="sm:w-3 w-3"
                 />
-                <h2 className="text-sm font-semibold">
+                <h2 className="text-sm text-gray-500">
                   {t("index.select_date")}
                 </h2>
               </div>
@@ -108,7 +108,7 @@ export default function DatePickers({
             </div>
             {durationText && (
               <div>
-                <h2 className="text-sm font-semibold">{t("index.duration")}</h2>
+                <h2 className="text-sm text-gray-500">{t("index.duration")}</h2>
                 <p className="text-muted-foreground text-xs">{durationText}</p>
               </div>
             )}
