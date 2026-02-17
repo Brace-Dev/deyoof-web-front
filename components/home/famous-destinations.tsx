@@ -35,7 +35,7 @@ function DestinationCard({ imgSrc, id, title }: DestinationCardProps) {
         {/* Content Overlay */}
         <div className="p-4 relative z-50 h-full flex flex-col justify-end">
           {/* Title */}
-          <div className="flex flex-row-reverse justify-between gap-4 items-center">
+          <div className="flex rtl:flex-row-reverse justify-between gap-4 items-center">
             <div>
               <h3 className="text-xl font-bold text-white flex items-center mb-2">
                 {title}
