@@ -160,7 +160,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
   }, [reviewsEmbla]);
 
   const locale = useLocale();
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  // const dir = locale === "ar" ? "rtl" : "ltr";
 
   if (!hotel?.logo_url) {
     return;
@@ -207,7 +207,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
       {/* Image Carousel */}
       <div className=" ">
         <Carousel
-          dir={"ltr"}
+          dir="ltr"
           className="relative w-full"
           setApi={(api) => setEmbla(api ?? null)}
         >
@@ -306,7 +306,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
               {t("latest_reviews")} ({reviews.length})
             </h3>
             <Carousel
-              dir={dir}
+              dir="ltr"
               className="relative w-full"
               setApi={(api) => setReviewsEmbla(api ?? null)}
             >

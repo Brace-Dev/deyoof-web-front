@@ -59,7 +59,7 @@ export function CustomizedCarousel({
   return (
     <Carousel
       opts={{ align: "start" }}
-      dir="rtl"
+      dir="ltr"
       className={cn("w-full relative", className)}
     >
       <FadeEffectWrapper items={items} itemBasisClass={itemBasisClass} />
