@@ -115,10 +115,11 @@ export default function HotelCard({ hotel }: HotelCardProps) {
           <div className="flex flex-wrap sm:justify-end gap-4 items-center mt-2">
             <div className="flex items-center gap-2">
               <span className="text-md font-bold text-gray-900">
-                {hotel.currency} {hotel.base_price.toLocaleString()}.00
+                {hotel.currency} {hotel.estimated_total_price.toLocaleString()}
+                .00
               </span>
               <span className="text-sm text-gray-600">
-                {t("index.per_night")}
+                {hotel.nights} {t("index.nights")}
               </span>
             </div>
           </div>

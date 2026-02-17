@@ -75,6 +75,8 @@ export interface Hotel {
   total_rooms: number;
   available_rooms: number;
   created_date: string;
+  estimated_total_price: number;
+  nights: number;
 }
 
 // API Request params
