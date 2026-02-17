@@ -53,7 +53,7 @@ export default function HotelRoom({
   images,
   facilities,
   hotelInfo,
-  quantity
+  quantity,
 }: HotelRoomProps) {
   // Derived values for display
   const title = name;
@@ -144,9 +144,8 @@ export default function HotelRoom({
       });
     }
 
-    if (roomCount === 0 ) {
-      if(roomCount < roomQuantity){
-
+    if (roomCount === 0) {
+      if (roomCount < roomQuantity) {
         addRoom({
           id: roomId,
           title,
@@ -156,16 +155,16 @@ export default function HotelRoom({
           children,
           beds: 1, // Default bed count as it's not in API response
         });
-      }else{
+      } else {
         // If room is out of stock, you might want to show a message or disable the button instead of adding to cart
         alert(t("room_out_of_stock"));
       }
     } else {
-        if(roomCount < roomQuantity){
-          updateQuantity(roomId, roomCount + 1);}
-        else{
-          alert(t("room_out_of_stock"));
-        }
+      if (roomCount < roomQuantity) {
+        updateQuantity(roomId, roomCount + 1);
+      } else {
+        alert(t("room_out_of_stock"));
+      }
     }
   };
 
@@ -199,10 +198,10 @@ export default function HotelRoom({
                   <CarouselItem key={idx}>
                     <div className="relative w-full h-48 rounded-lg overflow-hidden">
                       <Image
-                        src={img.image_url || "/imgs/place.png"}
+                        key={img.image_url}
+                        src={img.image_url}
                         alt={`Room image ${idx + 1}`}
-                        width={500}
-                        height={500}
+                        fill
                         className="object-cover"
                         loading="lazy"
                         unoptimized
