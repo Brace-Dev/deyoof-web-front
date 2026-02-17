@@ -175,8 +175,9 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
             alt=""
             width={50}
             height={50}
-            className="w-10 h-10"
-            priority
+            className="w-10 h-10 aspect-square"
+            loading="eager"
+            onLoad={() => console.log("Logo Loaded")} // Use onLoad instead of onLoadingComplete
           />
           <div>
             <h2>{hotelName}</h2>

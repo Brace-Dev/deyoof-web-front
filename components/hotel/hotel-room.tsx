@@ -201,9 +201,8 @@ export default function HotelRoom({
                         alt={`Room image ${idx + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                        loading="lazy"
-                        unoptimized
+                        className="object-cover aspect-video"
+                        loading="eager"
                       />
                     </div>
                   </CarouselItem>
