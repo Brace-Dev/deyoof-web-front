@@ -180,7 +180,7 @@ export default function Hero() {
             <div className="flex gap-2 items-center">
               <Image
                 loading="eager"
-                src={"icons/map-pin-icon.svg"}
+                src={"/icons/map-pin-icon.svg"}
                 alt=""
                 width={100}
                 height={100}

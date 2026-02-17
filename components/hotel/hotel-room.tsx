@@ -77,7 +77,6 @@ export default function HotelRoom({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
-  console.log(room_images);
   // Connect dots → carousel
   const onDotClick = useCallback(
     (index: number) => {
@@ -198,10 +197,10 @@ export default function HotelRoom({
                   <CarouselItem key={idx}>
                     <div className="relative w-full h-48 rounded-lg overflow-hidden">
                       <Image
-                        key={img.image_url}
                         src={img.image_url}
                         alt={`Room image ${idx + 1}`}
                         fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover"
                         loading="lazy"
                         unoptimized

@@ -48,7 +48,7 @@ export default function HotelComponent({ hotelId }: HotelComponentProps) {
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
         <div className="lg:col-span-1 order-last lg:order-first">
-          <HotelInfo hotel={hotel} rooms={rooms} hotelInfo={hotelInfo} />
+          <HotelInfo key={hotel?.id} hotel={hotel} rooms={rooms} hotelInfo={hotelInfo} />
         </div>
         <div className="md:block hidden bg-white rounded-md shadow lg:col-span-3 space-y-4">
           <div className="border-b border-b-black/20 pb-2 p-4">

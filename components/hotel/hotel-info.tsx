@@ -74,7 +74,6 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
   const hotelFacilities = hotel?.facilities || [];
   const checkInTime = hotel ? formatTime(hotel.check_in_time) : "14:00";
   const checkOutTime = hotel ? formatTime(hotel.check_out_time) : "12:00";
-  const logoUrl = hotel?.logo_url ? hotel.logo_url : "/imgs/hotel-logo.png";
 
   const t = useTranslations("index");
 
@@ -163,19 +162,21 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
   const locale = useLocale();
   const dir = locale === "ar" ? "rtl" : "ltr";
 
+  if (!hotel?.logo_url) {
+    return;
+  }
   return (
     <div className="bg-white rounded-md shadow-md p-4 space-y-6">
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <Image
-            key={logoUrl}
-            className="w-10"
-            src={logoUrl}
+            key={hotel.logo_url}
+            src={hotel.logo_url}
             alt=""
-            height={50}
             width={50}
-            loading="lazy"
-            unoptimized
+            height={50}
+            className="w-10 h-10"
+            priority
           />
           <div>
             <h2>{hotelName}</h2>
@@ -214,14 +215,13 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
               <CarouselItem key={idx}>
                 <div className="relative w-full h-48 rounded-lg overflow-hidden">
                   <Image
-                    key={img}
                     src={img}
                     alt={`Hotel image ${idx + 1}`}
-                    width={1000}
-                    height={1000}
+                    fill
                     className="object-cover"
                     loading="lazy"
                     unoptimized
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>
               </CarouselItem>
@@ -517,7 +517,10 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
       </Dialog>
 
       <Sheet>
-        <SheetTrigger className="md:hidden text-gray-800 relative w-full">
+        <SheetTrigger
+          asChild
+          className="md:hidden text-gray-800 relative w-full"
+        >
           <Button className="bg-blue-800 hover:bg-blue-900 w-full ">
             {t("show_rooms")}
           </Button>

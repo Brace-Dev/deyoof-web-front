@@ -5,7 +5,7 @@ const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   images: {
-    dangerouslyAllowSVG: true, // Crucial if hotel logos are SVG
+    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: "https",
