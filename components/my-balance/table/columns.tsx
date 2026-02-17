@@ -70,9 +70,47 @@ export const getColumns = (
             <span
               className={`font-medium ${isCredit ? "text-green-600" : "text-red-600"}`}
             >
-              {isCredit ? `+ ${formattedAmount}` : `- ${formattedAmount}`}
+              {isCredit ? `+ ${formattedAmount}` : ` ${formattedAmount}`}
             </span>
           </div>
+        );
+      },
+    },
+    {
+      accessorKey: "state",
+      header: () => (
+        <div className="text-start font-semibold">
+          {t("index.order_status")}
+        </div>
+      ),
+      cell: ({ row }) => {
+        const reservation = row.original;
+        const statusConfig: Record<
+          string,
+          { label: string; className: string }
+        > = {
+          pending: {
+            label: t("index.status_pending"),
+            className: "bg-blue-100 text-blue-800",
+          },
+          confirmed: {
+            label: t("index.status_accepted"),
+            className: "bg-green-100 text-green-800",
+          },
+          cancelled: {
+            label: t("index.status_cancelled"),
+            className: "bg-red-100 text-red-800",
+          },
+        };
+
+        const config = statusConfig[reservation.state] || statusConfig.pending;
+
+        return (
+          <span
+            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${config.className}`}
+          >
+            {config.label}
+          </span>
         );
       },
     },
