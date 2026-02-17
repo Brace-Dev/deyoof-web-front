@@ -11,17 +11,18 @@ import Link from "next/link";
 
 interface DestinationCardProps {
   imgSrc: string;
-  id:number;
+  id: number;
   title: string;
 }
 
-function DestinationCard({ imgSrc,id, title }: DestinationCardProps) {
+function DestinationCard({ imgSrc, id, title }: DestinationCardProps) {
   return (
     <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
       {/* Image */}
       <Link
-      href={`/search?destination_id=${id.toString()}`}
-      className="block relative w-full aspect-4/3 min-h-96 overflow-hidden">
+        href={`/search?destination_id=${id.toString()}`}
+        className="block relative w-full aspect-4/3 min-h-96 max-h-96 overflow-hidden"
+      >
         <Image
           src={imgSrc}
           alt={title}
@@ -71,7 +72,11 @@ export default function FamousDestinations() {
   const carouselItems = destinations.map((destination) => ({
     id: destination.id,
     content: (
-      <DestinationCard id={destination.id} imgSrc={destination.image} title={destination.name} />
+      <DestinationCard
+        id={destination.id}
+        imgSrc={destination.image}
+        title={destination.name}
+      />
     ),
   }));
 
