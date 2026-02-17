@@ -7,17 +7,21 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "../ui/button";
 import { useDestinations } from "@/hooks";
 import { Skeleton } from "../ui/skeleton";
+import Link from "next/link";
 
 interface DestinationCardProps {
   imgSrc: string;
+  id:number;
   title: string;
 }
 
-function DestinationCard({ imgSrc, title }: DestinationCardProps) {
+function DestinationCard({ imgSrc,id, title }: DestinationCardProps) {
   return (
     <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
       {/* Image */}
-      <div className="relative w-full aspect-4/3 min-h-96 overflow-hidden">
+      <Link
+      href={`/search?destination_id=${id.toString()}`}
+      className="block relative w-full aspect-4/3 min-h-96 overflow-hidden">
         <Image
           src={imgSrc}
           alt={title}
@@ -45,7 +49,7 @@ function DestinationCard({ imgSrc, title }: DestinationCardProps) {
             </Button>
           </div>
         </div>
-      </div>
+      </Link>
     </div>
   );
 }
@@ -67,7 +71,7 @@ export default function FamousDestinations() {
   const carouselItems = destinations.map((destination) => ({
     id: destination.id,
     content: (
-      <DestinationCard imgSrc={destination.image} title={destination.name} />
+      <DestinationCard id={destination.id} imgSrc={destination.image} title={destination.name} />
     ),
   }));
 
