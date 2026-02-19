@@ -20,15 +20,15 @@ import { Button } from "../ui/button";
 import BookDialog from "./book-dialog";
 import { useCart } from "../cart/cart-context";
 import { useCreateReservation } from "@/hooks/useCreateReservation";
-import type { ReservationData, CreateReservationRequest } from "@/types/reservation";
+import type {
+  ReservationData,
+  CreateReservationRequest,
+} from "@/types/reservation";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
-    firstName: z.string().min(1, {
-      message: t("index.error_first_name_required"),
-    }),
-    familyName: z.string().min(1, {
-      message: t("index.error_family_name_required"),
+    fullName: z.string().min(1, {
+      message: t("index.error_name_required"), // Ensure this key exists in your locales
     }),
     phoneNumber: z.string().min(1, {
       message: t("index.error_phone_required"),
@@ -42,53 +42,28 @@ const createFormSchema = (t: (key: string) => string) =>
       .or(z.literal("")),
     bookForAnotherPerson: z.boolean(),
     client_name: z.string().optional(),
-    client_email: z.string().optional(),
-    client_phone: z.string().optional(),
   });
 
 type ContactFormValues = z.infer<ReturnType<typeof createFormSchema>>;
-
-// Helper to split full name into first name and family name
-const splitName = (fullName: string) => {
-  const parts = fullName.trim().split(" ");
-  const firstName = parts[0] || "";
-  const familyName = parts.slice(1).join(" ") || "";
-  return { firstName, familyName };
-};
 
 export default function ContactInfo() {
   const t = useTranslations();
   const [bookForAnother, setBookForAnother] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [reservationData, setReservationData] = useState<ReservationData | null>(null);
+  const [reservationData, setReservationData] =
+    useState<ReservationData | null>(null);
 
   const { user } = useUser();
-
-  const {
-    items,
-    hotelId,
-    checkInDate,
-    checkOutDate,
-    nights,
-    clearCart,
-  } = useCart();
-
+  const { items, hotelId, checkInDate, checkOutDate, nights, clearCart } =
+    useCart();
   const { createReservation, isLoading } = useCreateReservation();
 
-  // Compute default values based on user data
-  const { firstName: userFirstName, familyName: userFamilyName } = user?.name
-    ? splitName(user.name)
-    : { firstName: "", familyName: "" };
-
   const defaultValues: ContactFormValues = {
-    firstName: userFirstName,
-    familyName: userFamilyName,
+    fullName: user?.name || "",
     phoneNumber: user?.phone || "",
     email: user?.email || "",
     bookForAnotherPerson: false,
     client_name: "",
-    client_email: "",
-    client_phone: "",
   };
 
   const form = useForm<ContactFormValues>({
@@ -97,16 +72,11 @@ export default function ContactInfo() {
     mode: "onChange",
   });
 
-  // Reset form when user data hydrates from localStorage
   useEffect(() => {
     if (user) {
-      const { firstName, familyName } = user.name
-        ? splitName(user.name)
-        : { firstName: "", familyName: "" };
       form.reset({
         ...form.getValues(),
-        firstName,
-        familyName,
+        fullName: user.name || "",
         phoneNumber: user.phone || "",
         email: user.email || "",
       });
@@ -114,21 +84,11 @@ export default function ContactInfo() {
   }, [user, form]);
 
   async function onSubmit(data: ContactFormValues) {
-    console.log("Contact Info Data:", data);
-
-    // Validate cart has items
-    if (items.length === 0) {
-      toast.error(t("index.error_cart_empty") || "Cart is empty");
+    if (items.length === 0 || !hotelId || !checkInDate || !checkOutDate) {
+      toast.error(t("index.error_booking_info_missing"));
       return;
     }
 
-    // Validate hotel info exists
-    if (!hotelId || !checkInDate || !checkOutDate) {
-      toast.error(t("index.error_booking_info_missing") || "Booking information is missing");
-      return;
-    }
-
-    // Build the reservation request
     const reservationRequest: CreateReservationRequest = {
       hotel_id: hotelId,
       rooms: items.map((item) => ({
@@ -138,21 +98,21 @@ export default function ContactInfo() {
       nights: nights,
       check_in_date: checkInDate,
       check_out_date: checkOutDate,
-      client_name: data.bookForAnotherPerson ? data.client_name : `${data.firstName} ${data.familyName}`,
-      client_email: data.bookForAnotherPerson ? data.client_email : data.email,
-      client_phone: data.bookForAnotherPerson ? data.client_phone : data.phoneNumber,
+      // If booking for another, use client_name, otherwise use user's fullName
+      client_name: data.bookForAnotherPerson ? data.client_name : data.fullName,
+      // ALWAYS use the primary user's contact info for the backend
+      client_email: data.email,
+      client_phone: data.phoneNumber,
     };
 
-    // Call the API
     const result = await createReservation(reservationRequest);
 
     if (result) {
       setReservationData(result);
       setIsDialogOpen(true);
-      // Clear cart after successful booking
       clearCart();
     } else {
-      toast.error(t("index.error_reservation_failed") || "Failed to create reservation");
+      toast.error(t("index.error_reservation_failed"));
     }
   }
 
@@ -162,67 +122,40 @@ export default function ContactInfo() {
         {t("index.contact_info")}
       </h3>
 
-      {/* form fields */}
       <div className="p-4">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            {/* First Name and Family Name Row */}
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="firstName"
-                render={({ field }) => (
-                  <FormItem className="space-y-2">
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("index.first_name")}
-                    </FormLabel>
-                    <div className="relative">
-                      <FormControl>
-                        <Input
-                          placeholder={t("index.example_first_name")}
-                          className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
-                          {...field}
-                        />
-                      </FormControl>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="familyName"
-                render={({ field }) => (
-                  <FormItem className="space-y-2">
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("index.family_name")}
-                    </FormLabel>
-                    <div className="relative">
-                      <FormControl>
-                        <Input
-                          placeholder={t("index.example_family_name")}
-                          className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
-                          {...field}
-                        />
-                      </FormControl>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-
-            {/* Phone Number */}
+            {/* Combined Full Name */}
             <FormField
               control={form.control}
-              name="phoneNumber"
+              name="fullName"
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="text-sm font-medium text-gray-700">
-                    {t("index.phone_num")}
+                    {t("index.full_name")}
                   </FormLabel>
-                  <div className="relative">
+                  <FormControl>
+                    <Input
+                      placeholder={t("index.example_full_name")}
+                      className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* Phone and Email (User Data) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="phoneNumber"
+                render={({ field }) => (
+                  <FormItem className="space-y-2">
+                    <FormLabel className="text-sm font-medium text-gray-700">
+                      {t("index.phone_num")}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         placeholder={t("index.mobile_number_placeholder")}
@@ -230,22 +163,19 @@ export default function ContactInfo() {
                         {...field}
                       />
                     </FormControl>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            {/* Email */}
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem className="space-y-2">
-                  <FormLabel className="text-sm font-medium text-gray-700">
-                    {t("index.email")}
-                  </FormLabel>
-                  <div className="relative">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem className="space-y-2">
+                    <FormLabel className="text-sm font-medium text-gray-700">
+                      {t("index.email")}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         type="email"
@@ -254,11 +184,11 @@ export default function ContactInfo() {
                         {...field}
                       />
                     </FormControl>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             {/* Book for Another Person Toggle */}
             <div className="flex items-center justify-between py-2">
@@ -268,10 +198,11 @@ export default function ContactInfo() {
               <button
                 type="button"
                 onClick={() => {
-                  setBookForAnother(!bookForAnother);
-                  form.setValue("bookForAnotherPerson", !bookForAnother);
+                  const newValue = !bookForAnother;
+                  setBookForAnother(newValue);
+                  form.setValue("bookForAnotherPerson", newValue);
                 }}
-                className={`relative bg-gray-200 inline-flex h-6 w-12 items-center rounded-full transition-colors `}
+                className="relative bg-gray-200 inline-flex h-6 w-12 items-center rounded-full transition-colors"
               >
                 <span
                   className={`absolute h-5 w-5 transform rounded-full transition-transform ${
@@ -283,93 +214,24 @@ export default function ContactInfo() {
               </button>
             </div>
 
-            {/* Additional Fields for Another Person */}
+            {/* Only Name Field for Another Person */}
             {bookForAnother && (
-              <div className="space-y-4 border-gray-200">
-                <div className="grid grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="client_name"
-                    render={({ field }) => (
-                      <FormItem className="space-y-2">
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          {t("index.first_name")}
-                        </FormLabel>
-                        <div className="relative">
-                          <FormControl>
-                            <Input
-                              placeholder={t("index.example_first_name")}
-                              className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
-                              {...field}
-                            />
-                          </FormControl>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  {/* <FormField
-                    control={form.control}
-                    name="otherPersonFamilyName"
-                    render={({ field }) => (
-                      <FormItem className="space-y-2">
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          {t("index.family_name")}
-                        </FormLabel>
-                        <div className="relative">
-                          <FormControl>
-                            <Input
-                              placeholder={t("index.example_family_name")}
-                              className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
-                              {...field}
-                            />
-                          </FormControl>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  /> */}
-                </div>
-
+              <div className="space-y-4  border-gray-100">
                 <FormField
                   control={form.control}
-                  name="client_phone"
+                  name="client_name"
                   render={({ field }) => (
                     <FormItem className="space-y-2">
                       <FormLabel className="text-sm font-medium text-gray-700">
-                        {t("index.phone_num")}
+                        {t("index.guest_full_name")}
                       </FormLabel>
-                      <div className="relative">
-                        <FormControl>
-                          <Input
-                            placeholder={t("index.mobile_number_placeholder")}
-                            className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
-                            {...field}
-                          />
-                        </FormControl>
-                      </div>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="client_email"
-                  render={({ field }) => (
-                    <FormItem className="space-y-2">
-                      <FormLabel className="text-sm font-medium text-gray-700">
-                        {t("index.email")}
-                      </FormLabel>
-                      <div className="relative">
-                        <FormControl>
-                          <Input
-                            placeholder={t("index.email_placeholder")}
-                            className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
-                            {...field}
-                          />
-                        </FormControl>
-                      </div>
+                      <FormControl>
+                        <Input
+                          placeholder={t("index.example_guest_full_name")}
+                          className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
+                          {...field}
+                        />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -377,8 +239,7 @@ export default function ContactInfo() {
               </div>
             )}
 
-            {/* buttons */}
-            <div className="flex justify-between">
+            <div className="flex justify-between pt-4">
               <Button
                 type="submit"
                 disabled={isLoading}
@@ -387,7 +248,7 @@ export default function ContactInfo() {
                 {isLoading ? t("index.loading") : t("index.book_confirmation")}
               </Button>
               <Button
-                variant={"ghost"}
+                variant="ghost"
                 type="button"
                 className="rounded-full border-blue-800 border text-blue-800 h-auto py-3 px-8"
               >
@@ -398,7 +259,6 @@ export default function ContactInfo() {
         </Form>
       </div>
 
-      {/* Booking Success Dialog */}
       <BookDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}

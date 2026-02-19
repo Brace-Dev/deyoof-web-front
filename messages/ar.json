@@ -343,6 +343,8 @@
     "insufficient_balance": "رصيد غير كاف",
     "download_invoice": "حمل الفاتورة",
     "passenger_name": "اسم المسافر",
-    "price_per_night":"السعر لليلة"
+    "price_per_night": "السعر لليلة",
+    "guest_full_name": "الاسم الكامل للضيف",
+    "example_guest_full_name": "مثال: عمر نعمان"
   }
 }

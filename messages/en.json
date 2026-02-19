@@ -343,6 +343,8 @@
     "insufficient_balance": "Insufficient Balance",
     "download_invoice": "download invoice",
     "passenger_name":"passenger name",
-    "price_per_night":"price per night"
+    "price_per_night":"price per night",
+    "guest_full_name":"guest full name",
+    "example_guest_full_name":"e.g. Omar Nouman"
   }
 }
