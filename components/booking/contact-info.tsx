@@ -276,8 +276,8 @@ export default function ContactInfo() {
                 <span
                   className={`absolute h-5 w-5 transform rounded-full transition-transform ${
                     bookForAnother
-                      ? "-translate-x-1 bg-blue-800"
-                      : "-translate-x-6 bg-white"
+                      ? "rtl:-translate-x-1 translate-x-6 bg-blue-800"
+                      : "rtl:-translate-x-6 translate-x-1 bg-white"
                   }`}
                 />
               </button>

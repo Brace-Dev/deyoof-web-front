@@ -1,13 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import {
-  Users,
-  Check,
-  X,
-  Plus,
-  Minus,
-  Scan,
-} from "lucide-react";
+import { Users, Check, X, Plus, Minus, Scan } from "lucide-react";
 import { Button } from "../ui/button";
 import { useCart } from "../cart/cart-context";
 import type { RoomInfo } from "@/types/hotel";
@@ -51,7 +44,13 @@ export default function HotelRoom({
   quantity,
 }: HotelRoomProps) {
   const t = useTranslations("index");
-  const { items, addRoom, updateQuantity, hotelId: cartHotelId, setBookingInfo } = useCart();
+  const {
+    items,
+    addRoom,
+    updateQuantity,
+    hotelId: cartHotelId,
+    setBookingInfo,
+  } = useCart();
 
   // Carousel state
   const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
@@ -64,16 +63,18 @@ export default function HotelRoom({
 
   // --- Calculation Logic ---
   const bookingDates = useMemo(() => {
-    if (typeof window === "undefined") return { checkIn: "", checkOut: "", nights: 1 };
+    if (typeof window === "undefined")
+      return { checkIn: "", checkOut: "", nights: 1 };
     const urlParams = new URLSearchParams(window.location.search);
     const checkIn = urlParams.get("check_in") || getDefaultCheckInDate();
-    const checkOut = urlParams.get("check_out") || getDefaultCheckOutDate(checkIn);
-    
+    const checkOut =
+      urlParams.get("check_out") || getDefaultCheckOutDate(checkIn);
+
     const start = new Date(checkIn);
     const end = new Date(checkOut);
     const diffTime = Math.abs(end.getTime() - start.getTime());
     const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
-    
+
     return { checkIn, checkOut, nights };
   }, []);
 
@@ -83,10 +84,16 @@ export default function HotelRoom({
   const totalNightlyPrice = base_price_per_night * displayQuantity;
   const totalStayPrice = totalNightlyPrice * bookingDates.nights;
 
-  const room_images = images?.length ? images : [{ id: 0, name: "Default", sequence: 0, image_url: "/imgs/place.png" }];
-  const amenities = facilities?.map((f) => ({ name: f.name, available: f.quantity > 0 })) || [];
+  const room_images = images?.length
+    ? images
+    : [{ id: 0, name: "Default", sequence: 0, image_url: "/imgs/place.png" }];
+  const amenities =
+    facilities?.map((f) => ({ name: f.name, available: f.quantity > 0 })) || [];
 
-  const onDotClick = useCallback((index: number) => embla?.scrollTo(index), [embla]);
+  const onDotClick = useCallback(
+    (index: number) => embla?.scrollTo(index),
+    [embla],
+  );
 
   useEffect(() => {
     if (!embla) return;
@@ -96,7 +103,9 @@ export default function HotelRoom({
     };
     embla.on("select", updateSlides);
     updateSlides();
-    return () => { embla.off("select", updateSlides); };
+    return () => {
+      embla.off("select", updateSlides);
+    };
   }, [embla]);
 
   const handleIncrement = () => {
@@ -139,7 +148,11 @@ export default function HotelRoom({
         {/* Carousel Section */}
         <div className="relative sm:min-w-64 min-h-52 h-full shrink-0 rounded-xl overflow-hidden">
           <div className="w-full lg:w-75">
-            <Carousel dir="ltr" className="relative w-full" setApi={(api) => setEmbla(api ?? null)}>
+            <Carousel
+              dir="ltr"
+              className="relative w-full"
+              setApi={(api) => setEmbla(api ?? null)}
+            >
               <CarouselContent>
                 {room_images.map((img, idx) => (
                   <CarouselItem key={idx}>
@@ -149,15 +162,20 @@ export default function HotelRoom({
                         alt={name}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
+                        className="object-cover aspect-video"
                         loading="eager"
+                        onLoad={() => console.log("Logo Loaded")} // Use onLoad instead of onLoadingComplete
                       />
                     </div>
                   </CarouselItem>
                 ))}
               </CarouselContent>
               <div className="absolute bottom-2 start-1/2 -translate-x-1/2">
-                <CarouselDots scrollSnaps={scrollSnaps} selectedIndex={selectedIndex} onDotClick={onDotClick} />
+                <CarouselDots
+                  scrollSnaps={scrollSnaps}
+                  selectedIndex={selectedIndex}
+                  onDotClick={onDotClick}
+                />
               </div>
             </Carousel>
           </div>
@@ -167,16 +185,21 @@ export default function HotelRoom({
         <div className="flex-1 flex flex-col justify-between">
           <div>
             <h3 className="text-lg font-bold text-gray-900 mb-2">{name}</h3>
-            
+
             <div className="space-y-2 mb-4 border-gray-100 pb-3">
               <div className="flex items-center gap-2 text-gray-700">
                 <Users className="w-4 h-4" />
-                <span className="text-sm">{adults_capacity} {t("adults")}, {children_capacity} {t("children")}</span>
+                <span className="text-sm">
+                  {adults_capacity} {t("adults")}, {children_capacity}{" "}
+                  {t("children")}
+                </span>
               </div>
               {room_size > 0 && (
                 <div className="flex items-center gap-2 text-gray-700">
                   <Scan className="w-4 h-4" />
-                  <span className="text-sm">{room_size} {t("sqm")}</span>
+                  <span className="text-sm">
+                    {room_size} {t("sqm")}
+                  </span>
                 </div>
               )}
             </div>
@@ -189,7 +212,13 @@ export default function HotelRoom({
                   ) : (
                     <X className="w-4 h-4 text-gray-400" />
                   )}
-                  <span className={amenity.available ? "text-gray-900" : "text-gray-400"}>{amenity.name}</span>
+                  <span
+                    className={
+                      amenity.available ? "text-gray-900" : "text-gray-400"
+                    }
+                  >
+                    {amenity.name}
+                  </span>
                 </div>
               ))}
             </div>
@@ -199,7 +228,9 @@ export default function HotelRoom({
               <div className="flex justify-between items-end">
                 <div>
                   <p className="text-xs text-gray-500 uppercase font-semibold">
-                    {roomCount > 1 ? `${roomCount} ${t("rooms")}` : t("price_per_night")}
+                    {roomCount > 1
+                      ? `${roomCount} ${t("rooms")}`
+                      : t("price_per_night")}
                   </p>
                   <div className="flex flex-col">
                     <span className="text-xl font-black text-blue-400">
@@ -207,7 +238,8 @@ export default function HotelRoom({
                     </span>
                     {bookingDates.nights > 1 && (
                       <span className="text-xs text-gray-500">
-                        Total for {bookingDates.nights} nights: IQD {totalStayPrice.toLocaleString()}
+                        Total for {bookingDates.nights} nights: IQD{" "}
+                        {totalStayPrice.toLocaleString()}
                       </span>
                     )}
                   </div>
@@ -224,8 +256,10 @@ export default function HotelRoom({
                       <Minus className="w-4 h-4" />
                     </Button>
                   )}
-                  
-                  <span className={`text-sm font-bold min-w-6 text-center ${roomCount > 0 ? "text-gray-900" : "text-gray-400"}`}>
+
+                  <span
+                    className={`text-sm font-bold min-w-6 text-center ${roomCount > 0 ? "text-gray-900" : "text-gray-400"}`}
+                  >
                     {roomCount || 0}
                   </span>
 
