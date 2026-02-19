@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import Image from "next/image";
@@ -106,6 +107,39 @@ export default function Hero() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  // Synchronize history with valid destinations from backend
+  useEffect(() => {
+    // 1. Only proceed if loading is finished and we actually have destinations to compare against
+    if (
+      !isLoadingDestinations &&
+      destinations.length > 0 &&
+      searchHistory.length > 0
+    ) {
+      const validHistory = searchHistory.filter((item) => {
+        // 2. If it's a plain text search (no destination object), it's always valid
+        if (!item.destination) return true;
+
+        // 3. Check if the destination ID from history exists in the backend response
+        // We use String() comparison to avoid issues with number vs string types
+        return destinations.some(
+          (backendDest) =>
+            String(backendDest.id) === String(item.destination?.id),
+        );
+      });
+
+      // 4. Only update state and localStorage if something was actually filtered out
+      if (validHistory.length !== searchHistory.length) {
+        setSearchHistory(validHistory);
+        localStorage.setItem("searchHistory", JSON.stringify(validHistory));
+      }
+    }
+  }, [
+    destinations,
+    isLoadingDestinations,
+    searchHistory,
+    searchHistory.length,
+  ]);
 
   // Handle destination selection
   const handleSelectDestination = (destination: Destination) => {

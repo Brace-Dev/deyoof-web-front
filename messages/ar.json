@@ -342,6 +342,7 @@
     "top_up_balance": "شحن الرصيد",
     "insufficient_balance": "رصيد غير كاف",
     "download_invoice": "حمل الفاتورة",
-    "passenger_name": "اسم المسافر"
+    "passenger_name": "اسم المسافر",
+    "price_per_night":"السعر لليلة"
   }
 }

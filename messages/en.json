@@ -342,6 +342,7 @@
     "top_up_balance": "Top Up Balance",
     "insufficient_balance": "Insufficient Balance",
     "download_invoice": "download invoice",
-    "passenger_name":"passenger name"
+    "passenger_name":"passenger name",
+    "price_per_night":"price per night"
   }
 }

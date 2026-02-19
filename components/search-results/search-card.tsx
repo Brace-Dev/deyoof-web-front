@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import Image from "next/image";
@@ -78,7 +79,6 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
       if (dest) {
         // Set the ref first to prevent any potential re-runs
         hasInitializedFromDestination.current = true;
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSearchTerm(dest.name);
         setSelectedDestination(dest);
       }
@@ -89,7 +89,6 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   useEffect(() => {
     const fromUrl = parseDate(initialFilters.date_from);
     const toUrl = parseDate(initialFilters.date_to);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (fromUrl) setDateFrom(fromUrl);
     if (toUrl) setDateTo(toUrl);
   }, [initialFilters.date_from, initialFilters.date_to]);
@@ -168,6 +167,33 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
     };
   }, []);
 
+  // Synchronize history with valid destinations from backend
+  useEffect(() => {
+    // 1. Only run if we have destinations and we aren't loading
+    if (
+      !destinationsLoading &&
+      destinations.length > 0 &&
+      searchHistory.length > 0
+    ) {
+      const validHistory = searchHistory.filter((item) => {
+        // 2. If it's a plain text search without a destination object, keep it
+        if (!item.destination) return true;
+
+        // 3. Check if the ID exists. We use String() to ensure "19" matches 19.
+        return destinations.some(
+          (backendDest) =>
+            String(backendDest.id) === String(item.destination?.id),
+        );
+      });
+
+      // 4. Update state and localStorage only if the count changed
+      if (validHistory.length !== searchHistory.length) {
+        setSearchHistory(validHistory);
+        localStorage.setItem("searchHistory", JSON.stringify(validHistory));
+        console.log("Cleaned history: Removed non-existent destinations");
+      }
+    }
+  }, [destinations, destinationsLoading, searchHistory, searchHistory.length]);
   // Handle destination selection
   const handleSelectDestination = (destination: Destination) => {
     setSearchTerm(destination.name);
@@ -181,14 +207,8 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
     setSearchTerm(item.text);
     if (item.destination) {
       const dest = destinations.find((d) => d.id === item.destination!.id);
-      setSelectedDestination(
-        dest ??
-          ({
-            id: item.destination.id,
-            name: item.destination.name,
-            image: "",
-          } as Destination),
-      );
+      // Since we cleaned the history in useEffect, 'dest' will likely exist
+      setSelectedDestination(dest || null);
     } else {
       setSelectedDestination(null);
     }

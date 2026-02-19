@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type {  CompanyUser } from "@/types/company";
+import type { CompanyUser } from "@/types/company";
 import { ReservationDetails } from "@/types/reservation";
 
 interface InvoiceComponentProps {
@@ -42,7 +42,7 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
       >
         {/* Header Section */}
         <div className="flex justify-between text-xs items-center gap-4">
-          <div>
+          <div className="">
             <div className="flex gap-2 items-center">
               {companyUser?.logo ? (
                 <img
@@ -51,17 +51,17 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                   className="h-8 w-8 object-contain"
                 />
               ) : (
-                <div className="w-4 h-4 bg-gray-400 aspect-square"></div>
+                <div className="w-3 h-3 bg-gray-400 aspect-square"></div>
               )}
               <h2 className="text-xs font-bold text-gray-900">
                 {companyUser?.name || "اسم الشركة السياحية"}
               </h2>
             </div>
-            <p className="text-sm text-gray-600">------------------</p>
-            <p className="text-sm text-gray-600">------------------</p>
-            <p className="text-sm text-gray-600">------------------</p>
+            <p className="text-xs">{reservation?.company_user}</p>
+            <p className="text-xs">{reservation?.email}</p>
+            <p className="text-xs">{reservation?.phone}</p>
           </div>
-          <div>
+          <div className="">
             <img
               src={"/imgs/invoice_logo.png"}
               alt={"invoice_logo"}
@@ -112,7 +112,7 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                 رقم الحجز{" "}
               </span>
               <span className="text-sm font-medium text-gray-900">
-                {reservation.id.toString().padStart(6, "0")}
+                #{reservation.id.toString().padStart(6, "0")}
               </span>
             </div>
           </div>
@@ -184,9 +184,9 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                       <TableHead className="text-right text-xs font-semibold text-gray-600">
                         رقم الضيف
                       </TableHead>
-                      <TableHead className="text-right text-xs font-semibold text-gray-600">
+                      {/* <TableHead className="text-right text-xs font-semibold text-gray-600">
                         البريد الإلكتروني
-                      </TableHead>
+                      </TableHead> */}
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -197,9 +197,9 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                       <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.phone}
                       </TableCell>
-                      <TableCell className="py-3 text-right text-sm text-gray-900">
+                      {/* <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.email}
-                      </TableCell>
+                      </TableCell> */}
                     </TableRow>
                   </TableBody>
                 </Table>
