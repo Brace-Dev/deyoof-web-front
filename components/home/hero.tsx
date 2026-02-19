@@ -34,7 +34,7 @@ export default function Hero() {
   const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>(
     () => {
       if (typeof window !== "undefined") {
-        const savedHistory = localStorage.getItem("searchHistory");
+        const savedHistory = localStorage.getItem("search-history");
         if (savedHistory) {
           const parsed = JSON.parse(savedHistory);
           return parsed.map((item: string | SearchHistoryItem) =>
@@ -63,7 +63,7 @@ export default function Hero() {
       ...searchHistory.filter((h) => h.text !== text),
     ].slice(0, 5);
     setSearchHistory(newHistory);
-    localStorage.setItem("searchHistory", JSON.stringify(newHistory));
+    localStorage.setItem("search-history", JSON.stringify(newHistory));
   };
 
   // Remove item from history
@@ -73,13 +73,13 @@ export default function Hero() {
       (item) => item.text !== itemToRemove,
     );
     setSearchHistory(newHistory);
-    localStorage.setItem("searchHistory", JSON.stringify(newHistory));
+    localStorage.setItem("search-history", JSON.stringify(newHistory));
   };
 
   // Clear all history
   const clearHistory = () => {
     setSearchHistory([]);
-    localStorage.removeItem("searchHistory");
+    localStorage.removeItem("search-history");
   };
 
   // Filter destinations based on search term
@@ -131,7 +131,7 @@ export default function Hero() {
       // 4. Only update state and localStorage if something was actually filtered out
       if (validHistory.length !== searchHistory.length) {
         setSearchHistory(validHistory);
-        localStorage.setItem("searchHistory", JSON.stringify(validHistory));
+        localStorage.setItem("search-history", JSON.stringify(validHistory));
       }
     }
   }, [
