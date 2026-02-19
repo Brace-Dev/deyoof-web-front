@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import { useState, useEffect, useCallback } from "react";
 // import Image from "next/image";
@@ -28,7 +29,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
 import HotelRoom from "./hotel-room";
 import type { HotelDetails, RoomInfo } from "@/types/hotel";
-import Image from "next/image";
+// import Image from "next/image";
 
 // Helper function to format time from decimal hours (e.g., 13.016666 = 13:01)
 function formatTime(decimalTime: number): string {
@@ -169,7 +170,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
     <div className="bg-white rounded-md shadow-md p-4 space-y-6">
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <Image
+          <img
             key={hotel.logo_url}
             src={hotel.logo_url}
             alt=""
@@ -215,13 +216,13 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
             {hotelImages.map((img, idx) => (
               <CarouselItem key={idx}>
                 <div className="relative w-full h-48 rounded-lg overflow-hidden">
-                  <Image
+                  <img
                     src={img}
                     alt={`Hotel image ${idx + 1}`}
-                    fill
+                    // fill
                     className="object-cover"
                     loading="lazy"
-                    unoptimized
+                    // unoptimized
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>
