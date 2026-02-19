@@ -197,9 +197,12 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   // Handle destination selection
   const handleSelectDestination = (destination: Destination) => {
     setSearchTerm(destination.name);
-    setSelectedDestination(destination);
+    setSelectedDestination(destination); // This ensures the ID is used in handleSearch
     saveToHistory(destination.name, destination);
     setShowSuggestions(false);
+
+    // Optional: Trigger search immediately on selection
+    // handleSearch();
   };
 
   // Handle search history selection
@@ -215,40 +218,36 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
     setShowSuggestions(false);
   };
 
-  // Handle search submission
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
-    let newFilters;
+    if (!searchValue) return;
+
+    let newFilters: Partial<HotelsFilterState>;
+
+    // Check if the current search term matches our selected destination object
     if (selectedDestination && selectedDestination.name === searchValue) {
       saveToHistory(searchValue, selectedDestination);
       newFilters = {
         ...initialFilters,
         destination_id: selectedDestination.id,
-        search: undefined,
-        city: undefined,
-        date_from: dateFrom ? formatYMD(dateFrom) : undefined,
-        date_to: dateTo ? formatYMD(dateTo) : undefined,
-      };
-    } else if (searchValue) {
-      saveToHistory(searchValue);
-      newFilters = {
-        ...initialFilters,
-        search: searchValue,
-        destination_id: undefined,
+        search: undefined, // Clear search param when ID is present
         city: undefined,
         date_from: dateFrom ? formatYMD(dateFrom) : undefined,
         date_to: dateTo ? formatYMD(dateTo) : undefined,
       };
     } else {
+      // Fallback: search by raw string
+      saveToHistory(searchValue);
       newFilters = {
         ...initialFilters,
-        search: undefined,
-        destination_id: undefined,
+        search: searchValue,
+        destination_id: undefined, // Clear ID when searching by string
         city: undefined,
         date_from: dateFrom ? formatYMD(dateFrom) : undefined,
         date_to: dateTo ? formatYMD(dateTo) : undefined,
       };
     }
+
     updateUrl(newFilters as HotelsFilterState);
     onFiltersChange?.(newFilters);
     setShowSuggestions(false);

@@ -169,20 +169,28 @@ export default function Hero() {
   };
 
   // Handle search submission
+  // Handle search submission
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
     if (!searchValue) return;
+
     const params = new URLSearchParams();
+
+    // If we have a selected object and the text matches exactly, use the ID
     if (selectedDestination && selectedDestination.name === searchValue) {
       saveToHistory(searchValue, selectedDestination);
       params.set("destination_id", selectedDestination.id.toString());
     } else {
+      // Otherwise, treat it as a manual text search
       saveToHistory(searchValue);
       params.set("search", searchValue);
     }
+
     if (dateFrom) params.set("date_from", formatYMD(dateFrom));
     if (dateTo) params.set("date_to", formatYMD(dateTo));
+
     router.push(`/search?${params.toString()}`);
+    setShowSuggestions(false);
   };
 
   // Handle Enter key press
