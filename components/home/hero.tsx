@@ -169,35 +169,42 @@ export default function Hero() {
   };
 
   // Handle search submission
-  // Handle search submission
-  const handleSearch = () => {
+const handleSearch = () => {
     const searchValue = searchTerm.trim();
     if (!searchValue) return;
 
-    const params = new URLSearchParams();
+    // 1. Find the best match
+    // Check if we already have a selection OR find the first item in the filtered list
+    const matchedDestination = 
+      (selectedDestination && selectedDestination.name.toLowerCase() === searchValue.toLowerCase()) 
+      ? selectedDestination 
+      : destinations.find((d) => 
+          d.name.toLowerCase().includes(searchValue.toLowerCase()) ||
+          d.country?.toLowerCase().includes(searchValue.toLowerCase())
+        );
 
-    // If we have a selected object and the text matches exactly, use the ID
-    if (selectedDestination && selectedDestination.name === searchValue) {
-      saveToHistory(searchValue, selectedDestination);
-      params.set("destination_id", selectedDestination.id.toString());
-    } else {
-      // Otherwise, treat it as a manual text search
-      saveToHistory(searchValue);
-      params.set("search", searchValue);
+    // 2. If no match exists at all in the list, block navigation
+    if (!matchedDestination) {
+      alert(`${t("index.no_search_results")} ${searchValue}`);
+      return; 
     }
+
+    // 3. If a match was found (even if typed manually), use its ID
+    const params = new URLSearchParams();
+    
+    // Update local state to show the user which one was picked
+    setSearchTerm(matchedDestination.name);
+    setSelectedDestination(matchedDestination);
+    
+    saveToHistory(matchedDestination.name, matchedDestination);
+    params.set("destination_id", matchedDestination.id.toString());
 
     if (dateFrom) params.set("date_from", formatYMD(dateFrom));
     if (dateTo) params.set("date_to", formatYMD(dateTo));
 
+    // 4. Navigate only now (on button click or Enter key)
     router.push(`/search?${params.toString()}`);
     setShowSuggestions(false);
-  };
-
-  // Handle Enter key press
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
   };
 
   // Show suggestions based on current state
@@ -243,7 +250,7 @@ export default function Hero() {
                     setShowSuggestions(true);
                   }}
                   onFocus={() => setShowSuggestions(true)}
-                  onKeyPress={handleKeyPress}
+                  // onKeyPress={handleKeyPress}
                   placeholder={t("index.search_destination")}
                   className="w-full p-3 ps-2 border-b rounded-none border-gray-300 sm:text-sm text-xs focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-b-blue-600 focus:text-black"
                 />
