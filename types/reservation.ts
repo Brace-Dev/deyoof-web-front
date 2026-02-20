@@ -76,6 +76,7 @@ export interface ReservationDetails {
   phone: string;
   email: string;
   created_date: string;
+  hotel_address: string;
   customer: {
     id: number;
     name: string;

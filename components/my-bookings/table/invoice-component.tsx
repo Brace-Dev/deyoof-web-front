@@ -115,6 +115,20 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                 #{reservation.id.toString().padStart(6, "0")}
               </span>
             </div>
+             <div className="flex flex-col">
+              <span className="text-xs font-semibold text-gray-600">
+اسم الفندق              </span>
+              <span className="text-sm font-medium text-gray-900">
+                {reservation.hotel_name}
+              </span>
+            </div>
+             <div className="flex flex-col">
+              <span className="text-xs font-semibold text-gray-600">
+موقع الفندق              </span>
+              <span className="text-sm font-medium text-gray-900">
+                {reservation.hotel_address}
+              </span>
+            </div>
           </div>
 
           {/* reserved rooms */}

@@ -74,7 +74,7 @@ const OfferCard: React.FC<OfferCardProps & { perNightText: string }> = ({
           alt={title}
           fill
           loading="lazy"
-          sizes="(max-width: 640px) 100vw, 50vw"
+          sizes="(max-width: 500px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-110 rounded-lg"
         />
       </div>
@@ -211,7 +211,7 @@ export default function ExclusiveOffers() {
         ) : (
           <CustomizedCarousel
             items={carouselItems}
-            itemBasisClass="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 ps-4"
+            itemBasisClass="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/5 ps-4"
             className="max-w-none rtl:flex-row-reverse"
           />
         )}
