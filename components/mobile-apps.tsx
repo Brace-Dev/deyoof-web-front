@@ -92,7 +92,7 @@ export default function MobileApps() {
           </div>
         </div>
         <Image
-          loading="lazy"
+          loading="eager"
           src={"/imgs/mobile-screen.png"}
           alt="mobile-app"
           width={1000}

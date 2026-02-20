@@ -71,7 +71,14 @@ export default function SearchResults() {
           {/* Hotels List */}
           {!isLoading &&
             !error &&
-            hotels.map((hotel) => <HotelCard key={hotel.id} hotel={hotel} />)}
+            hotels.map((hotel) => (
+              <HotelCard
+                key={hotel.id}
+                hotel={hotel}
+                dateFrom={filters.date_from}
+                dateTo={filters.date_to}
+              />
+            ))}
 
           {/* Pagination */}
           {!isLoading && !error && pagination && pagination.pages > 1 && (

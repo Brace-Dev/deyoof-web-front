@@ -345,6 +345,9 @@
     "passenger_name": "اسم المسافر",
     "price_per_night": "السعر لليلة",
     "guest_full_name": "الاسم الكامل للضيف",
-    "example_guest_full_name": "مثال: عمر نعمان"
+    "example_guest_full_name": "مثال: عمر نعمان",
+    "insufficient_balance_alert": "رصيدك الحالي غير كاف لإتمام هذا الحجز. يرجى شحن رصيدك أو اختيار غرفة أقل تكلفة.",
+    "please_login_to_book":"يرجى تسجيل الدخول لإتمام الحجز",
+    "night":"ليلة"
   }
 }

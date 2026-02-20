@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { getHotel } from "@/components/hotels/api";
 import type { HotelDetails, RoomInfo } from "@/types/hotel";
+import { useSearchParams } from "next/navigation";
 
 interface UseHotelReturn {
   hotel: HotelDetails | null;
@@ -17,6 +18,11 @@ export function useHotel(hotelId: number | null): UseHotelReturn {
   const [rooms, setRooms] = useState<RoomInfo[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const searchParams = useSearchParams();
+
+  // Get the dates from the current URL
+  const date_from = searchParams.get("date_from");
+  const date_to = searchParams.get("date_to");
 
   const fetchHotel = useCallback(async () => {
     if (!hotelId) {
@@ -29,9 +35,11 @@ export function useHotel(hotelId: number | null): UseHotelReturn {
     setError(null);
 
     try {
-      const [hotelResponse] = await Promise.all([
-        getHotel(hotelId),
-      ]);
+      // Pass the dates to the getHotel function
+      const hotelResponse = await getHotel(hotelId, {
+        date_from,
+        date_to,
+      });
 
       if (hotelResponse.success) {
         setHotel(hotelResponse.data.hotel);
@@ -48,7 +56,7 @@ export function useHotel(hotelId: number | null): UseHotelReturn {
     } finally {
       setIsLoading(false);
     }
-  }, [hotelId]);
+  }, [hotelId, date_from, date_to]); // Add dependencies
 
   // Fetch hotel when hotelId changes
   useEffect(() => {

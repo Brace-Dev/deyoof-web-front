@@ -11,14 +11,20 @@ import type { Hotel } from "@/types/hotel";
 
 interface HotelCardProps {
   hotel: Hotel;
+  dateFrom?: string; // Add optional date props
+  dateTo?: string;
 }
 
 const DEFAULT_IMAGE = "/imgs/hotel.png";
 const DEFAULT_LOGO = "/imgs/hotel-logo.png";
 
-export default function HotelCard({ hotel }: HotelCardProps) {
+export default function HotelCard({ hotel, dateFrom, dateTo }: HotelCardProps) {
   // const [isFavorite, setIsFavorite] = useState(false);
   const t = useTranslations();
+  // Construct the query string for navigation
+  const queryParams = new URLSearchParams();
+  if (dateFrom) queryParams.set("date_from", dateFrom);
+  if (dateTo) queryParams.set("date_to", dateTo);
 
   // Handle false values for optional fields
   const imageUrl = hotel.image_url || hotel.cover_image_url || DEFAULT_IMAGE;
@@ -28,6 +34,8 @@ export default function HotelCard({ hotel }: HotelCardProps) {
     ? `${hotel.address}, ${hotel.city}, ${hotel.country}`
     : `${hotel.city}, ${hotel.country}`;
 
+  const queryString = queryParams.toString();
+  const hotelHref = `/hotel/${hotel.id}${queryString ? `?${queryString}` : ""}`;
   return (
     <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100">
       <div className="flex lg:flex-row flex-col gap-4 p-4">
@@ -76,7 +84,7 @@ export default function HotelCard({ hotel }: HotelCardProps) {
               </div>
               <div className="overflow-hidden bg-linear-to-l from-primary to-blue-800 hover:from-primary hover:to-blue-800 rounded-full p-px shadow-md hover:shadow-lg transition-all">
                 <Link
-                  href={`/hotel/${hotel.id}`}
+                  href={hotelHref} // Use the dynamic href here
                   className="bg-green-50 block text-sm text-blue-700 font-semibold px-4 py-1 rounded-full w-full h-full hover:bg-gray-50 transition-colors hover:shadow-none"
                 >
                   {t("index.show_rooms")}
@@ -114,14 +122,15 @@ export default function HotelCard({ hotel }: HotelCardProps) {
             <div className="flex items-center gap-2 mt-auto">
               <span className="text-md font-bold text-gray-900">
                 {hotel.currency}{" "}
+                {/* Use estimated_total_price which the API provides if dates are set */}
                 {hotel?.estimated_total_price
                   ? hotel?.estimated_total_price?.toLocaleString()
                   : hotel?.base_price.toLocaleString()}
               </span>
               <span className="text-sm text-gray-600">
                 {hotel?.nights
-                  ? hotel?.nights + t("index.nights")
-                  : t("index.per_night")}
+                  ? ` / ${hotel.nights} ${t("index.nights")}`
+                  : ` / ${t("index.per_night")}`}
               </span>
             </div>
           </div>

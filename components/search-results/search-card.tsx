@@ -235,11 +235,11 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
     setShowSuggestions(false);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
-  };
+  // const handleKeyPress = (e: React.KeyboardEvent) => {
+  //   if (e.key === "Enter") {
+  //     handleSearch();
+  //   }
+  // };
 
   const showSearchHistory = showSuggestions && !searchTerm;
   const showFilteredResults = showSuggestions && searchTerm;
@@ -273,7 +273,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
               setShowSuggestions(true);
             }}
             onFocus={() => setShowSuggestions(true)}
-            onKeyPress={handleKeyPress}
+            // onKeyPress={handleKeyPress}
             placeholder={t("index.search_destination")}
             className="w-full p-0 px-4 border-gray-300 text-sm focus:outline-none focus:border-blue-600 h-auto"
           />

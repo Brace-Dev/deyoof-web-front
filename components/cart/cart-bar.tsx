@@ -6,11 +6,15 @@ import { Button } from "../ui/button";
 import { ChevronUp } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { useRouter } from "@/navigation";
-import { useCompanyBalance } from "@/hooks";
+import {  useCompanyBalance } from "@/hooks";
+import { toast } from "sonner";
+import { useIsAuthenticated } from "@/lib/auth-store";
 
 export default function CartBar() {
   const navigate = useRouter();
-  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate } =
+  const isAuthenticated = useIsAuthenticated();
+  
+  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate, nights } =
     useCart();
   const t = useTranslations("index");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -30,8 +34,16 @@ export default function CartBar() {
     if (checkOutDate) params.set("check_out", checkOutDate);
     return `/hotel/${hotelId}/booking?${params.toString()}`;
   };
+
   const handleBookingClick = () => {
-    // Check if balance is insufficient
+    // 3. CHECK AUTHENTICATION FIRST
+    if (!isAuthenticated) {
+      toast.error(t("please_login_to_book") || "Please login to continue booking");
+
+      return;
+    }
+
+    // 4. Check if balance is insufficient
     if (balance === null || balance < totalPrice) {
       alert(
         t("insufficient_balance_alert") ||
@@ -41,7 +53,7 @@ export default function CartBar() {
       return;
     }
 
-    // If balance is okay, proceed to booking
+    // If authenticated and balance is okay, proceed
     navigate.push(buildBookingUrl());
   };
 
@@ -104,15 +116,23 @@ export default function CartBar() {
                       </h4>
                       <p className="text-sm text-gray-600">
                         {item.quantity > 1 && `${item.quantity} × `}
-                        غرفة سوبيريور، سريرين توأم، إطلالة على المدينة
                       </p>
                     </div>
                     <div className="text-left mr-4">
                       <p className="font-semibold text-base text-gray-900">
                         IQD{" "}
-                        {(item.pricePerNight * item.quantity).toLocaleString()}
+                        {(
+                          item.pricePerNight *
+                          item.quantity *
+                          nights
+                        ).toLocaleString()}
                         .00
                       </p>
+                      {nights > 1 && (
+                        <p className="text-[10px] text-gray-500 text-end">
+                          {nights} {t("nights")}
+                        </p>
+                      )}
                     </div>
                   </div>
                   {index < items.length - 1 && (
@@ -147,7 +167,7 @@ export default function CartBar() {
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-lg text-blue-600">
-                    IQD {totalPrice.toLocaleString()}.00
+                    IQD {totalPrice.toLocaleString()}
                   </p>
                 </div>
               </div>

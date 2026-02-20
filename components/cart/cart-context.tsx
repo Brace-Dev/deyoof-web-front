@@ -40,7 +40,10 @@ interface CartContextType {
 }
 
 // Helper function to calculate nights between two dates
-function calculateNights(checkIn: string | null, checkOut: string | null): number {
+function calculateNights(
+  checkIn: string | null,
+  checkOut: string | null,
+): number {
   if (!checkIn || !checkOut) return 1; // Default to 1 night
   const startDate = new Date(checkIn);
   const endDate = new Date(checkOut);
@@ -66,9 +69,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existingItem = prevItems.find((item) => item.id === room.id);
       if (existingItem) {
         return prevItems.map((item) =>
-          item.id === room.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+          item.id === room.id ? { ...item, quantity: item.quantity + 1 } : item,
         );
       }
       return [...prevItems, { ...room, quantity: 1 }];
@@ -79,17 +80,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prevItems) => prevItems.filter((item) => item.id !== id));
   }, []);
 
-  const updateQuantity = useCallback((id: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeRoom(id);
-      return;
-    }
-    setItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === id ? { ...item, quantity } : item
-      )
-    );
-  }, [removeRoom]);
+  const updateQuantity = useCallback(
+    (id: string, quantity: number) => {
+      if (quantity <= 0) {
+        removeRoom(id);
+        return;
+      }
+      setItems((prevItems) =>
+        prevItems.map((item) =>
+          item.id === id ? { ...item, quantity } : item,
+        ),
+      );
+    },
+    [removeRoom],
+  );
 
   const clearCart = useCallback(() => {
     setItems([]);
@@ -107,10 +111,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const nights = calculateNights(bookingInfo.checkInDate, bookingInfo.checkOutDate);
+  const nights = calculateNights(
+    bookingInfo.checkInDate,
+    bookingInfo.checkOutDate,
+  );
   const totalPrice = items.reduce(
-    (sum, item) => sum + item.pricePerNight * item.quantity ,
-    0
+    (sum, item) =>
+      sum + item.pricePerNight * item.quantity * Math.max(1, nights),
+    0,
   );
 
   return (

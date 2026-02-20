@@ -1,4 +1,3 @@
-
 "use client";
 import { useTranslations } from "next-intl";
 import { Users, Check, X, Plus, Minus, Scan } from "lucide-react";
@@ -21,16 +20,16 @@ interface HotelRoomProps extends RoomInfo {
   hotelInfo?: HotelInfoProp | null;
 }
 
-function getDefaultCheckInDate(): string {
-  const today = new Date();
-  return today.toISOString().split("T")[0];
-}
+// function getDefaultCheckInDate(): string {
+//   const today = new Date();
+//   return today.toISOString().split("T")[0];
+// }
 
-function getDefaultCheckOutDate(checkIn: string): string {
-  const checkInDate = new Date(checkIn);
-  checkInDate.setDate(checkInDate.getDate() + 1);
-  return checkInDate.toISOString().split("T")[0];
-}
+// function getDefaultCheckOutDate(checkIn: string): string {
+//   const checkInDate = new Date(checkIn);
+//   checkInDate.setDate(checkInDate.getDate() + 1);
+//   return checkInDate.toISOString().split("T")[0];
+// }
 
 export default function HotelRoom({
   id,
@@ -43,6 +42,8 @@ export default function HotelRoom({
   facilities,
   hotelInfo,
   quantity,
+  total_price,
+  nights,
 }: HotelRoomProps) {
   const t = useTranslations("index");
   const {
@@ -63,28 +64,37 @@ export default function HotelRoom({
   const roomCount = cartItem?.quantity || 0;
 
   // --- Calculation Logic ---
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const bookingDates = useMemo(() => {
     if (typeof window === "undefined")
-      return { checkIn: "", checkOut: "", nights: 1 };
+      return { checkIn: null, checkOut: null, nights: 1 };
     const urlParams = new URLSearchParams(window.location.search);
-    const checkIn = urlParams.get("check_in") || getDefaultCheckInDate();
-    const checkOut =
-      urlParams.get("check_out") || getDefaultCheckOutDate(checkIn);
+    const checkIn = urlParams.get("date_from"); // Matches your search param naming
+    const checkOut = urlParams.get("date_to");
 
-    const start = new Date(checkIn);
-    const end = new Date(checkOut);
-    const diffTime = Math.abs(end.getTime() - start.getTime());
-    const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+    if (checkIn && checkOut) {
+      const start = new Date(checkIn);
+      const end = new Date(checkOut);
+      const diffTime = Math.abs(end.getTime() - start.getTime());
+      const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+      return { checkIn, checkOut, nights };
+    }
 
-    return { checkIn, checkOut, nights };
+    return { checkIn: null, checkOut: null, nights: 1 };
   }, []);
 
   // Calculate prices based on quantity
   // If 0 rooms selected, show price for 1 room as a preview. If > 0, show total for that quantity.
   const displayQuantity = roomCount > 0 ? roomCount : 1;
   const totalNightlyPrice = base_price_per_night * displayQuantity;
-  const totalStayPrice = totalNightlyPrice * bookingDates.nights;
+  const finalNights =
+    bookingDates.checkIn && bookingDates.checkOut
+      ? nights || bookingDates.nights
+      : 1;
+  const unitPrice =
+    total_price && nights ? total_price / nights : base_price_per_night;
 
+  const totalStayPrice = unitPrice * finalNights * displayQuantity;
   const room_images = images?.length
     ? images
     : [{ id: 0, name: "Default", sequence: 0, image_url: "/imgs/place.png" }];
@@ -110,13 +120,14 @@ export default function HotelRoom({
   }, [embla]);
 
   const handleIncrement = () => {
+    // If cart is empty, initialize the booking info with current dates
     if (items.length === 0 && hotelInfo && !cartHotelId) {
       setBookingInfo({
         hotelId: hotelInfo.hotelId,
         hotelName: hotelInfo.hotelName,
         hotelLogo: hotelInfo.hotelLogo,
-        checkInDate: bookingDates.checkIn,
-        checkOutDate: bookingDates.checkOut,
+        checkInDate: bookingDates.checkIn, // from URL params
+        checkOutDate: bookingDates.checkOut, // from URL params
       });
     }
 
@@ -125,7 +136,7 @@ export default function HotelRoom({
         addRoom({
           id: roomId,
           title: name,
-          pricePerNight: base_price_per_night,
+          pricePerNight: unitPrice, // Pass the correct night rate to the cart
           room_images,
           adults: adults_capacity,
           children: children_capacity,
@@ -231,16 +242,18 @@ export default function HotelRoom({
                   <p className="text-xs text-gray-500 uppercase font-semibold">
                     {roomCount > 1
                       ? `${roomCount} ${t("rooms")}`
-                      : t("price_per_night")}
+                      : bookingDates.nights > 1
+                        ? `${bookingDates.nights} ${t("nights")}`
+                        : `${t("night")}`}{" "}
                   </p>
                   <div className="flex flex-col">
-                    <span className="text-xl font-black text-blue-400">
-                      IQD {totalNightlyPrice.toLocaleString()}
-                    </span>
-                    {bookingDates.nights > 1 && (
-                      <span className="text-xs text-gray-500">
-                        Total for {bookingDates.nights} nights: IQD{" "}
-                        {totalStayPrice.toLocaleString()}
+                    {bookingDates.nights > 1 ? (
+                      <span className="text-xl font-black text-blue-400">
+                        {totalStayPrice.toLocaleString()} {"IQD  "}
+                      </span>
+                    ) : (
+                      <span className="text-xl font-black text-blue-400">
+                        IQD {totalNightlyPrice.toLocaleString()}
                       </span>
                     )}
                   </div>
