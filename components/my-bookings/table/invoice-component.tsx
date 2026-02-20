@@ -129,9 +129,9 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                   <TableHead className="text-right text-xs font-semibold text-gray-600">
                     عدد الغرف
                   </TableHead>
-                  <TableHead className="text-right text-xs font-semibold text-gray-600">
+                  {/* <TableHead className="text-right text-xs font-semibold text-gray-600">
                     السعر في الليلة
-                  </TableHead>
+                  </TableHead> */}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -143,9 +143,9 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                     <TableCell className="py-3 text-right text-sm text-gray-900">
                       {room.quantity}
                     </TableCell>
-                    <TableCell className="py-3 text-right text-sm text-gray-900">
+                    {/* <TableCell className="py-3 text-right text-sm text-gray-900">
                       {room.price_per_night} IQD
-                    </TableCell>
+                    </TableCell> */}
                   </TableRow>
                 ))}
               </TableBody>

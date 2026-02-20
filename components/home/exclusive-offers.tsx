@@ -90,7 +90,7 @@ const OfferCard: React.FC<OfferCardProps & { perNightText: string }> = ({
               <Star className="size-5 fill-yellow-500 text-yellow-500" />
             </div>
           </div>
-          <p className="line-clamp-3">{desc}</p>
+          <p className="line-clamp-2 min-h-10">{desc}</p>
           <p className="underline">{location}</p>
           <p>
             <span>{perNightText}: </span>
@@ -167,7 +167,7 @@ export default function ExclusiveOffers() {
 
   return (
     <div className="md:py-10 sm:py-6 py-4">
-      <h2 className="text-4xl font-bold text-gray-600 text-center pb-8">
+      <h2 className="text-3xl font-bold text-gray-600 text-center pb-8">
         {t("index.exclusive_offers", { defaultMessage: "Exclusive Offers" })}
       </h2>
       <div className="flex items-center justify-center gap-4 flex-wrap">
@@ -197,7 +197,7 @@ export default function ExclusiveOffers() {
         {isLoading ? (
           <CustomizedCarousel
             items={skeletonItems}
-            itemBasisClass="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 ps-4"
+            itemBasisClass="basis-full sm:basis-1/2 md:basis-1/4 lg:basis-1/5 ps-4"
             className="max-w-none rtl:flex-row-reverse"
           />
         ) : error ? (
