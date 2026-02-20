@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { getHotel, getHotelRooms } from "@/components/hotels/api";
+import { getHotel } from "@/components/hotels/api";
 import type { HotelDetails, RoomInfo } from "@/types/hotel";
 
 interface UseHotelReturn {
@@ -29,9 +29,8 @@ export function useHotel(hotelId: number | null): UseHotelReturn {
     setError(null);
 
     try {
-      const [hotelResponse, roomsResponse] = await Promise.all([
+      const [hotelResponse] = await Promise.all([
         getHotel(hotelId),
-        getHotelRooms(hotelId),
       ]);
 
       if (hotelResponse.success) {
@@ -39,8 +38,8 @@ export function useHotel(hotelId: number | null): UseHotelReturn {
       } else {
         setError(hotelResponse.message || "Failed to fetch hotel details");
       }
-      if (roomsResponse.success) {
-        setRooms(roomsResponse.data.hotel.room_info || []);
+      if (hotelResponse.success) {
+        setRooms(hotelResponse.data.hotel.room_info || []);
       }
     } catch (err) {
       setError(

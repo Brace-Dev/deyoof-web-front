@@ -43,6 +43,8 @@ export interface RoomInfo {
   adults_capacity: number;
   children_capacity: number;
   avaliable: boolean; // Note: typo in API response
+  nights: number;
+  total_price: number;
   maintenance_mode: boolean;
   base_price_per_night: number;
   description: string;
