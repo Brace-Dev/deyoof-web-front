@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+
 "use client";
 import { useTranslations } from "next-intl";
 import { Users, Check, X, Plus, Minus, Scan } from "lucide-react";
@@ -9,7 +9,7 @@ import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import { CarouselDots } from "../ui/carousel-dots";
 import { EmblaCarouselType } from "embla-carousel";
 import { useCallback, useEffect, useState, useMemo } from "react";
-// import Image from "next/image";
+import Image from "next/image";
 
 interface HotelInfoProp {
   hotelId: number;
@@ -158,10 +158,10 @@ export default function HotelRoom({
                 {room_images.map((img, idx) => (
                   <CarouselItem key={idx}>
                     <div className="relative w-full h-48 rounded-lg overflow-hidden">
-                      <img
-                        src={img.image_url}
+                      <Image
+                        src={img.image_url.replace("http://", "https://")}
                         alt={name}
-                        // fill
+                        fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover aspect-video"
                         loading="eager"
