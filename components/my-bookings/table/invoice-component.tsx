@@ -26,13 +26,12 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
     // };
 
     // Calculate total rooms and items
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const totalItems = reservation.rooms.length;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const totalQuantity = reservation.rooms.reduce(
-      (sum, room) => sum + room.quantity,
-      0,
-    );
+
+    // const totalItems = reservation.roo?ms?.length;
+    // const totalQuantity = reservation.roo?ms?.reduce(
+    //   (sum, room) => sum + room.quantity,
+    //   0,
+    // ) || 0;
 
     return (
       <div
@@ -82,7 +81,7 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                 الرقم المرجعي
               </span>
               <span className="text-sm font-medium text-gray-900">
-                #{reservation.id.toString().padStart(6, "0")}
+                #{reservation.id?.toString().padStart(6, "0")}
               </span>
             </div>
             <div className="flex flex-col">
@@ -112,19 +111,21 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                 رقم الحجز{" "}
               </span>
               <span className="text-sm font-medium text-gray-900">
-                #{reservation.id.toString().padStart(6, "0")}
+                #{reservation.id?.toString().padStart(6, "0")}
               </span>
             </div>
-             <div className="flex flex-col">
+            <div className="flex flex-col">
               <span className="text-xs font-semibold text-gray-600">
-اسم الفندق              </span>
+                اسم الفندق{" "}
+              </span>
               <span className="text-sm font-medium text-gray-900">
                 {reservation.hotel_name}
               </span>
             </div>
-             <div className="flex flex-col">
+            <div className="flex flex-col">
               <span className="text-xs font-semibold text-gray-600">
-موقع الفندق              </span>
+                موقع الفندق{" "}
+              </span>
               <span className="text-sm font-medium text-gray-900">
                 {reservation.hotel_address}
               </span>
@@ -149,7 +150,7 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {reservation.rooms.map((room) => (
+                {reservation.rooms?.map((room) => (
                   <TableRow key={room.id} className="border-t border-gray-300">
                     <TableCell className="py-3 text-right text-sm font-medium text-gray-900">
                       {room.name}
@@ -171,7 +172,7 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                 <h3>السعر في الليلة</h3>
               </div>
               <div className="grid grid-cols-4 gap-4 p-2 text-black">
-                {reservation.rooms.map((room) => (
+                {reservation.rooms?.map((room) => (
                   <React.Fragment key={room.id}>
                     <div className="col-span-2">{room.name}</div>
                     <div>{room.quantity}</div>
@@ -195,9 +196,9 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                       <TableHead className="text-right text-xs font-semibold text-gray-600">
                         اسم الضيف
                       </TableHead>
-                      <TableHead className="text-right text-xs font-semibold text-gray-600">
+                      {/* <TableHead className="text-right text-xs font-semibold text-gray-600">
                         رقم الضيف
-                      </TableHead>
+                      </TableHead> */}
                       {/* <TableHead className="text-right text-xs font-semibold text-gray-600">
                         البريد الإلكتروني
                       </TableHead> */}
@@ -208,9 +209,9 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                       <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.name}
                       </TableCell>
-                      <TableCell className="py-3 text-right text-sm text-gray-900">
+                      {/* <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.phone}
-                      </TableCell>
+                      </TableCell> */}
                       {/* <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.email}
                       </TableCell> */}

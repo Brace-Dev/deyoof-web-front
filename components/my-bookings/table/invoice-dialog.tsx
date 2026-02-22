@@ -33,18 +33,25 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
 }) => {
   const invoiceRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
+
   const {
     data: reservation,
     isLoading,
     isError,
+    isFetching,
   } = useQuery({
-    queryKey: queryKeys.reservation(reservationId?.toString() || ""),
+    // Use a fallback string to avoid invalid keys
+    queryKey: queryKeys.reservation(reservationId?.toString() || "loading"),
     queryFn: () =>
       getReservation(reservationId?.toString() || "").then(
         (res) => res.data.reservation,
       ),
-    enabled: !!reservationId,
+    // Only run if we have an ID AND the dialog is actually open
+    enabled: !!reservationId && open,
+    // This prevents the UI from "flickering" to an error state while loading new data
+    placeholderData: (previousData) => previousData,
   });
+
   console.log(reservation, "res");
   const handleDownloadPNG = async () => {
     if (!invoiceRef.current) return;
@@ -98,8 +105,6 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
     }
   };
 
-  if (!reservation) return null;
-
   if (isLoading) {
     return (
       <div>
@@ -107,61 +112,59 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
       </div>
     );
   }
-  if (isError) {
-    return (
-      <div>
-        <p className="text-center py-4 text-red-500">
-          حدث خطأ أثناء تحميل الفاتورة. الرجاء المحاولة لاحقًا.
-        </p>
-      </div>
-    );
-  }
+
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="max-h-[90vh] sm:max-w-5xl p-0">
+      <AlertDialogContent className="max-h-[90vh] sm:max-w-5xl p-0 overflow-hidden flex flex-col">
         <AlertDialogHeader className="border-b border-gray-200 px-6 py-4">
           <div className="flex items-center justify-between">
-            <AlertDialogTitle className="text-lg font-semibold text-gray-900">
-              فاتورة الحجز #{reservation.id.toString().padStart(6, "0")}
+            <AlertDialogTitle>
+              {/* Show loading text if we are fetching and don't have the specific reservation yet */}
+              {isFetching && !reservation
+                ? "جاري التحميل..."
+                : `فاتورة الحجز #${reservation?.id?.toString().padStart(6, "0")}`}
             </AlertDialogTitle>
             <Button
               onClick={handleDownloadPNG}
-              disabled={isDownloading}
+              disabled={isDownloading || !reservation || isFetching}
               size="sm"
               className="gap-2"
             >
-              {isDownloading ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  جاري التحميل...
-                </>
-              ) : (
-                <>
-                  <Download className="h-4 w-4" />
-                  تحميل
-                </>
-              )}
+              <Download className="h-4 w-4" />
+              {isDownloading ? "جاري الحفظ..." : "تحميل PNG"}
             </Button>
           </div>
         </AlertDialogHeader>
 
-        <ScrollArea className="h-[calc(90vh-80px)] w-full pb-4">
+        <ScrollArea className="  h-[calc(90vh-80px)] w-full pb-4">
           <div className="p-6">
-            <InvoiceComponent
-              ref={invoiceRef}
-              reservation={reservation}
-              companyUser={companyUser}
-            />
+            {/* Refined Content Logic */}
+            {(isLoading || isFetching) && !reservation ? (
+              <div className="flex flex-col items-center justify-center py-24 gap-4">
+                <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+                <p>جاري تحميل بيانات الفاتورة...</p>
+              </div>
+            ) : isError ? (
+              <div className="text-center py-24 text-red-500">
+                <p>حدث خطأ أثناء تحميل الفاتورة.</p>
+              </div>
+            ) : reservation ? (
+              <InvoiceComponent
+                ref={invoiceRef}
+                reservation={reservation}
+                companyUser={companyUser}
+              />
+            ) : null}
           </div>
-          <AlertDialogFooter className="flex w-full px-4">
-            <AlertDialogCancel className="me-auto w-auto px-8">
-              إغلاق
-            </AlertDialogCancel>
-          </AlertDialogFooter>
         </ScrollArea>
+
+        <AlertDialogFooter className="flex w-full px-6 py-4 border-t bg-gray-50">
+          <AlertDialogCancel className="me-auto w-auto px-8">
+            إغلاق
+          </AlertDialogCancel>
+        </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   );
 };
-
 export default InvoiceDialog;

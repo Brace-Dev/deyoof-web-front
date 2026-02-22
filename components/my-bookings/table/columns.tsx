@@ -138,10 +138,10 @@ export const getColumns = (
             size="sm"
             className="h-8 w-8 p-0 hover:bg-gray-100"
             onClick={(e) => {
-              e.stopPropagation();
-              onDownloadInvoice(reservation); // Add this line
+              e.stopPropagation(); // Prevents row click events
+              onDownloadInvoice(reservation); // Triggers the dialog in index.tsx
             }}
-            title={t("index.download_invoice") || "Download Invoice"}
+            title={t("index.download_invoice")}
           >
             <FileText className="h-4 w-4 text-gray-600" />
           </Button>

@@ -9,7 +9,7 @@ import BookingDetailsCard from "./booking-details-card";
 import { useCart } from "../cart/cart-context";
 import type { ReservationDetails } from "@/types/reservation";
 
-type BookingStatus = "onrequest" | "accepted";
+type BookingStatus = "cancelled" | "confirmed" | "draft"
 
 // Helper function to format date for display
 function formatDate(dateString: string | null): string {
@@ -81,7 +81,7 @@ function BookingSummaryContent({
       {/* Rooms List */}
       {/* Check-in/Check-out Info */}
 
-      {status === "accepted" ? (
+      {status === "confirmed" ? (
         <BookingDetailsCard />
       ) : (
         <>

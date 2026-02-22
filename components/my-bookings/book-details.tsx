@@ -9,7 +9,7 @@ import BookingSummary from "../booking/booking-summary";
 import { getReservation } from "../booking/api";
 import { queryKeys } from "@/lib/query-keys";
 
-type BookingStatus = "onrequest" | "accepted";
+type BookingStatus = "cancelled" | "confirmed" | "draft"
 
 interface BookDetailsProps {
   id: string;
@@ -18,20 +18,17 @@ interface BookDetailsProps {
 export default function BookDetails({ id }: BookDetailsProps) {
   const t = useTranslations();
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, isFetching } = useQuery({
     queryKey: queryKeys.reservation(id),
     queryFn: () => getReservation(id),
     enabled: !!id,
+    placeholderData: (previousData) => previousData,
   });
 
   const reservation = data?.data?.reservation;
-
-  // Map API state to component status
-  const bookingStatus: BookingStatus =
-    reservation?.state === "accepted" ? "accepted" : "onrequest";
-
-  // Loading state
-  if (isLoading) {
+  // 1. LOADING STATE
+  // Show skeleton if hard loading OR if fetching a new ID and we don't have the data yet
+  if (isLoading || (isFetching && !reservation)) {
     return (
       <div className="space-y-6">
         <div className="animate-pulse">
@@ -44,6 +41,24 @@ export default function BookDetails({ id }: BookDetailsProps) {
       </div>
     );
   }
+
+  // 2. ERROR STATE
+  // Only show the error message if the query failed AND we don't have data to show.
+  // We remove the duplicate check you had below.
+  if (isError || (!isFetching && !reservation)) {
+    return (
+      <div className="space-y-6">
+        <div className="text-center py-8 text-gray-500">
+          {t("index.error_loading_booking")}
+        </div>
+      </div>
+    );
+  }
+
+  // 3. DATA PROCESSING
+  // By this point, we know 'reservation' exists.
+  const bookingStatus: BookingStatus =
+    reservation?.state === "cancelled" ? "cancelled" : "confirmed";
 
   // Error state
   if (isError || !reservation) {
