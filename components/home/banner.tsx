@@ -49,13 +49,13 @@ export default function Banner({ items }: { items: MarketingContent[] }) {
         <CarouselContent>
           {items.map((banner, idx) => (
             <CarouselItem key={idx} className="basis-full">
-              <div className="relative aspect-video w-full h-32 md:h-52 lg:h-64 overflow-hidden rounded-xl">
+              <div className="relative aspect-video w-full h-32 md:h-64 lg:h-72 overflow-hidden rounded-xl">
                 <Image
                   src={banner.image_url}
                   alt={typeof banner.name === "string" ? banner.name : `Banner ${idx}`}
                   fill
                   priority={idx === 0}
-                  className="object-contain"
+                  className="object-cover"
                   sizes="100vw"
                   unoptimized
                 />
@@ -66,7 +66,7 @@ export default function Banner({ items }: { items: MarketingContent[] }) {
 
         {/* Dots Navigation */}
         {items.length > 1 && (
-          <div className="absolute bottom-4 start-1/2 -translate-x-1/2">
+          <div className="absolute bottom-0 start-1/2 -translate-x-1/2">
             <CarouselDots
               scrollSnaps={scrollSnaps}
               selectedIndex={selectedIndex}
