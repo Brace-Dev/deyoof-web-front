@@ -129,7 +129,10 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
               <FormItem>
                 <FormControl>
                   <InputOTP maxLength={6} {...field}>
-                    <InputOTPGroup className="gap-4 justify-center mx-auto">
+                    <InputOTPGroup
+                      dir="ltr"
+                      className="gap-4 justify-center mx-auto"
+                    >
                       <InputOTPSlot
                         className="border rounded-md! w-14 h-12 mx-auto text-lg"
                         index={0}

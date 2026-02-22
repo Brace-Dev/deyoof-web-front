@@ -86,7 +86,10 @@ export default function OTPForm({ setType }: AuthFormProps) {
             <FormItem>
               <FormControl>
                 <InputOTP maxLength={6} {...field}>
-                  <InputOTPGroup className="gap-3 sm:gap-4 justify-center mx-auto">
+                  <InputOTPGroup
+                    dir="ltr"
+                    className="gap-3 sm:gap-4 justify-center mx-auto"
+                  >
                     <InputOTPSlot
                       className="border rounded-md! w-10 sm:w-12 h-10 mx-auto"
                       index={0}

@@ -348,6 +348,7 @@
     "example_guest_full_name": "مثال: عمر نعمان",
     "insufficient_balance_alert": "رصيدك الحالي غير كاف لإتمام هذا الحجز. يرجى شحن رصيدك أو اختيار غرفة أقل تكلفة.",
     "please_login_to_book":"يرجى تسجيل الدخول لإتمام الحجز",
-    "night":"ليلة"
+    "night":"ليلة",
+    "add_another_guest":"إضافة ضيف آخر"
   }
 }

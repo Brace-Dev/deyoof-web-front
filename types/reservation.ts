@@ -1,9 +1,9 @@
 export interface CreateReservationRequest {
   hotel_id: number;
-  // company_email:string;
-  client_name?: string;
-  client_email?: string;
-  client_phone?: string;
+  // client_name: string;
+  client_email: string;
+  client_phone: string;
+  customers?: { name: string;}[];
   rooms: Array<{ id: number; quantity: number }>;
   nights: number;
   check_in_date: string;

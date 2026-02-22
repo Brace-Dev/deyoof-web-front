@@ -74,7 +74,7 @@ export default function EmailChangeOTPForm() {
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : t("index.verification_failed")
+        err instanceof Error ? err.message : t("index.verification_failed"),
       );
     } finally {
       setIsLoading(false);

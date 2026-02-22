@@ -128,6 +128,8 @@ export default function HotelRoom({
         hotelLogo: hotelInfo.hotelLogo,
         checkInDate: bookingDates.checkIn, // from URL params
         checkOutDate: bookingDates.checkOut, // from URL params
+        nights: bookingDates.nights, // calculated from URL params
+        total_price: null, // will be calculated in the summary
       });
     }
 

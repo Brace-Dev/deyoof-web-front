@@ -348,6 +348,7 @@
     "example_guest_full_name": "e.g. Omar Nouman",
     "insufficient_balance_alert": "Your current balance is insufficient to complete this booking. Please top up your balance or choose a less expensive room.",
     "please_login_to_book": "Please log in to complete the booking",
-    "night": "night"
+    "night": "night",
+    "add_another_guest": "Add another guest"
   }
 }

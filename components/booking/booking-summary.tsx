@@ -99,8 +99,7 @@ function BookingSummaryContent({
                   </div>
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span>
-                      {(room.pricePerNight * room.quantity).toLocaleString()}{" "}
-                      IQD
+                      {(room.pricePerNight * nights).toLocaleString()} IQD
                     </span>
                   </div>
                 </div>

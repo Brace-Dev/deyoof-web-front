@@ -19,6 +19,8 @@ interface BookingInfo {
   hotelLogo: string | null;
   checkInDate: string | null;
   checkOutDate: string | null;
+  nights: number | null;
+  total_price: number | null;
 }
 
 interface CartContextType {
@@ -62,6 +64,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     hotelLogo: null,
     checkInDate: null,
     checkOutDate: null,
+    nights: null,
+    total_price: null,
   });
 
   const addRoom = useCallback((room: Omit<RoomInCart, "quantity">) => {
@@ -103,6 +107,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       hotelLogo: null,
       checkInDate: null,
       checkOutDate: null,
+      nights:null,
+      total_price:null,
     });
   }, []);
 

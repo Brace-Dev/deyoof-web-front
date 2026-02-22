@@ -37,25 +37,27 @@ export default function BookingComponent() {
   }, [roomsParam]);
 
   // Restore cart from URL params when hotel data loads
-  useEffect(() => {
-    if (
-      !hasRestoredCart.current &&
-      items.length === 0 &&
-      parsedRooms.length > 0 &&
-      hotel &&
-      hotelRooms.length > 0
-    ) {
-      hasRestoredCart.current = true;
+useEffect(() => {
+  if (
+    !hasRestoredCart.current &&
+    items.length === 0 &&
+    parsedRooms.length > 0 &&
+    hotel &&
+    hotelRooms.length > 0
+  ) {
+    hasRestoredCart.current = true;
 
-      // Set booking info
-      setBookingInfo({
-        hotelId: hotel.id,
-        hotelName: hotel.name,
-        hotelLogo: typeof hotel.logo_url === "string" ? hotel.logo_url : null,
-        checkInDate: checkIn,
-        checkOutDate: checkOut,
-      });
-
+    // Set booking info using values from the API response
+    setBookingInfo({
+      hotelId: hotel.id,
+      hotelName: hotel.name,
+      hotelLogo: typeof hotel.logo_url === "string" ? hotel.logo_url : null,
+      checkInDate: checkIn,
+      checkOutDate: checkOut,
+      // PASS THE BACKEND VALUES HERE
+      nights: hotel.nights || 1, 
+      total_price: hotel.estimated_total_price || 0,
+    });
       // Add rooms from URL params
       parsedRooms.forEach(({ id, quantity }) => {
         const roomInfo = hotelRooms.find((r) => r.id.toString() === id);
