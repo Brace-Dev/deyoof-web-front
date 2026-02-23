@@ -7,9 +7,10 @@ import {
   //  FileText
 } from "lucide-react";
 // import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import type { Reservation } from "@/types/company";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/navigation";
+
 
 // Function that creates columns with translations
 export const getColumns = (

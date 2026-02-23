@@ -9,7 +9,7 @@ import BookingDetailsCard from "./booking-details-card";
 import { useCart } from "../cart/cart-context";
 import type { ReservationDetails } from "@/types/reservation";
 
-type BookingStatus = "cancelled" | "confirmed" | "draft"
+type BookingStatus = "cancelled" | "confirmed" | "draft" | "pending";
 
 // Helper function to format date for display
 function formatDate(dateString: string | null): string {

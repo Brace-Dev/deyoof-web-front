@@ -9,7 +9,7 @@ export default async function BookingDetails({ params }: BookingDetailsPageProps
   const { id } = await params;
 
   return (
-    <div className="py-6 space-y-6 container mx-auto sm:px-0 px-4" >
+    <div className="py-6 space-y-6 container mx-auto sm:px-0 px-4">
       <Breadcrumb
         links={[
           {
@@ -26,7 +26,8 @@ export default async function BookingDetails({ params }: BookingDetailsPageProps
         ]}
       />
       <div>
-        <BookDetails id={id} />
+        {/* Adding the key here forces the component to re-mount when the ID changes */}
+        <BookDetails id={id} key={id} />
       </div>
     </div>
   );
