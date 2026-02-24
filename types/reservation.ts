@@ -3,7 +3,7 @@ export interface CreateReservationRequest {
   // client_name: string;
   client_email: string;
   client_phone: string;
-  customers?: { name: string;}[];
+  customers?: { name: string }[];
   rooms: Array<{ id: number; quantity: number }>;
   nights: number;
   check_in_date: string;
@@ -41,6 +41,7 @@ export interface ReservationData {
     name: string;
     email: string;
     phone: string;
+    family: { name: string }[];
   };
 }
 
@@ -82,6 +83,7 @@ export interface ReservationDetails {
     name: string;
     email: string;
     phone: string;
+    family: { name: string }[];
   };
 }
 

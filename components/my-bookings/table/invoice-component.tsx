@@ -211,11 +211,24 @@ const InvoiceComponent = forwardRef<HTMLDivElement, InvoiceComponentProps>(
                       </TableCell>
                       {/* <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.phone}
-                      </TableCell> */}
+                        </TableCell> */}
                       {/* <TableCell className="py-3 text-right text-sm text-gray-900">
                         {reservation.customer.email}
-                      </TableCell> */}
+                        </TableCell> */}
                     </TableRow>
+                    {reservation.customer.family &&
+                    reservation.customer.family.length > 0
+                      ? reservation.customer.family.map((el, index) => (
+                          <TableRow
+                            key={index}
+                            className="border-t border-gray-300"
+                          >
+                            <TableCell className="py-3 text-right text-sm text-gray-900">
+                              {el.name}
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      : null}
                   </TableBody>
                 </Table>
               </div>

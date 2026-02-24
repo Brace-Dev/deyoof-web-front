@@ -9,6 +9,7 @@ interface GuestInfoProps {
     name: string;
     phone: string;
     email: string;
+    family: { name: string }[];
   };
 }
 
@@ -89,13 +90,25 @@ export default function GuestInfoDisplay({
                     <div className="">{otherPerson.name}</div>
                   </div>
                 </div>
+                {otherPerson.family && otherPerson.family.length > 0
+                  ? otherPerson.family.map((el, index) => (
+                      <div className="grid grid-cols-2 gap-4" key={index}>
+                        <div className="space-y-2">
+                          <label className="text-sm font-medium text-gray-700">
+                            {t("index.passenger_name")}
+                          </label>
+                          <div className="">{el.name}</div>
+                        </div>
+                      </div>
+                    ))
+                  : null}
 
-                <div className="space-y-2">
+                {/* <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">
                     {t("index.phone_num")}
                   </label>
                   <div className="">{otherPerson.phone}</div>
-                </div>
+                </div> */}
 
                 {/* <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">

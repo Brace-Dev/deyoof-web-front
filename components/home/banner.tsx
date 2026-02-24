@@ -18,7 +18,7 @@ export default function Banner({ items }: { items: MarketingContent[] }) {
 
   const onDotClick = useCallback(
     (index: number) => embla?.scrollTo(index),
-    [embla]
+    [embla],
   );
 
   useEffect(() => {
@@ -41,21 +41,28 @@ export default function Banner({ items }: { items: MarketingContent[] }) {
       <Carousel
         dir="ltr"
         setApi={(api) => setEmbla(api ?? null)}
-        className="relative w-full overflow-hidden rounded-xl"
+        className="relative w-full overflow-hidden rounded-xl h-32 md:h-64 lg:h-75 "
         opts={{
           loop: true,
         }}
       >
         <CarouselContent>
           {items.map((banner, idx) => (
-            <CarouselItem key={idx} className="basis-full">
-              <div className="relative aspect-video w-full h-32 md:h-64 lg:h-72 overflow-hidden rounded-xl">
+            <CarouselItem
+              key={idx}
+              className="basis-full w-full h-32 md:h-64 lg:h-75"
+            >
+              <div className="relative aspect-video w-full h-32 md:h-64 lg:h-75 overflow-hidden rounded-xl">
                 <Image
                   src={banner.image_url}
-                  alt={typeof banner.name === "string" ? banner.name : `Banner ${idx}`}
+                  alt={
+                    typeof banner.name === "string"
+                      ? banner.name
+                      : `Banner ${idx}`
+                  }
                   fill
                   priority={idx === 0}
-                  className="object-cover"
+                  className="object-cover h-full"
                   sizes="100vw"
                   unoptimized
                 />

@@ -13,7 +13,7 @@ import {
   AlertDialog,
   AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogFooter,
+  // AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
@@ -117,13 +117,17 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="max-h-[90vh] sm:max-w-5xl p-0 overflow-hidden flex flex-col">
         <AlertDialogHeader className="border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex gap-2 items-center justify-between">
             <AlertDialogTitle>
               {/* Show loading text if we are fetching and don't have the specific reservation yet */}
               {isFetching && !reservation
                 ? "جاري التحميل..."
                 : `فاتورة الحجز #${reservation?.id?.toString().padStart(6, "0")}`}
             </AlertDialogTitle>
+            <AlertDialogCancel
+             className="ms-auto w-auto px-8 border-gray-300 hover:bg-gray-100">
+              إغلاق
+            </AlertDialogCancel>
             <Button
               onClick={handleDownloadPNG}
               disabled={isDownloading || !reservation || isFetching}
@@ -157,12 +161,6 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
             ) : null}
           </div>
         </ScrollArea>
-
-        <AlertDialogFooter className="flex w-full px-6 py-4 border-t bg-gray-50">
-          <AlertDialogCancel className="me-auto w-auto px-8">
-            إغلاق
-          </AlertDialogCancel>
-        </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   );
