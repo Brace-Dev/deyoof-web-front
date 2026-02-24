@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react"; // Added useRef
 import Image from "next/image";
 import type { MarketingContent } from "@/types/marketing";
 import {
@@ -10,11 +10,16 @@ import {
 } from "@/components/ui/carousel";
 import { CarouselDots } from "../ui/carousel-dots";
 import { EmblaCarouselType } from "embla-carousel";
+import Autoplay from "embla-carousel-autoplay"; // 1. Import Autoplay
 
 export default function Banner({ items }: { items: MarketingContent[] }) {
   const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  // 2. Initialize the Autoplay plugin
+  // stopOnInteraction: false allows autoplay to resume after a user clicks a dot
+  const plugin = useRef(Autoplay({ delay: 4000, stopOnInteraction: false }));
 
   const onDotClick = useCallback(
     (index: number) => embla?.scrollTo(index),
@@ -41,6 +46,8 @@ export default function Banner({ items }: { items: MarketingContent[] }) {
       <Carousel
         dir="ltr"
         setApi={(api) => setEmbla(api ?? null)}
+        // 3. Pass the plugin here
+        plugins={[plugin.current]}
         className="relative w-full overflow-hidden rounded-xl h-32 md:h-64 lg:h-75 "
         opts={{
           loop: true,
