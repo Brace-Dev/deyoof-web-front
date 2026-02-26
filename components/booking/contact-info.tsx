@@ -122,6 +122,7 @@ export default function ContactInfo() {
       check_out_date: defaultCheckOut,
       client_email: data.email ?? "",
       client_phone: data.phoneNumber,
+      client_name: data.fullName,
       // CHANGE: If toggle is off, we pass undefined (effectively not passing customers)
       // Otherwise, we pass the mapped array.
       customers: data.bookForAnotherPerson
