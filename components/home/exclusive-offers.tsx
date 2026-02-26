@@ -36,9 +36,7 @@ interface OfferCardProps {
 function mapHotelToOfferCard(hotel: Hotel): OfferCardProps {
   return {
     id: hotel.id,
-    imgSrc: (hotel.image_url ||
-      hotel.cover_image_url ||
-      "/imgs/place.png") as string,
+    imgSrc: hotel.image_url || hotel.cover_image_url || hotel.images?.[0]?.url,
     title: hotel.name,
     desc: hotel.description || "",
     rate: hotel.rating ? parseInt(hotel.rating as string, 10) || 0 : 0,
@@ -69,14 +67,18 @@ const OfferCard: React.FC<OfferCardProps & { perNightText: string }> = ({
     <div className="relative overflow-hidden">
       <div className="relative w-full aspect-4/3 overflow-hidden">
         {/* <Heart className="absolute top-4 start-4 z-50 text-white fill-black/20" /> */}
-        <Image
-          src={imgSrc}
-          alt={title}
-          fill
-          loading="lazy"
-          sizes="(max-width: 500px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-110 rounded-lg"
-        />
+        {imgSrc ? (
+          <Image
+            src={imgSrc}
+            alt={title}
+            fill
+            loading="lazy"
+            sizes="(max-width: 500px) 100vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-110 rounded-lg"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-200 rounded-lg" />
+        )}
       </div>
       {/* Content Overlay */}
       <div className="py-4 relative z-50 h-full flex flex-col justify-end">
