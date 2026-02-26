@@ -105,9 +105,9 @@ export function RegisterOTPForm({ onBack, onSuccess }: RegisterOTPFormProps) {
               type="button"
               variant="ghost"
               onClick={onBack}
-              className="p-0 h-auto hover:bg-transparent"
+              className="p-0 h-auto hover:bg-transparent cursor-pointer"
             >
-              <ArrowRight className="w-5 h-5 ml-1" />
+              <ArrowRight className="w-5 h-5 ml-1 rtl:rotate-0 rotate-180" />
               {t("index.go_back")}
             </Button>
             <h2 className="sm:text-2xl text-lg text-center font-bold text-gray-800">

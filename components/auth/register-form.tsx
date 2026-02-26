@@ -129,10 +129,13 @@ export function RegisterForm() {
     setIsAuthDialogOpen(true); // Now the dialog will be visible in the Register view
   };
   // Show OTP form after successful registration
-  if (showOTP || hasPendingVerification) {
+if (showOTP || hasPendingVerification) {
     return (
       <RegisterOTPForm
-        onBack={() => setShowOTP(!showOTP)}
+        onBack={() => {
+          setShowOTP(false);
+          clearPendingVerification(); // Add this line to reset the global state
+        }}
         onSuccess={() => handleVerificationSuccess()}
       />
     );
