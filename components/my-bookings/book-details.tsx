@@ -132,10 +132,10 @@ export default function BookDetails({ id }: BookDetailsProps) {
 
       <div className="grid md:grid-cols-3 gap-6">
         <GuestInfoDisplay
-          firstName={reservation.company_user}
+          firstName={reservation.customer.name}
           familyName=""
-          phoneNumber={reservation.phone}
-          email={reservation.email}
+          phoneNumber={reservation.customer.phone}
+          email={reservation.customer.email}
           otherPerson={reservation.customer}
         />
         <BookingSummary status={bookingStatus} reservation={reservation} />
