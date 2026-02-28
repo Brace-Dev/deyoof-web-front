@@ -182,7 +182,7 @@ export default function ContactInfo() {
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder={t("index.example_full_name")}
+                      placeholder={t("index.full_name")}
                       className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                       {...field}
                     />
