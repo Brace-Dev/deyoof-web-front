@@ -24,31 +24,39 @@ import { useAuth, useUser } from "@/hooks";
 import { useAuthActions } from "@/lib/auth-store";
 import { RegisterOTPForm } from "./register-otp-form";
 
-const createFormSchema = (t: (key: string) => string) =>
-  z
+const createFormSchema = (t: (key: string) => string) => {
+  // Regex to allow English letters, numbers, and standard punctuation, but block Arabic
+  const englishOnly = /^[a-zA-Z0-9\s.,@!#$%&'*+/=?^_`{|}~-]*$/;
+
+  return z
     .object({
-      image: z.any().optional(), // Or z.instanceof(File).optional()
-      name: z.string().min(1, {
-        message: t("index.error_name_required"),
-      }),
-      first_name: z.string().min(1, {
-        message: t("index.error_first_name_required"),
-      }),
-      last_name: z.string().min(1, {
-        message: t("index.error_last_name_required"),
-      }),
+      image: z.any().optional(),
+      name: z
+        .string()
+        .min(1, { message: t("index.error_name_required") })
+        .regex(englishOnly, { message: t("index.error_english_only") }),
+      first_name: z
+        .string()
+        .min(1, { message: t("index.error_first_name_required") })
+        .regex(englishOnly, { message: t("index.error_english_only") }),
+      last_name: z
+        .string()
+        .min(1, { message: t("index.error_last_name_required") })
+        .regex(englishOnly, { message: t("index.error_english_only") }),
       email: z.string().email({
         message: t("index.error_email_invalid"),
       }),
       phone: z.string().regex(/^\+?[0-9\s-]{10,20}$/, {
         message: t("index.error_phone_invalid"),
       }),
-      address: z.string().min(1, {
-        message: t("index.error_address_required"),
-      }),
-      commercial_register: z.string().min(1, {
-        message: t("index.error_commercial_register_required"),
-      }),
+      address: z
+        .string()
+        .min(1, { message: t("index.error_address_required") })
+        .regex(englishOnly, { message: t("index.error_english_only") }),
+      commercial_register: z
+        .string()
+        .min(1, { message: t("index.error_commercial_register_required") })
+        .regex(englishOnly, { message: t("index.error_english_only") }),
       password: z.string().min(6, {
         message: t("index.error_password_min"),
       }),
@@ -60,6 +68,7 @@ const createFormSchema = (t: (key: string) => string) =>
       message: t("index.error_passwords_mismatch"),
       path: ["confirmPassword"],
     });
+};
 
 type RegisterFormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
@@ -103,9 +112,8 @@ export function RegisterForm() {
   });
 
   async function onSubmit(data: RegisterFormValues) {
-
     const formData = new FormData();
-    if(data.image){
+    if (data.image) {
       formData.append("image", data.image);
     }
     formData.append("name", data.name);
@@ -129,7 +137,7 @@ export function RegisterForm() {
     setIsAuthDialogOpen(true); // Now the dialog will be visible in the Register view
   };
   // Show OTP form after successful registration
-if (showOTP || hasPendingVerification) {
+  if (showOTP || hasPendingVerification) {
     return (
       <RegisterOTPForm
         onBack={() => {

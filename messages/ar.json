@@ -349,6 +349,7 @@
     "insufficient_balance_alert": "رصيدك الحالي غير كاف لإتمام هذا الحجز. يرجى شحن رصيدك أو اختيار غرفة أقل تكلفة.",
     "please_login_to_book":"يرجى تسجيل الدخول لإتمام الحجز",
     "night":"ليلة",
-    "add_another_guest":"إضافة ضيف آخر"
+    "add_another_guest":"إضافة ضيف آخر",
+    "error_english_only": "يرجى استخدام الحروف الإنجليزية فقط"
   }
 }
