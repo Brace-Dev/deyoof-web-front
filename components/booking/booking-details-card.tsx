@@ -1,40 +1,38 @@
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Clock, Moon, Bed, Building2 } from "lucide-react";
+import type { ReservationDetails } from "@/types/reservation";
 
-export default function BookingDetailsCard() {
+interface BookingDetailsCardProps {
+  reservation: ReservationDetails;
+}
+
+export default function BookingDetailsCard({
+  reservation,
+}: BookingDetailsCardProps) {
   const t = useTranslations();
+  const locale = useLocale();
 
-  // Mock data - replace with actual props/data
-  const bookingDetails = {
-    roomType: "غرفة سويريور، سريرين فردانين، إطلالة على المدينة",
-    quantity: 1,
-    guests: {
-      adults: 2,
-    },
-    checkIn: {
-      date: "الاربعاء، 20/02/2022",
-      time: "(03:00 - 15:00)",
-    },
-    checkOut: {
-      date: "الجمعة، 04/02/2022",
-      time: "(11:00)",
-    },
-    duration: {
-      nights: 3,
-    },
-    bookingCode: "FDBUH6",
-    bedType: "سريرين، سرير ملكي واحد",
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString(locale === "ar" ? "ar-IQ" : "en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
   };
+
+  const roomNames = reservation.rooms.map((r) => r.name).join(", ");
 
   return (
     <div className="border border-black/20 space-y-4 shadow m-4 rounded-md">
-      {/* Room Type and Quantity */}
+      {/* Hotel Name */}
       <div className="flex items-center gap-2 bg-blue-700 py-2 px-4 rounded-t-md text-white">
         <div className="bg-rounded-md text-white shrink-0">
           <Building2 className="w-5 h-5" />
         </div>
-        <div>فندق روتانا إربيل</div>
+        <div>{reservation.hotel_name}</div>
       </div>
 
       <div className="px-2 space-y-4 pb-4">
@@ -48,7 +46,7 @@ export default function BookingDetailsCard() {
               {t("index.checkin_arrival")}
             </div>
             <div className="text-sm font-medium text-gray-800">
-              {bookingDetails.checkIn.date} {bookingDetails.checkIn.time}
+              {formatDate(reservation.check_in_date)}
             </div>
           </div>
         </div>
@@ -61,7 +59,7 @@ export default function BookingDetailsCard() {
           <div className="flex-1 space-y-1">
             <div className="text-sm text-gray-500">{t("index.time_leave")}</div>
             <div className="text-sm font-medium text-gray-800">
-              {bookingDetails.checkOut.date} {bookingDetails.checkOut.time}
+              {formatDate(reservation.check_out_date)}
             </div>
           </div>
         </div>
@@ -74,12 +72,12 @@ export default function BookingDetailsCard() {
           <div className="flex-1 space-y-1">
             <div className="text-sm text-gray-500">{t("index.duration")}</div>
             <div className="text-sm font-medium text-gray-800">
-              {bookingDetails.duration.nights} {t("index.night_stay")}
+              {reservation.nights} {t("index.night_stay")}
             </div>
           </div>
         </div>
 
-        {/* Bed Type */}
+        {/* Bed Type / Room Names */}
         <div className="flex items-start gap-2 border-b border-b-black/20 pb-2">
           <div className="flex items-center justify-center shrink-0">
             <Bed className="w-5 h-5 text-gray-500" />
@@ -87,7 +85,7 @@ export default function BookingDetailsCard() {
           <div className="flex-1 space-y-1">
             <div className="text-sm text-gray-500">{t("index.bed_type")}</div>
             <div className="text-sm font-medium text-gray-800">
-              {bookingDetails.bedType}
+              {roomNames}
             </div>
           </div>
         </div>
@@ -97,7 +95,7 @@ export default function BookingDetailsCard() {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-lg font-bold text-gray-900">
-                {bookingDetails.bookingCode}
+                {reservation.id}
               </div>
               <div className="text-sm text-gray-700">
                 {t("index.booking_code")}

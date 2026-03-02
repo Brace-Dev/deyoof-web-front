@@ -31,6 +31,7 @@ interface BookingSummaryContentProps {
   nights: number;
   totalPrice: number;
   items: { title: string; quantity: number; pricePerNight: number }[];
+  reservation?: ReservationDetails;
 }
 
 // Pure presentational component - no data hooks
@@ -42,6 +43,7 @@ function BookingSummaryContent({
   nights,
   totalPrice,
   items,
+  reservation,
 }: BookingSummaryContentProps) {
   const t = useTranslations();
 
@@ -81,8 +83,8 @@ function BookingSummaryContent({
       {/* Rooms List */}
       {/* Check-in/Check-out Info */}
 
-      {status === "confirmed" ? (
-        <BookingDetailsCard />
+      {status === "confirmed" && reservation ? (
+        <BookingDetailsCard reservation={reservation} />
       ) : (
         <>
           <div className="p-4 border-b border-t border-t-black/20 border-b-black/20 space-y-3">
@@ -201,6 +203,7 @@ export default function BookingSummary({
         checkInDate={reservation.check_in_date}
         nights={reservation.nights}
         totalPrice={reservation.amount}
+        reservation={reservation}
         items={reservation.rooms.map((r) => ({
           title: r.name,
           quantity: r.quantity,
