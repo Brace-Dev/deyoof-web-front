@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 // import { Checkbox } from "@/components/ui/checkbox";
-import { Lock, Eye, User, Pen } from "lucide-react";
+import { Lock, Eye, EyeOff, User, Pen } from "lucide-react";
 import AuthDialog from "./auth-dialog";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -378,10 +378,17 @@ export function RegisterForm() {
                       />
                     </FormControl>
                     <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Eye
+                    <button
+                      type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer"
-                    />
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-5 w-5 text-gray-400 cursor-pointer" />
+                      ) : (
+                        <Eye className="h-5 w-5 text-gray-400 cursor-pointer" />
+                      )}
+                    </button>
                   </div>
                   <FormMessage />
                 </FormItem>
@@ -405,12 +412,19 @@ export function RegisterForm() {
                       />
                     </FormControl>
                     <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Eye
+                    <button
+                      type="button"
                       onClick={() =>
                         setShowConfirmPassword(!showConfirmPassword)
                       }
-                      className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer"
-                    />
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="h-5 w-5 text-gray-400 cursor-pointer" />
+                      ) : (
+                        <Eye className="h-5 w-5 text-gray-400 cursor-pointer" />
+                      )}
+                    </button>
                   </div>
                   <FormMessage />
                 </FormItem>

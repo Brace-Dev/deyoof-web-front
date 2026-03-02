@@ -25,6 +25,7 @@ import {
   Phone,
   Lock,
   Eye,
+  EyeOff,
   Camera,
   Loader2,
   Building,
@@ -398,10 +399,17 @@ export default function ProfileForm() {
                     />
                   </FormControl>
                   <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                  <Eye
-                    className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer"
+                  <button
+                    type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                  />
+                    className="absolute end-3 top-1/2 transform -translate-y-1/2"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-5 w-5 text-gray-400 cursor-pointer" />
+                    ) : (
+                      <Eye className="h-5 w-5 text-gray-400 cursor-pointer" />
+                    )}
+                  </button>
                 </div>
                 <FormMessage />
                 <p className="text-xs text-gray-500 mt-1">

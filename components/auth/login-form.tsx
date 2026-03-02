@@ -15,12 +15,13 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
-import { Mail, Lock, Eye } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
 import { AuthFormProps } from "./types/auth-form-types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/hooks";
+import { useState } from "react";
 
 const createFormSchema = (t: (key: string) => string) =>
   z.object({
@@ -42,6 +43,7 @@ const defaultValues: LoginFormValues = {
 export function LoginForm({ setType, onSuccess }: AuthFormProps) {
   const t = useTranslations();
   const { login, isLoading, error, clearError } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues,
@@ -106,14 +108,24 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
               <div className="relative">
                 <FormControl>
                   <Input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder={t("index.enter_password_placeholder")}
                     className="w-full pe-12 ps-12  border-gray-300 rounded-lg h-12"
                     {...field}
                   />
                 </FormControl>
                 <Lock className="absolute start-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <Eye className="absolute end-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 cursor-pointer" />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute end-3 top-1/2 transform -translate-y-1/2"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5 text-gray-400 cursor-pointer" />
+                  ) : (
+                    <Eye className="h-5 w-5 text-gray-400 cursor-pointer" />
+                  )}
+                </button>
               </div>
               <FormMessage className="" />
             </FormItem>
