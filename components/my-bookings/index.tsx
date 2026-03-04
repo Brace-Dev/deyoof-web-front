@@ -1,7 +1,7 @@
 "use client";
 
-// import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { useQueryClient } from "@tanstack/react-query";
 import { DataTable } from "./table";
 import { getColumns } from "./table/columns";
 import { useReservations } from "@/hooks";
@@ -11,8 +11,9 @@ import { useInvoiceDialog } from "@/hooks/use-invoice-dialog";
 export default function MyBookings() {
   const invoiceDialog = useInvoiceDialog();
   const t = useTranslations();
+  const queryClient = useQueryClient();
 
-  const columns = getColumns(t, invoiceDialog.openInvoiceDialog);
+  const columns = getColumns(t, invoiceDialog.openInvoiceDialog, queryClient);
 
   // Use reservations hook
   const { reservations, isLoading, pagination, setPage } = useReservations();

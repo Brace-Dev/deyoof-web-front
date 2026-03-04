@@ -1,16 +1,17 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getReservations } from "@/components/company/api";
 import type { Reservation } from "@/types/company";
 import type { Pagination } from "@/types/global";
+import { queryKeys } from "@/lib/query-keys";
 
 const DEFAULT_LIMIT = 10;
 
 interface UseReservationsReturn {
   reservations: Reservation[];
   isLoading: boolean;
-  error: string | null;
   pagination: Pagination | null;
   page: number;
   setPage: (page: number) => void;
@@ -18,50 +19,34 @@ interface UseReservationsReturn {
 }
 
 export function useReservations(): UseReservationsReturn {
-  const [reservations, setReservations] = useState<Reservation[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [pagination, setPagination] = useState<Pagination | null>(null);
-  const [page, setPageState] = useState(1);
+  const [page, setPage] = useState(1);
 
-  const fetchReservations = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-
-    try {
+  const { data, isLoading, refetch } = useQuery({
+    queryKey: queryKeys.reservations(page),
+    queryFn: async () => {
       const response = await getReservations({
         page,
         limit: DEFAULT_LIMIT,
       });
 
       if (response.success) {
-        setReservations(response.data.reservations);
-        setPagination(response.data.pagination);
-      } else {
-        setError(response.message || "Failed to fetch reservations");
+        return {
+          reservations: response.data.reservations,
+          pagination: response.data.pagination,
+        };
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to fetch reservations");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [page]);
 
-  useEffect(() => {
-    fetchReservations();
-  }, [fetchReservations]);
-
-  const setPage = useCallback((newPage: number) => {
-    setPageState(newPage);
-  }, []);
+      throw new Error(response.message || "Failed to fetch reservations");
+    },
+    placeholderData: (previousData) => previousData,
+  });
 
   return {
-    reservations,
+    reservations: data?.reservations ?? [],
     isLoading,
-    error,
-    pagination,
+    pagination: data?.pagination ?? null,
     page,
     setPage,
-    refetch: fetchReservations,
+    refetch,
   };
 }

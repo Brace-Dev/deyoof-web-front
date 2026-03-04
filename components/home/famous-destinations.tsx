@@ -13,9 +13,16 @@ interface DestinationCardProps {
   imgSrc: string;
   id: number;
   title: string;
+  total_hotels?: number;
 }
 
-function DestinationCard({ imgSrc, id, title }: DestinationCardProps) {
+function DestinationCard({
+  imgSrc,
+  id,
+  title,
+  total_hotels,
+}: DestinationCardProps) {
+  const t = useTranslations();
   return (
     <div className="group relative overflow-hidden rounded-xl shadow-lg bg-white h-full w-full transform transition duration-300 hover:scale-[1.02]">
       {/* Image */}
@@ -36,10 +43,14 @@ function DestinationCard({ imgSrc, id, title }: DestinationCardProps) {
         <div className="p-4 relative z-50 h-full flex flex-col justify-end">
           {/* Title */}
           <div className="flex rtl:flex-row-reverse justify-between gap-4 items-center">
-            <h3 className="text-sm font-bold text-white flex items-center">
-              {title}
-            </h3>
-
+            <div>
+              <h3 className="text-sm font-bold text-white flex items-center">
+                {title}
+              </h3>
+              <p className="text-sm  text-white flex items-center">
+                {total_hotels ? `${total_hotels} ${t("hotels")}` : ""}
+              </p>
+            </div>
             <Button
               variant={"ghost"}
               className="relative h-auto py-1 border px-4! text-white w-auto rounded-full hover:bg-transparent hover:text-white"
@@ -75,6 +86,7 @@ export default function FamousDestinations() {
         id={destination.id}
         imgSrc={destination.image}
         title={destination.name}
+        total_hotels={destination.total_hotels}
       />
     ),
   }));

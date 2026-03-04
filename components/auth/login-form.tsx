@@ -80,7 +80,7 @@ export function LoginForm({ setType, onSuccess }: AuthFormProps) {
           render={({ field }) => (
             <FormItem className="space-y-2">
               <FormLabel className=" font-medium text-gray-700">
-                {t("index.phone_or_email_label")}
+                {t("index.email")}
               </FormLabel>
               <div className="relative">
                 <FormControl>

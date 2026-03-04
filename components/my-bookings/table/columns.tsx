@@ -1,21 +1,19 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import {
-  Eye,
-  FileText,
-  //  FileText
-} from "lucide-react";
-// import { Button } from "@/components/ui/button";
+import { Eye, FileText } from "lucide-react";
 import type { Reservation } from "@/types/company";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/navigation";
-
+import { QueryClient } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/query-keys";
+import { getReservation } from "@/components/booking/api";
 
 // Function that creates columns with translations
 export const getColumns = (
   t: (key: string) => string,
   onDownloadInvoice: (reservation: Reservation) => void,
+  queryClient?: QueryClient,
 ): ColumnDef<Reservation>[] => [
   {
     accessorKey: "hotel_name",
@@ -126,11 +124,19 @@ export const getColumns = (
     ),
     cell: ({ row }) => {
       const reservation = row.original;
+      const prefetchReservation = () => {
+        queryClient?.prefetchQuery({
+          queryKey: queryKeys.reservation(reservation.id.toString()),
+          queryFn: () => getReservation(reservation.id.toString()),
+          staleTime: 5 * 60 * 1000,
+        });
+      };
       return (
         <div className="flex items-center gap-2">
           <Link
             href={`/my-bookings/${reservation.id}`}
             className="p-0 hover:bg-gray-100"
+            onMouseEnter={prefetchReservation}
           >
             <Eye className="h-4 w-4 text-gray-600" />
           </Link>
@@ -139,9 +145,10 @@ export const getColumns = (
             size="sm"
             className="h-8 w-8 p-0 hover:bg-gray-100"
             onClick={(e) => {
-              e.stopPropagation(); // Prevents row click events
-              onDownloadInvoice(reservation); // Triggers the dialog in index.tsx
+              e.stopPropagation();
+              onDownloadInvoice(reservation);
             }}
+            onMouseEnter={prefetchReservation}
             title={t("index.download_invoice")}
           >
             <FileText className="h-4 w-4 text-gray-600" />

@@ -80,8 +80,8 @@ export default function BookDetails({ id }: BookDetailsProps) {
     queryKey: queryKeys.reservation(id),
     queryFn: () => getReservation(id),
     enabled: !!id,
-    // Prevents the UI from flashing blank between navigation
     placeholderData: (previousData) => previousData,
+    staleTime: 5 * 60 * 1000,
   });
 
   const reservation = data?.data?.reservation;

@@ -137,7 +137,8 @@
     "family_name": "اسم العائلة *",
     "phone_num": "رقم الموبايل*",
     "email": "البريد الإلكتروني",
-    "book_for_another_person": "حجز لشخص اخر",
+    "leader_name": "اسم قائد المجموعة",
+    "book_for_another_person": "اضف شخص اخر",
     "booking_summary": "ملخص الحجز",
     "back": "رجوع",
     "error_family_name_required": "الرجاء إدخال اسم العائلة",
@@ -347,9 +348,10 @@
     "guest_full_name": "الاسم الكامل للضيف",
     "example_guest_full_name": "مثال: عمر نعمان",
     "insufficient_balance_alert": "رصيدك الحالي غير كاف لإتمام هذا الحجز. يرجى شحن رصيدك أو اختيار غرفة أقل تكلفة.",
-    "please_login_to_book":"يرجى تسجيل الدخول لإتمام الحجز",
-    "night":"ليلة",
-    "add_another_guest":"إضافة ضيف آخر",
+    "go_to_balance": "الذهاب إلى الرصيد",
+    "please_login_to_book": "يرجى تسجيل الدخول لإتمام الحجز",
+    "night": "ليلة",
+    "add_another_guest": "إضافة ضيف آخر",
     "error_english_only": "يرجى استخدام الحروف الإنجليزية فقط"
   }
 }

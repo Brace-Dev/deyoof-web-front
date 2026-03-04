@@ -5,6 +5,15 @@ import { useTranslations } from "next-intl";
 import { Button } from "../ui/button";
 import { ChevronUp } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogAction,
+} from "../ui/alert-dialog";
 import { useRouter } from "@/navigation";
 import {  useCompanyBalance } from "@/hooks";
 import { toast } from "sonner";
@@ -18,6 +27,7 @@ export default function CartBar() {
     useCart();
   const t = useTranslations("index");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isAlertOpen, setIsAlertOpen] = React.useState(false);
   const { balance, isLoading: balanceLoading } = useCompanyBalance();
 
   if (totalItems === 0 || !hotelId) {
@@ -45,11 +55,7 @@ export default function CartBar() {
 
     // 4. Check if balance is insufficient
     if (balance === null || balance < totalPrice) {
-      alert(
-        t("insufficient_balance_alert") ||
-          "Your balance is insufficient. Please top up your account to continue.",
-      );
-      navigate.push("/my-balance");
+      setIsAlertOpen(true);
       return;
     }
 
@@ -175,6 +181,27 @@ export default function CartBar() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Insufficient Balance Alert */}
+      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("insufficient_balance")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("insufficient_balance_alert") ||
+                "Your balance is insufficient. Please top up your account to continue."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              onClick={() => navigate.push("/my-balance")}
+              className="bg-blue-800 hover:bg-blue-900"
+            >
+              {t("go_to_balance")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Spacer to prevent content from being hidden behind fixed cart */}
       <div className="h-28" />

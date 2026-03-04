@@ -35,24 +35,19 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
   const [isDownloading, setIsDownloading] = useState(false);
 
   const {
-    data: reservation,
+    data,
     isLoading,
     isError,
     isFetching,
   } = useQuery({
-    // Use a fallback string to avoid invalid keys
     queryKey: queryKeys.reservation(reservationId?.toString() || "loading"),
-    queryFn: () =>
-      getReservation(reservationId?.toString() || "").then(
-        (res) => res.data.reservation,
-      ),
-    // Only run if we have an ID AND the dialog is actually open
+    queryFn: () => getReservation(reservationId?.toString() || ""),
     enabled: !!reservationId && open,
-    // This prevents the UI from "flickering" to an error state while loading new data
     placeholderData: (previousData) => previousData,
+    staleTime: 5 * 60 * 1000,
   });
 
-  console.log(reservation, "res");
+  const reservation = data?.data?.reservation;
   const handleDownloadPNG = async () => {
     if (!invoiceRef.current) return;
 
@@ -104,14 +99,6 @@ const InvoiceDialog: React.FC<InvoiceDialogProps> = ({
       setIsDownloading(false);
     }
   };
-
-  if (isLoading) {
-    return (
-      <div>
-        <p className="text-center py-4">جاري تحميل الفاتورة...</p>
-      </div>
-    );
-  }
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>

@@ -75,7 +75,7 @@ export default function ContactInfo() {
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(createFormSchema(t)),
     defaultValues: {
-      fullName: user?.name || "",
+      fullName: "",
       phoneNumber: user?.phone || "",
       email: user?.email || "",
       bookForAnotherPerson: false,
@@ -89,21 +89,21 @@ export default function ContactInfo() {
     name: "customers",
   });
 
- const isBookingForAnother = form.watch("bookForAnotherPerson");
+  const isBookingForAnother = form.watch("bookForAnotherPerson");
 
- useEffect(() => {
-  if (user) {
-    const currentFormValues = form.getValues();
-    form.reset({
-      ...currentFormValues, // Keep current toggle and customer data
-      fullName: user.name || currentFormValues.fullName,
-      phoneNumber: user.phone || currentFormValues.phoneNumber,
-      email: user.email || currentFormValues.email,
-    });
-  }
-  // Remove form from dependencies to prevent re-run loops
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-}, [user]);
+  useEffect(() => {
+    if (user) {
+      const currentFormValues = form.getValues();
+      form.reset({
+        ...currentFormValues, // Keep current toggle and customer data
+        fullName: user.name || currentFormValues.fullName,
+        phoneNumber: user.phone || currentFormValues.phoneNumber,
+        email: user.email || currentFormValues.email,
+      });
+    }
+    // Remove form from dependencies to prevent re-run loops
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   async function onSubmit(data: ContactFormValues) {
     if (items.length === 0 || !hotelId) {
@@ -141,27 +141,27 @@ export default function ContactInfo() {
     }
   }
 
- const toggleAnotherPerson = () => {
-  // Get current state directly from form
-  const currentValue = form.getValues("bookForAnotherPerson");
-  const newValue = !currentValue;
+  const toggleAnotherPerson = () => {
+    // Get current state directly from form
+    const currentValue = form.getValues("bookForAnotherPerson");
+    const newValue = !currentValue;
 
-  // Set the value without triggering a "watched" re-render loop
-  form.setValue("bookForAnotherPerson", newValue, {
-    shouldValidate: true,
-    shouldDirty: true
-  });
+    // Set the value without triggering a "watched" re-render loop
+    form.setValue("bookForAnotherPerson", newValue, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
 
-  if (newValue) {
-    // Only append if list is empty to prevent infinite additions
-    if (fields.length === 0) {
-      append({ name: "" });
+    if (newValue) {
+      // Only append if list is empty to prevent infinite additions
+      if (fields.length === 0) {
+        append({ name: "" });
+      }
+    } else {
+      // Clear fields when turning off
+      form.setValue("customers", []);
     }
-  } else {
-    // Clear fields when turning off
-    form.setValue("customers", []);
-  }
-};
+  };
 
   return (
     <div className="md:col-span-2 rounded-md shadow bg-white">
@@ -178,11 +178,11 @@ export default function ContactInfo() {
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="text-sm font-medium text-gray-700">
-                    {t("index.full_name")}
+                    {t("index.leader_name")}
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder={t("index.full_name")}
+                      placeholder={t("index.leader_name")}
                       className="w-full ps-4 border-gray-300 rounded-lg h-auto py-2"
                       {...field}
                     />
