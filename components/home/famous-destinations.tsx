@@ -28,7 +28,7 @@ function DestinationCard({
       {/* Image */}
       <Link
         href={`/search?destination_id=${id.toString()}`}
-        className="block relative w-full aspect-4/3 min-h-80 max-h-80 overflow-hidden"
+        className="block aspect-2/3 relative w-full min-h-80 max-h-80 overflow-hidden"
       >
         <Image
           src={imgSrc}
@@ -40,7 +40,7 @@ function DestinationCard({
           className="absolute top-0 object-cover transition-transform duration-500 group-hover:scale-110"
         />
         {/* Content Overlay */}
-        <div className="p-4 relative z-50 h-full flex flex-col justify-end">
+        <div className="p-4 relative z-50 h-full flex flex-col justify-end items-end">
           {/* Title */}
           <div className="flex rtl:flex-row-reverse justify-between gap-4 items-center">
             <div>
@@ -98,14 +98,14 @@ export default function FamousDestinations() {
 
   return (
     <div className="md:py-10 sm:py-6 py-4">
-      <h2 className="text-3xl font-bold text-gray-600 text-center">
+      <h2 className="md:text-3xl text-xl font-bold text-gray-600 text-center">
         {t("index.famous_destination")}
       </h2>
       <div className="overflow-x-hidden py-8">
         <CustomizedCarousel
           isFade={false}
           items={isLoading ? skeletonItems : carouselItems}
-          itemBasisClass="sm:basis-1/3 md:basis-1/5 lg:basis-1/6"
+          itemBasisClass="basis-[85%] sm:basis-1/3 md:basis-1/5 lg:basis-1/6"
           className="max-w-none rtl:flex-row-reverse"
         />
       </div>

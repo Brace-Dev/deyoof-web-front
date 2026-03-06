@@ -53,7 +53,7 @@ const useFadeEffect = () => {
 
 export function CustomizedCarousel({
   items,
-  itemBasisClass = "basis-full sm:basis-1/2 lg:basis-1/5",
+  itemBasisClass = "basis-[85%] sm:basis-1/2 lg:basis-1/5",
   className,
 }: CustomizedCarouselProps) {
   return (
@@ -75,13 +75,11 @@ const FadeEffectWrapper: React.FC<
       <CarouselContent className="sm:me-10 me-4 rtl:flex-row-reverse">
         {items.map((item) => (
           <CarouselItem key={item.id} className={cn(itemBasisClass)}>
-            <div className="p-1">
-              {item.content}
-              {/* <Card>
-                <CardContent className="flex aspect-square items-center justify-center ">
-                </CardContent>
-              </Card> */}
-            </div>
+            {/* <Card>
+              <CardContent className="flex aspect-square items-center justify-center "> */}
+                {item.content}
+              {/* </CardContent>
+            </Card> */}
           </CarouselItem>
         ))}
       </CarouselContent>

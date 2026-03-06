@@ -65,7 +65,7 @@ const OfferCard: React.FC<OfferCardProps & { perNightText: string }> = ({
   >
     {/* Image Container */}
     <div className="relative overflow-hidden">
-      <div className="relative w-full aspect-4/3 overflow-hidden">
+      <div className="relative w-full md:aspect-4/3 aspect-square h-36 sm:h-auto overflow-hidden">
         {/* <Heart className="absolute top-4 start-4 z-50 text-white fill-black/20" /> */}
         {imgSrc ? (
           <Image
@@ -199,7 +199,7 @@ export default function ExclusiveOffers() {
         {isLoading ? (
           <CustomizedCarousel
             items={skeletonItems}
-            itemBasisClass="basis-full sm:basis-1/2 md:basis-1/4 lg:basis-1/5 ps-4"
+            itemBasisClass="sm:basis-1/2 md:basis-1/4 lg:basis-1/5 ps-4"
             className="max-w-none rtl:flex-row-reverse"
           />
         ) : error ? (
@@ -213,7 +213,7 @@ export default function ExclusiveOffers() {
         ) : (
           <CustomizedCarousel
             items={carouselItems}
-            itemBasisClass="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/5 ps-4"
+            itemBasisClass="sm:basis-1/2 md:basis-1/3 lg:basis-1/5 ps-4"
             className="max-w-none rtl:flex-row-reverse"
           />
         )}

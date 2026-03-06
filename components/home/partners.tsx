@@ -42,7 +42,7 @@ export default function Partners({ items }: { items: MarketingContent[] }) {
     <div className="md:py-10 sm:py-6 py-4">
       {/* Title Section */}
       <div className="text-center space-y-4 container mx-auto sm:px-0 px-4">
-        <h2 className="text-3xl font-bold text-gray-800">
+        <h2 className="md:text-3xl text-xl font-bold text-gray-800">
           {t("index.our_partners_title")}
         </h2>
         <p className="text-lg text-gray-500 font-medium">

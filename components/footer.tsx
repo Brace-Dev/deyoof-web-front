@@ -37,7 +37,7 @@ export default function Footer() {
               className="w-28"
               loading="eager"
             />
-            <div className="max-w-md">
+            <div className="max-w-md c">
               <div
                 className="prose-content"
                 style={{ color: "white" }}
@@ -55,7 +55,7 @@ export default function Footer() {
                   <DialogTrigger asChild>
                     <Button
                       variant="ghost"
-                      className="hover:bg-transparent text-white! hover:text-white p-0 h-auto w-auto"
+                      className="hover:bg-transparent text-white/70! hover:text-white! p-0 h-auto w-auto"
                     >
                       {t("contact.title")}
                     </Button>
@@ -92,10 +92,12 @@ export default function Footer() {
                 </Dialog>{" "}
               </li>
               <li>
-                <Link href="/privacy-policy">{t("index.privacy_policy")}</Link>
+                <Link className="text-white/70" href="/privacy-policy">
+                  {t("index.privacy_policy")}
+                </Link>
               </li>
               <li>
-                <Link href="/terms-and-conditions">
+                <Link className="text-white/70" href="/terms-and-conditions">
                   {t("index.terms_conditions")}
                 </Link>
               </li>
@@ -105,18 +107,28 @@ export default function Footer() {
             <h2 className="text-xl font-bold">{t("index.quick_links")}</h2>
             <ul>
               <li>
-                <Link href="/">{t("index.home")}</Link>
+                <Link className="text-white/70" href="/">
+                  {t("index.home")}
+                </Link>
               </li>
               <li>
-                <Link href="/search?hotel_type=hotel">{t("index.hotels")}</Link>
+                <Link className="text-white/70" href="/search?hotel_type=hotel">
+                  {t("index.hotels")}
+                </Link>
               </li>
               <li>
-                <Link href="/search?hotel_type=resort">
+                <Link
+                  className="text-white/70"
+                  href="/search?hotel_type=resort"
+                >
                   {t("index.resorts")}
                 </Link>
               </li>
               <li>
-                <Link href="/search?hotel_type=hostel">
+                <Link
+                  className="text-white/70"
+                  href="/search?hotel_type=hostel"
+                >
                   {t("index.hostels")}
                 </Link>
               </li>
@@ -215,7 +227,7 @@ export default function Footer() {
                   href={socialLinks.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white/80 transition-colors"
+                  className="hover:text-white/70 transition-colors"
                 >
                   <FaTiktok className="w-5 h-5" />
                 </a>

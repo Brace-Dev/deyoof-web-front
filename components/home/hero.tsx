@@ -403,7 +403,7 @@ const handleSearch = () => {
           <Button
             onClick={handleSearch}
             disabled={!searchTerm.trim()}
-            className="px-10 sm:min-w-32 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] rtl:translate-x-[50%] translate-x-[-50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:from-gray-900 disabled:to-gray-600 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
+            className="px-10 sm:min-w-32 cursor-pointer min-w-24 flex gap-2 items-center rounded-full absolute -bottom-4 start-[50%] rtl:translate-x-[50%] translate-x-[-50%] w-fit bg-linear-to-r from-blue-800 text-white hover:from-blue-900 disabled:opacity-75 disabled:cursor-not-allowed transition-colors sm:py-3 py-1 h-auto"
           >
             <Search className="size-5" />
             <span>{t("index.search")}</span>

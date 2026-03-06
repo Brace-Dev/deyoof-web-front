@@ -41,7 +41,7 @@ export default async function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className={`${cairo.variable} antialiased`}>
+      <body className={`${cairo.variable} font-sans antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <QueryProvider>
             <main className="min-h-screen flex flex-col bg-background">
