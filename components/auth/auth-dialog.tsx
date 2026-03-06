@@ -20,6 +20,7 @@ import {
   AlertDialog,
   AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { PasswordResetProvider } from "./password-reset-context";
 
@@ -82,6 +83,7 @@ export default function AuthDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogTitle className="hidden">auth</AlertDialogTitle>
       <AlertDialogContent className="sm:max-w-7xl p-0 bg-[#F3F3F3] overflow-y-scroll max-h-[calc(100vh-2rem)] scrollbar-hide">
         <div className="relative flex flex-col md:flex-row-reverse rtl:md:flex-row-reverse gap-6 min-h-128 sm:px-14 py-10 px-4">
           <div className="absolute top-2 end-2">

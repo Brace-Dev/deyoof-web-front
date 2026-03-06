@@ -96,7 +96,7 @@ export default function ContactInfo() {
       const currentFormValues = form.getValues();
       form.reset({
         ...currentFormValues, // Keep current toggle and customer data
-        fullName: user.name || currentFormValues.fullName,
+        fullName: "",
         phoneNumber: user.phone || currentFormValues.phoneNumber,
         email: user.email || currentFormValues.email,
       });

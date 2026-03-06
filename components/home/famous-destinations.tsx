@@ -48,7 +48,7 @@ function DestinationCard({
                 {title}
               </h3>
               <p className="text-sm  text-white flex items-center">
-                {total_hotels ? `${total_hotels} ${t("hotels")}` : ""}
+                {total_hotels ? `${total_hotels} ${t("index.hotels")}` : ""}
               </p>
             </div>
             <Button
