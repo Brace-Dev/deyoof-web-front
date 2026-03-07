@@ -208,7 +208,7 @@ export function DataTable<TData, TValue>({
             disabled={!canPreviousPage || isLoading}
             className="h-8 w-8 p-0"
           >
-            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+            <ChevronLeft className="h-4 w-4 rotate-180 rtl:rotate-0" />
           </Button>
 
           {/* Page numbers */}

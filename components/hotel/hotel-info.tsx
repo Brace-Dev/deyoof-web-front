@@ -256,7 +256,7 @@ export default function HotelInfo({ hotel, rooms, hotelInfo }: HotelInfoProps) {
             className="text-blue-600 hover:text-blue-700 p-0 h-auto font-semibold text-sm flex items-center gap-1"
           >
             {t("view_details")}
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4 rotate-180 rtl:rotate-0" />
           </Button>
         </div>
       )}

@@ -71,14 +71,14 @@ const FadeEffectWrapper: React.FC<
 
   return (
     // 💡 FIX: Using a <div> instead of <React.Fragment> to ensure a single root DOM node for the content.
-    <div className="relative sm:ps-10 ps-4 pe-4">
-      <CarouselContent className="sm:me-10 me-4 rtl:flex-row-reverse">
+    <div className="relative sm:ps-10  ">
+      <CarouselContent className="sm:me-10 rtl:flex-row-reverse">
         {items.map((item) => (
           <CarouselItem key={item.id} className={cn(itemBasisClass)}>
             {/* <Card>
               <CardContent className="flex aspect-square items-center justify-center "> */}
-                {item.content}
-              {/* </CardContent>
+            {item.content}
+            {/* </CardContent>
             </Card> */}
           </CarouselItem>
         ))}

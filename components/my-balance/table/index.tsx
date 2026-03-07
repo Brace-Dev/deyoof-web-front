@@ -74,7 +74,9 @@ export function DataTable<TData, TValue>({
         }),
   });
 
-  const totalPages = isServerPaginated ? serverPagination.pages : table.getPageCount();
+  const totalPages = isServerPaginated
+    ? serverPagination.pages
+    : table.getPageCount();
   const currentPage = isServerPaginated
     ? serverPagination.page
     : table.getState().pagination.pageIndex + 1;
@@ -108,8 +110,12 @@ export function DataTable<TData, TValue>({
     }
   };
 
-  const canPreviousPage = isServerPaginated ? currentPage > 1 : table.getCanPreviousPage();
-  const canNextPage = isServerPaginated ? currentPage < totalPages : table.getCanNextPage();
+  const canPreviousPage = isServerPaginated
+    ? currentPage > 1
+    : table.getCanPreviousPage();
+  const canNextPage = isServerPaginated
+    ? currentPage < totalPages
+    : table.getCanNextPage();
 
   return (
     <div className="space-y-4 bg-white rounded-lg shadow-sm border border-black/20 overflow-x-auto">
@@ -134,7 +140,7 @@ export function DataTable<TData, TValue>({
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                     </TableHead>
                   );
@@ -154,7 +160,7 @@ export function DataTable<TData, TValue>({
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -208,7 +214,7 @@ export function DataTable<TData, TValue>({
             disabled={!canPreviousPage || isLoading}
             className="h-8 w-8 p-0"
           >
-            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+            <ChevronLeft className="h-4 w-4  rotate-180 rtl:rotate-0" />
           </Button>
 
           {/* Page numbers */}

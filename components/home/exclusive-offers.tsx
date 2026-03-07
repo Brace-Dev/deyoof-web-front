@@ -195,11 +195,11 @@ export default function ExclusiveOffers() {
           </div>
         ))}
       </div>
-      <div className="overflow-x-hidden py-8">
+      <div className="overflow-x-hidden py-8 px-4">
         {isLoading ? (
           <CustomizedCarousel
             items={skeletonItems}
-            itemBasisClass="sm:basis-1/2 md:basis-1/4 lg:basis-1/5 ps-4"
+            itemBasisClass="basis-1/2 md:basis-1/4 lg:basis-1/5 ps-4"
             className="max-w-none rtl:flex-row-reverse"
           />
         ) : error ? (
@@ -213,7 +213,7 @@ export default function ExclusiveOffers() {
         ) : (
           <CustomizedCarousel
             items={carouselItems}
-            itemBasisClass="sm:basis-1/2 md:basis-1/3 lg:basis-1/5 ps-4"
+            itemBasisClass="basis-1/2 md:basis-1/3 lg:basis-1/5 ps-4"
             className="max-w-none rtl:flex-row-reverse"
           />
         )}

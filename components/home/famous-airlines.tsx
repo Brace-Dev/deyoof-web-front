@@ -55,7 +55,7 @@ export default function FamousAirlines({
       </div>
 
       {/* Carousel Section */}
-      <div className="bg-muted my-8 py-6">
+      <div className="bg-muted sm:my-8 sm:py-6">
         <CustomizedCarousel
           items={carouselItems}
           itemBasisClass="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"

@@ -141,7 +141,7 @@ export default function SearchResults() {
                   className="flex items-center gap-1"
                 >
                   {t("index.next")}
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4 rotate-180 rtl:rotate-0" />
                 </Button>
               </div>
             </div>

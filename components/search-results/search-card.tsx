@@ -295,7 +295,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
                     </span>
                     <button
                       onClick={clearHistory}
-                      className="text-xs font-medium text-blue-500 hover:text-blue-700"
+                      className="text-xs  font-medium text-blue-500 hover:text-blue-700"
                     >
                       {t("index.clear")}
                     </button>
@@ -403,7 +403,10 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
           <Search className="w-5 h-5" />
           <span>{t("index.search")}</span>
         </Button>
-        <Link href="/search">
+        <Link
+          href="/search"
+          className=" sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto"
+        >
           <Button
             onClick={handleSearch}
             className="px-6 sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto flex gap-2 items-center 
