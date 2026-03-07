@@ -93,8 +93,8 @@ export default function HotelFilterSidebar({
 
   // Initialize state from URL params (initialFilters)
   const [priceRange, setPriceRange] = useState<[number, number]>(() => [
-    initialFilters?.min_price ?? 15581,
-    initialFilters?.max_price ?? 70000,
+    initialFilters?.min_price ?? 2000000,
+    initialFilters?.max_price ?? 7000000,
   ]);
   const [selectedStars, setSelectedStars] = useState<number[]>(() =>
     initialFilters?.rating
@@ -131,8 +131,8 @@ export default function HotelFilterSidebar({
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPriceRange([
-      initialFilters?.min_price ?? 15581,
-      initialFilters?.max_price ?? 70000,
+      initialFilters?.min_price ?? 2000000,
+      initialFilters?.max_price ?? 7000000,
     ]);
     setSelectedStars(
       initialFilters?.rating
@@ -284,7 +284,7 @@ export default function HotelFilterSidebar({
   );
 
   const handleClear = useCallback(() => {
-    setPriceRange([15581, 70000]);
+    setPriceRange([2000000 , 7000000]);
     setSelectedStars([]);
     setFreeCancellation(false);
     setFamilyAllowed(false);

@@ -1,38 +1,43 @@
 import React, { useCallback, useEffect, useRef } from "react";
 import { PriceSliderProps } from "./types/types";
+import { useLocale } from "next-intl";
 
 export default function PriceSlider({
   priceRange,
   setPriceRange,
 }: PriceSliderProps) {
   const rangeMin = 10000;
-  const rangeMax = 100000;
+  const rangeMax = 10000000;
   const totalRange = rangeMax - rangeMin;
   const [minPrice, maxPrice] = priceRange;
 
   const sliderRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef<"min" | "max" | null>(null);
 
+  const locale = useLocale();
+  const isRTL = locale === "ar";
+
   const minPercent = ((minPrice - rangeMin) / totalRange) * 100;
   const maxPercent = ((maxPrice - rangeMin) / totalRange) * 100;
-
-  const progressRight = minPercent;
-  const progressLeft = 100 - maxPercent;
 
   const getPriceFromClientX = useCallback(
     (clientX: number): number => {
       if (!sliderRef.current) return rangeMin;
 
       const rect = sliderRef.current.getBoundingClientRect();
-      const rtlDistance = rect.right - clientX;
-      const clampedDistance = Math.max(0, Math.min(rect.width, rtlDistance));
-      const percentFromRight = clampedDistance / rect.width;
-      const rawPrice = rangeMin + percentFromRight * totalRange;
-      const roundedPrice = Math.round(rawPrice / 100) * 100;
+      let percent = (clientX - rect.left) / rect.width;
 
-      return roundedPrice;
+      // If RTL, the start (0%) is at the right side.
+      // We flip the percentage calculation:
+      if (isRTL) {
+        percent = 1 - percent;
+      }
+
+      const clampedPercent = Math.max(0, Math.min(1, percent));
+      const rawPrice = rangeMin + clampedPercent * totalRange;
+      return Math.round(rawPrice / 100) * 100;
     },
-    [rangeMin, totalRange]
+    [rangeMin, totalRange, isRTL],
   );
 
   const handleDrag = useCallback(
@@ -40,18 +45,29 @@ export default function PriceSlider({
       if (!draggingRef.current) return;
 
       const clientX =
-        "touches" in event ? event.touches[0].clientX : event.clientX;
+        "touches" in event
+          ? event.touches[0].clientX
+          : (event as MouseEvent).clientX;
       const newPrice = getPriceFromClientX(clientX);
 
       if (draggingRef.current === "min") {
-        const newMin = Math.max(rangeMin, Math.min(newPrice, maxPrice));
-        setPriceRange([newMin, maxPrice]);
+        // Ensure min doesn't cross max
+        const newMin = Math.min(newPrice, maxPrice - 100);
+        setPriceRange([Math.max(rangeMin, newMin), maxPrice]);
       } else if (draggingRef.current === "max") {
-        const newMax = Math.max(minPrice, Math.min(newPrice, rangeMax));
-        setPriceRange([minPrice, newMax]);
+        // Ensure max doesn't cross min
+        const newMax = Math.max(newPrice, minPrice + 100);
+        setPriceRange([minPrice, Math.min(rangeMax, newMax)]);
       }
     },
-    [maxPrice, minPrice, rangeMin, rangeMax, setPriceRange, getPriceFromClientX]
+    [
+      maxPrice,
+      minPrice,
+      rangeMin,
+      rangeMax,
+      setPriceRange,
+      getPriceFromClientX,
+    ],
   );
 
   const handleDragEnd = useCallback(() => {
@@ -59,71 +75,67 @@ export default function PriceSlider({
   }, []);
 
   useEffect(() => {
-    document.addEventListener("mousemove", handleDrag);
-    document.addEventListener("mouseup", handleDragEnd);
-    document.addEventListener("touchmove", handleDrag);
-    document.addEventListener("touchend", handleDragEnd);
-
+    window.addEventListener("mousemove", handleDrag);
+    window.addEventListener("mouseup", handleDragEnd);
+    window.addEventListener("touchmove", handleDrag);
+    window.addEventListener("touchend", handleDragEnd);
     return () => {
-      document.removeEventListener("mousemove", handleDrag);
-      document.removeEventListener("mouseup", handleDragEnd);
-      document.removeEventListener("touchmove", handleDrag);
-      document.removeEventListener("touchend", handleDragEnd);
+      window.removeEventListener("mousemove", handleDrag);
+      window.removeEventListener("mouseup", handleDragEnd);
+      window.removeEventListener("touchmove", handleDrag);
+      window.removeEventListener("touchend", handleDragEnd);
     };
   }, [handleDrag, handleDragEnd]);
 
-  const handleDragStart = (
-    thumb: "min" | "max",
-    event: React.MouseEvent | React.TouchEvent
-  ) => {
-    event.preventDefault();
+  const handleDragStart = (thumb: "min" | "max") => {
+    // Prevent text selection while dragging
     draggingRef.current = thumb;
   };
 
-  const minThumbProps = {
-    onMouseDown: (e: React.MouseEvent) => handleDragStart("min", e),
-    onTouchStart: (e: React.TouchEvent) => handleDragStart("min", e),
-  };
-
-  const maxThumbProps = {
-    onMouseDown: (e: React.MouseEvent) => handleDragStart("max", e),
-    onTouchStart: (e: React.TouchEvent) => handleDragStart("max", e),
-  };
-
-  const currency = "د.ع";
+  const currency = isRTL ? "د.ع" : "IQD";
 
   return (
-    <div className="space-y-6 px-4">
-      <div ref={sliderRef} className="relative h-2 w-full mt-4">
+    <div className="space-y-6 px-4" dir={isRTL ? "rtl" : "ltr"}>
+      <div ref={sliderRef} className="relative h-2 w-full mt-8 touch-none">
+        {/* Track Background */}
         <div className="absolute h-2 w-full rounded-full bg-gray-200" />
 
+        {/* Active Range Highlight */}
         <div
           className="absolute h-2 rounded-full bg-primary"
           style={{
-            right: `${progressRight}%`,
-            left: `${progressLeft}%`,
+            [isRTL ? "right" : "left"]: `${minPercent}%`,
+            [isRTL ? "left" : "right"]: `${100 - maxPercent}%`,
           }}
         />
 
+        {/* Min Thumb */}
         <div
-          className="absolute top-1/2 -translate-y-1/2 h-5 w-5 rounded-full border-2 border-blue-700 bg-blue-700 shadow-md cursor-grab active:cursor-grabbing"
-          style={{ right: `calc(${progressRight}% - 10px)` }}
-          title={`Minimum Price: ${minPrice}`}
-          {...minThumbProps}
+          className="absolute top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-blue-700 shadow-lg cursor-pointer z-10"
+          style={{
+            [isRTL ? "right" : "left"]: `calc(${minPercent}% - 12px)`,
+          }}
+          onMouseDown={() => handleDragStart("min")}
+          onTouchStart={() => handleDragStart("min")}
         />
 
+        {/* Max Thumb */}
         <div
-          className="absolute top-1/2 -translate-y-1/2 h-5 w-5 rounded-full border-2 border-blue-700 bg-blue-700 shadow-md cursor-grab active:cursor-grabbing"
-          style={{ left: `calc(${progressLeft}% - 10px)` }}
-          title={`Maximum Price: ${maxPrice}`}
-          {...maxThumbProps}
+          className="absolute top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-blue-700 shadow-lg cursor-pointer z-10"
+          style={{
+            [isRTL ? "right" : "left"]: `calc(${maxPercent}% - 12px)`,
+          }}
+          onMouseDown={() => handleDragStart("max")}
+          onTouchStart={() => handleDragStart("max")}
         />
       </div>
-      <div className="flex justify-between text-sm font-mono text-gray-700 dark:text-gray-300">
-        <span className="text-sm font-semibold text-gray-700">
+
+      {/* Labels */}
+      <div className="flex justify-between text-sm font-semibold text-gray-700">
+        <span>
           {minPrice.toLocaleString()} {currency}
         </span>
-        <span className="text-sm font-semibold text-gray-700">
+        <span>
           {maxPrice.toLocaleString()} {currency}
         </span>
       </div>

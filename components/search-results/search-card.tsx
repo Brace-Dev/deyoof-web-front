@@ -200,37 +200,43 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
 
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
-    if (!searchValue) return;
+    let destinationId =
+      selectedDestination?.id || initialFilters.destination_id;
 
-    // 1. Find the best match:
-    // Either the current selection OR the first item from our filtered list
-    const matchedDestination =
-      selectedDestination &&
-      selectedDestination.name.toLowerCase() === searchValue.toLowerCase()
-        ? selectedDestination
-        : filteredDestinations[0]; // Logic: Choose the first one from the visible list
+    // 1. Only try to match a destination if the user actually typed something
+    if (searchValue) {
+      const matchedDestination =
+        selectedDestination &&
+        selectedDestination.name.toLowerCase() === searchValue.toLowerCase()
+          ? selectedDestination
+          : filteredDestinations[0];
 
-    // 2. If no match exists at all in the list, block the update
-    if (!matchedDestination) {
-      alert(`${t("index.no_search_results")} ${searchValue}`);
-      return;
+      if (matchedDestination) {
+        setSearchTerm(matchedDestination.name);
+        setSelectedDestination(matchedDestination);
+        saveToHistory(matchedDestination.name, matchedDestination);
+        destinationId = matchedDestination.id;
+      }
+      // Note: We don't "return" or alert anymore if no match is found,
+      // allowing the search to proceed with just dates/filters.
+    } else {
+      // If search box is empty, clear the destination selection
+      destinationId = undefined;
+      setSelectedDestination(null);
     }
 
-    // 3. Valid search logic: sync the UI to the picked destination
-    setSearchTerm(matchedDestination.name);
-    setSelectedDestination(matchedDestination);
-    saveToHistory(matchedDestination.name, matchedDestination);
-
+    // 2. Construct filters preserving existing values (like prices)
     const newFilters: Partial<HotelsFilterState> = {
       ...initialFilters,
-      destination_id: matchedDestination.id,
-      search: undefined, // Clear raw text search
-      city: undefined,
+      destination_id: destinationId,
+      // If there's no destination but there is text, you might want to pass it as 'search'
+      // otherwise, keep it undefined to rely on other filters
+      search: !destinationId && searchValue ? searchValue : undefined,
       date_from: dateFrom ? formatYMD(dateFrom) : undefined,
       date_to: dateTo ? formatYMD(dateTo) : undefined,
     };
 
-    // 4. Update filters only now
+    // 3. Trigger the update
     updateUrl(newFilters as HotelsFilterState);
     onFiltersChange?.(newFilters);
     setShowSuggestions(false);
