@@ -96,6 +96,10 @@ export const getColumns = (
             label: t("index.status_pending"),
             className: "bg-blue-100 text-blue-800",
           },
+          draft: {
+            label: t("index.status_pending"),
+            className: "bg-blue-100 text-blue-800",
+          },
           confirmed: {
             label: t("index.status_accepted"),
             className: "bg-green-100 text-green-800",
@@ -124,6 +128,7 @@ export const getColumns = (
     ),
     cell: ({ row }) => {
       const reservation = row.original;
+      const state = row.original.state;
       const prefetchReservation = () => {
         queryClient?.prefetchQuery({
           queryKey: queryKeys.reservation(reservation.id.toString()),
@@ -140,19 +145,21 @@ export const getColumns = (
           >
             <Eye className="h-4 w-4 text-gray-600" />
           </Link>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 w-8 p-0 hover:bg-gray-100"
-            onClick={(e) => {
-              e.stopPropagation();
-              onDownloadInvoice(reservation);
-            }}
-            onMouseEnter={prefetchReservation}
-            title={t("index.download_invoice")}
-          >
-            <FileText className="h-4 w-4 text-gray-600" />
-          </Button>
+          {state.toLowerCase() !== "draft" && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 w-8 p-0 hover:bg-gray-100"
+              onClick={(e) => {
+                e.stopPropagation();
+                onDownloadInvoice(reservation);
+              }}
+              onMouseEnter={prefetchReservation}
+              title={t("index.download_invoice")}
+            >
+              <FileText className="h-4 w-4 text-gray-600" />
+            </Button>
+          )}
         </div>
       );
     },

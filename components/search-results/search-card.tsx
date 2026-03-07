@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Search, X, MapPin, Loader2 } from "lucide-react";
+import { Search, X, MapPin, Loader2, Trash2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
@@ -13,6 +13,7 @@ import type {
   HotelsFilterState,
   SearchHistoryItem,
 } from "@/types/hotel";
+import { Link } from "@/navigation";
 
 interface SearchCardProps {
   onFiltersChange?: (filters: Partial<HotelsFilterState>) => void;
@@ -246,7 +247,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
 
   return (
     <div className="bg-white shadow-md rounded-xl p-4">
-      <div className="flex flex-wrap justify-center sm:justify-normal lg:flex-nowrap sm:gap-6 gap-4 items-center h-full">
+      <div className="flex flex-wrap justify-center sm:justify-normal lg:flex-nowrap sm:gap-4 gap-4 items-center h-full">
         <div
           ref={searchRef}
           className="relative border border-black/20 rounded-lg p-2 w-full h-fit"
@@ -396,6 +397,17 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
           <Search className="w-5 h-5" />
           <span>{t("index.search")}</span>
         </Button>
+        <Link href="/search">
+          <Button
+            onClick={handleSearch}
+            className="px-6 sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto flex gap-2 items-center 
+            rounded-full bg-red-600 hover:bg-red-500
+            transition-colors sm:py-3 py-1 h-auto"
+          >
+            <Trash2 className="w-5 h-5" />
+            <span>{t("index.clear")}</span>
+          </Button>
+        </Link>
       </div>
     </div>
   );
