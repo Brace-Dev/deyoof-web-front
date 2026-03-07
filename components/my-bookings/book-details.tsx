@@ -114,18 +114,16 @@ export default function BookDetails({ id }: BookDetailsProps) {
           <h2 className="text-xl font-bold">{t("index.booking_details")}</h2>
           <div
             className={`p-2 rounded text-xs font-medium
-            ${
-              reservation.state === "cancelled"
-                ? "text-red-500 bg-red-200"
-                : reservation.state === "draft"
-                  ? "text-blue-500 bg-blue-200"
+              ${
+                reservation.state === "cancelled"
+                  ? "text-red-500 bg-red-200"
                   : reservation.state === "confirmed"
                     ? "text-green-500 bg-green-200"
                     : "text-blue-500 bg-blue-200"
-            }
-            `}
+              }`}
           >
-            {reservation.state}
+            {/* This will look up the Arabic value based on the state string */}
+            {t(`index.${reservation.state}`)}
           </div>
         </div>
       </div>

@@ -352,6 +352,9 @@
     "please_login_to_book": "يرجى تسجيل الدخول لإتمام الحجز",
     "night": "ليلة",
     "add_another_guest": "إضافة ضيف آخر",
-    "error_english_only": "يرجى استخدام الحروف الإنجليزية فقط"
+    "error_english_only": "يرجى استخدام الحروف الإنجليزية فقط",
+    "confirmed": "مؤكد",
+    "cancelled": "ملغى",
+    "pending": "قيد الانتظار"
   }
 }

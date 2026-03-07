@@ -352,6 +352,9 @@
     "please_login_to_book": "Please log in to complete the booking",
     "night": "night",
     "add_another_guest": "Add another guest",
-    "error_english_only": "Please use English characters only"
+    "error_english_only": "Please use English characters only",
+    "confirmed": "confirmed",
+    "cancelled": "cancelled",
+    "pending": "pending"
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+import { Cairo, Poppins } from "next/font/google";
 import "../globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -11,8 +11,15 @@ import { Toaster } from "sonner";
 import { QueryProvider } from "@/lib/query-provider";
 
 const cairo = Cairo({
-  variable: "--font-cairo-sans",
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,8 +48,10 @@ export default async function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className={`${cairo.variable} font-sans antialiased`}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+      <body
+        className={`${cairo.variable} ${poppins.variable} font-sans antialiased`}
+      >
+         <NextIntlClientProvider locale={locale} messages={messages}>
           <QueryProvider>
             <main className="min-h-screen flex flex-col bg-background">
               <Header />
