@@ -145,7 +145,7 @@ export const getColumns = (
           >
             <Eye className="h-4 w-4 text-gray-600" />
           </Link>
-          {state.toLowerCase() !== "draft" && (
+          {state.toLowerCase() === "confirmed" && (
             <Button
               variant="ghost"
               size="sm"

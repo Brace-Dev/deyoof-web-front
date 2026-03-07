@@ -410,7 +410,7 @@ const handleSearch = () => {
           </Button>
         </div>
       </div>
-      <h2 className="absolute bottom-0 lg:text-[9.5rem] md:text-9xl sm:text-8xl text-3xl w-full text-center font-bold bg-linear-to-t from-[#000000B2]/70 to-[#C3C3C300]/0 bg-clip-text text-transparent pb-4">
+      <h2 className="absolute bottom-0 lg:text-[9.5rem] md:text-9xl sm:text-8xl text-3xl w-full text-center font-bold bg-linear-to-b from-[#000000B2]/70 to-[#C3C3C300]/0 bg-clip-text text-transparent pb-4">
         {t("index.explore_world")}
       </h2>
     </div>
