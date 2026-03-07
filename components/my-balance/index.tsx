@@ -13,6 +13,7 @@ import { useTransactions } from "@/hooks";
 import { toast } from "sonner";
 import { BalanceTableSkeleton, CurrentBalanceSkeleton } from "./skeleton";
 import { Alert, AlertDescription } from "../ui/alert";
+import Image from "next/image";
 
 export default function MyBalanceComponent() {
   const t = useTranslations();
@@ -115,12 +116,21 @@ export default function MyBalanceComponent() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
-        <div className="lg:col-span-1 order-first md:order-last">
-          {isLoading ? (
-            <CurrentBalanceSkeleton />
-          ) : (
-            <CurrentBalance balance={currentBalance} locale={locale} />
-          )}
+        <div className="lg:col-span-1 order-first md:order-last relative overflow-hidden">
+          <Image
+            src="/imgs/balance-bg.svg"
+            alt="Balance Background"
+            width={200}
+            height={200}
+            className=" object-contain absolute z-10 w-full"
+          />
+          <div className="z-50 sm:max-w-80 max-w-64 mx-auto">
+            {isLoading ? (
+              <CurrentBalanceSkeleton />
+            ) : (
+              <CurrentBalance balance={currentBalance} locale={locale} />
+            )}
+          </div>
         </div>
         <div className="lg:col-span-3 space-y-4">
           {isLoading ? (

@@ -13,7 +13,7 @@ export default function CurrentBalance({ balance = 0 }: CurrentBalanceProps) {
   const t = useTranslations();
 
   return (
-    <div className="bg-white rounded-lg border-black/20 shadow-sm border p-6 flex flex-col items-center justify-center space-y-4">
+    <div className="bg-white relative z-20 rounded-lg border-black/20 shadow-sm border sm:p-6 p-4 flex flex-col items-center justify-center space-y-4">
       {/* Logo/Icon */}
       <div className="relative w-20 h-20">
         <Image
