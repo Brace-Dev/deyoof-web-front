@@ -81,7 +81,7 @@ function FilterSection({
 
 export default function HotelFilterSidebar({
   onFilterChange,
-   pagination,
+  pagination,
   isLoading,
   initialFilters,
 }: HotelFilterSidebarProps) {
@@ -126,6 +126,9 @@ export default function HotelFilterSidebar({
   // Debounce timer ref
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  const isPriceFilterActive = useMemo(() => {
+    return priceRange[0] !== 0 || priceRange[1] !== 10000000;
+  }, [priceRange]);
   // Sync local state when initialFilters prop changes (URL navigation)
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -331,10 +334,16 @@ export default function HotelFilterSidebar({
       </div>
 
       <FilterSection title={"price"}>
-        <PriceSlider
-          priceRange={priceRange}
-          setPriceRange={handlePriceRangeChange}
-        />
+        <div
+          className={`transition-opacity duration-300 ${
+            !isPriceFilterActive ? "opacity-60" : "opacity-100"
+          }`}
+        >
+          <PriceSlider
+            priceRange={priceRange}
+            setPriceRange={handlePriceRangeChange}
+          />
+        </div>
       </FilterSection>
 
       {/* Star Rating Section */}
