@@ -23,6 +23,9 @@ export default function HotelComponent({ hotelId }: HotelComponentProps) {
         hotelId: hotel.id,
         hotelName: hotel.name,
         hotelLogo: hotel.logo_url || "/imgs/hotel-logo.png",
+        // Map these from your API response
+        checkInTime: hotel.check_in_time || 14,
+        checkOutTime: hotel.check_out_time || 12,
       }
     : null;
 

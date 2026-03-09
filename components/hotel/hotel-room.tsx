@@ -11,6 +11,8 @@ import { useCallback, useEffect, useState, useMemo } from "react";
 import Image from "next/image";
 
 interface HotelInfoProp {
+  checkInTime: number;
+  checkOutTime: number;
   hotelId: number;
   hotelName: string;
   hotelLogo: string;
@@ -47,11 +49,11 @@ export default function HotelRoom({
 }: HotelRoomProps) {
   const t = useTranslations("index");
   const {
+    setBookingInfo,
     items,
+    hotelId: cartHotelId,
     addRoom,
     updateQuantity,
-    hotelId: cartHotelId,
-    setBookingInfo,
   } = useCart();
 
   // Carousel state
@@ -64,23 +66,34 @@ export default function HotelRoom({
   const roomCount = cartItem?.quantity || 0;
 
   // --- Calculation Logic ---
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization
+  // Inside HotelRoom component, update the bookingDates useMemo:
+
   const bookingDates = useMemo(() => {
     if (typeof window === "undefined")
       return { checkIn: null, checkOut: null, nights: 1 };
-    const urlParams = new URLSearchParams(window.location.search);
-    const checkIn = urlParams.get("date_from"); // Matches your search param naming
-    const checkOut = urlParams.get("date_to");
 
-    if (checkIn && checkOut) {
-      const start = new Date(checkIn);
-      const end = new Date(checkOut);
-      const diffTime = Math.abs(end.getTime() - start.getTime());
-      const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
-      return { checkIn, checkOut, nights };
+    const urlParams = new URLSearchParams(window.location.search);
+    let checkIn = urlParams.get("date_from");
+    let checkOut = urlParams.get("date_to");
+
+    // Fallback logic for missing dates
+    if (!checkIn || !checkOut) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+
+      const afterTomorrow = new Date();
+      afterTomorrow.setDate(tomorrow.getDate() + 2);
+
+      checkIn = tomorrow.toISOString().split("T")[0];
+      checkOut = afterTomorrow.toISOString().split("T")[0];
     }
 
-    return { checkIn: null, checkOut: null, nights: 1 };
+    const start = new Date(checkIn);
+    const end = new Date(checkOut);
+    const diffTime = Math.abs(end.getTime() - start.getTime());
+    const nightsCount = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+
+    return { checkIn, checkOut, nights: nightsCount };
   }, []);
 
   // Calculate prices based on quantity
@@ -120,16 +133,17 @@ export default function HotelRoom({
   }, [embla]);
 
   const handleIncrement = () => {
-    // If cart is empty, initialize the booking info with current dates
     if (items.length === 0 && hotelInfo && !cartHotelId) {
       setBookingInfo({
         hotelId: hotelInfo.hotelId,
         hotelName: hotelInfo.hotelName,
         hotelLogo: hotelInfo.hotelLogo,
-        checkInDate: bookingDates.checkIn, // from URL params
-        checkOutDate: bookingDates.checkOut, // from URL params
-        nights: bookingDates.nights, // calculated from URL params
-        total_price: null, // will be calculated in the summary
+        checkInDate: bookingDates.checkIn,
+        checkOutDate: bookingDates.checkOut,
+        checkInTime: hotelInfo.checkInTime, // Pass to context
+        checkOutTime: hotelInfo.checkOutTime, // Pass to context
+        nights: bookingDates.nights,
+        total_price: null,
       });
     }
 

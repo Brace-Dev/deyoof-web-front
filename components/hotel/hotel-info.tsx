@@ -52,6 +52,8 @@ interface HotelInfoProp {
   hotelId: number;
   hotelName: string;
   hotelLogo: string;
+  checkInTime:number;
+  checkOutTime:number
 }
 
 interface HotelInfoProps {

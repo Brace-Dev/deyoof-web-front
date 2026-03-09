@@ -23,7 +23,7 @@ export default function CartBar() {
   const navigate = useRouter();
   const isAuthenticated = useIsAuthenticated();
   
-  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate, nights } =
+  const { items, totalItems, totalPrice, hotelId, checkInDate, checkOutDate,  nights } =
     useCart();
   const t = useTranslations("index");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);

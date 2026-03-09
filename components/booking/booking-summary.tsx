@@ -28,6 +28,7 @@ interface BookingSummaryContentProps {
   hotelName?: string | null;
   hotelLogo?: string | null;
   checkInDate: string | null;
+  checkOutDate: string | null;
   nights: number;
   totalPrice: number;
   items: { title: string; quantity: number; pricePerNight: number }[];
@@ -40,6 +41,7 @@ function BookingSummaryContent({
   hotelName,
   hotelLogo,
   checkInDate,
+  checkOutDate,
   nights,
   totalPrice,
   items,
@@ -52,6 +54,7 @@ function BookingSummaryContent({
 
   // Format check-in date for display
   const checkInFormatted = formatDate(checkInDate);
+  const checkOutFormatted = formatDate(checkOutDate);
 
   return (
     <div className="rounded-lg shadow-md bg-white overflow-hidden h-fit w-full">
@@ -121,11 +124,40 @@ function BookingSummaryContent({
             <div className="flex items-start gap-2">
               <Calendar className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
               <div className="flex-1 flex justify-between space-y-1">
-                <div className="text-sm font-medium text-gray-700">
-                  {t("index.time_arrival")}
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium text-gray-700">
+                    {t("index.time_arrival")}
+                  </span>
+                  {/* Show Time if available */}
+                  {reservation?.check_in_date && (
+                    <span className="text-[10px] text-gray-500 flex items-center gap-1">
+                      <Clock className="w-3 h-3" /> {reservation.check_in_date}
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs text-gray-600">
                   {checkInFormatted || "-"}
+                </div>
+              </div>
+            </div>
+
+            {/* Check-out */}
+            <div className="flex items-start gap-2">
+              <Calendar className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
+              <div className="flex-1 flex justify-between space-y-1">
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium text-gray-700">
+                    {t("index.time_leave")}
+                  </span>
+                  {/* Show Time if available */}
+                  {reservation?.check_out_date && (
+                    <span className="text-[10px] text-gray-500 flex items-center gap-1">
+                      <Clock className="w-3 h-3" /> {reservation.check_out_date}
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs text-gray-600">
+                  {checkOutFormatted || "-"}
                 </div>
               </div>
             </div>
@@ -167,8 +199,15 @@ function BookingSummaryContent({
 
 // Wrapper that uses cart data - calls useCart unconditionally
 function BookingSummaryWithCart({ status }: { status?: BookingStatus }) {
-  const { items, hotelName, hotelLogo, checkInDate, nights, totalPrice } =
-    useCart();
+  const {
+    items,
+    hotelName,
+    hotelLogo,
+    checkInDate,
+    checkOutDate,
+    nights,
+    totalPrice,
+  } = useCart();
 
   return (
     <BookingSummaryContent
@@ -176,6 +215,7 @@ function BookingSummaryWithCart({ status }: { status?: BookingStatus }) {
       hotelName={hotelName}
       hotelLogo={hotelLogo}
       checkInDate={checkInDate}
+      checkOutDate={checkOutDate}
       nights={nights}
       totalPrice={totalPrice}
       items={items}
@@ -201,6 +241,7 @@ export default function BookingSummary({
         hotelName={reservation.hotel_name}
         hotelLogo="/imgs/hotel-logo.png"
         checkInDate={reservation.check_in_date}
+        checkOutDate={reservation.check_out_date}
         nights={reservation.nights}
         totalPrice={reservation.amount}
         reservation={reservation}

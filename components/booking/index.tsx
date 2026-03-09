@@ -36,28 +36,56 @@ export default function BookingComponent() {
     });
   }, [roomsParam]);
 
-  // Restore cart from URL params when hotel data loads
-useEffect(() => {
-  if (
-    !hasRestoredCart.current &&
-    items.length === 0 &&
-    parsedRooms.length > 0 &&
-    hotel &&
-    hotelRooms.length > 0
-  ) {
-    hasRestoredCart.current = true;
+  const bookingDates = useMemo(() => {
+    if (typeof window === "undefined")
+      return { checkIn: null, checkOut: null, nights: 1 };
 
-    // Set booking info using values from the API response
-    setBookingInfo({
-      hotelId: hotel.id,
-      hotelName: hotel.name,
-      hotelLogo: typeof hotel.logo_url === "string" ? hotel.logo_url : null,
-      checkInDate: checkIn,
-      checkOutDate: checkOut,
-      // PASS THE BACKEND VALUES HERE
-      nights: hotel.nights || 1, 
-      total_price: hotel.estimated_total_price || 0,
-    });
+    const urlParams = new URLSearchParams(window.location.search);
+    let checkIn = urlParams.get("date_from");
+    let checkOut = urlParams.get("date_to");
+
+    // Fallback: Tomorrow and After Tomorrow
+    if (!checkIn || !checkOut) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const afterTomorrow = new Date();
+      afterTomorrow.setDate(tomorrow.getDate() + 1);
+
+      checkIn = tomorrow.toISOString().split("T")[0];
+      checkOut = afterTomorrow.toISOString().split("T")[0];
+    }
+
+    const start = new Date(checkIn);
+    const end = new Date(checkOut);
+    const diffTime = Math.abs(end.getTime() - start.getTime());
+    const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+
+    return { checkIn, checkOut, nights };
+  }, []);
+
+  // Restore cart from URL params when hotel data loads
+  useEffect(() => {
+    if (
+      !hasRestoredCart.current &&
+      items.length === 0 &&
+      parsedRooms.length > 0 &&
+      hotel &&
+      hotelRooms.length > 0
+    ) {
+      hasRestoredCart.current = true;
+
+      // Set booking info using values from the API response
+      setBookingInfo({
+        hotelId: hotel.id,
+        hotelName: hotel.name,
+        hotelLogo: typeof hotel.logo_url === "string" ? hotel.logo_url : null,
+        checkInDate: checkIn || bookingDates.checkIn,
+        checkOutDate: checkOut || bookingDates.checkOut,
+        checkInTime: hotel.check_in_time,
+        checkOutTime: hotel.check_out_time,
+        nights: hotel.nights || 1,
+        total_price: hotel.estimated_total_price || 0,
+      });
       // Add rooms from URL params
       parsedRooms.forEach(({ id, quantity }) => {
         const roomInfo = hotelRooms.find((r) => r.id.toString() === id);
@@ -87,6 +115,7 @@ useEffect(() => {
     addRoom,
     updateQuantity,
     setBookingInfo,
+    bookingDates,
   ]);
 
   // Show loading while restoring cart
@@ -121,11 +150,11 @@ useEffect(() => {
     );
   }
 
-  if(balance !== null){
-     const totalPrice = items.reduce(
-       (total, item) => total + item.pricePerNight * item.quantity,
-        0
-      );
+  if (balance !== null) {
+    const totalPrice = items.reduce(
+      (total, item) => total + item.pricePerNight * item.quantity,
+      0,
+    );
     if (balance < totalPrice) {
       return (
         <div className="flex flex-col items-center justify-center py-12 gap-4">
@@ -138,7 +167,7 @@ useEffect(() => {
           </Button>
         </div>
       );
-    } 
+    }
   }
   return (
     <div className="space-y-6">

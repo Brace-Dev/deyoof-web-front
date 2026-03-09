@@ -13,17 +13,19 @@ interface RoomInCart {
   beds: number;
 }
 
-interface BookingInfo {
+export interface BookingInfo {
   hotelId: number | null;
   hotelName: string | null;
   hotelLogo: string | null;
   checkInDate: string | null;
   checkOutDate: string | null;
+  checkInTime: number | null;
+  checkOutTime: number | null;
   nights: number | null;
   total_price: number | null;
 }
 
-interface CartContextType {
+export interface CartContextType {
   items: RoomInCart[];
   addRoom: (room: Omit<RoomInCart, "quantity">) => void;
   removeRoom: (id: string) => void;
@@ -37,6 +39,8 @@ interface CartContextType {
   hotelLogo: string | null;
   checkInDate: string | null;
   checkOutDate: string | null;
+  checkInTime: number | null;
+  checkOutTime: number | null;
   nights: number;
   setBookingInfo: (info: BookingInfo) => void;
 }
@@ -64,6 +68,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     hotelLogo: null,
     checkInDate: null,
     checkOutDate: null,
+    checkInTime: null,
+    checkOutTime: null,
     nights: null,
     total_price: null,
   });
@@ -107,8 +113,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       hotelLogo: null,
       checkInDate: null,
       checkOutDate: null,
-      nights:null,
-      total_price:null,
+      checkInTime: null,
+      checkOutTime: null,
+      nights: null,
+      total_price: null,
     });
   }, []);
 
@@ -142,6 +150,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         hotelLogo: bookingInfo.hotelLogo,
         checkInDate: bookingInfo.checkInDate,
         checkOutDate: bookingInfo.checkOutDate,
+        checkInTime: bookingInfo.checkInTime,
+        checkOutTime: bookingInfo.checkOutTime,
         nights,
         setBookingInfo,
       }}
