@@ -18,7 +18,7 @@ export default function SearchResults() {
     filters,
     page,
     setFilters,
-    resetFilters,
+    // resetFilters,
     setPage,
   } = useHotels();
 
@@ -35,9 +35,18 @@ export default function SearchResults() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-4">
         <div className="lg:col-span-1 order-last lg:order-first">
-          <HotelFilterSidebar
+          {/* <HotelFilterSidebar
             onFilterChange={setFilters}
             onClear={resetFilters}
+            pagination={pagination}
+            isLoading={isLoading}
+            initialFilters={filters}
+          /> */}
+          <HotelFilterSidebar
+            onFilterChange={setFilters}
+            // Remove this line or leave it empty if you want the Sidebar's internal
+            // handleClear to take control of the partial reset.
+            // onClear={resetFilters}
             pagination={pagination}
             isLoading={isLoading}
             initialFilters={filters}

@@ -81,8 +81,7 @@ function FilterSection({
 
 export default function HotelFilterSidebar({
   onFilterChange,
-  onClear,
-  pagination,
+   pagination,
   isLoading,
   initialFilters,
 }: HotelFilterSidebarProps) {
@@ -284,7 +283,8 @@ export default function HotelFilterSidebar({
   );
 
   const handleClear = useCallback(() => {
-    setPriceRange([2000000 , 7000000]);
+    // 1. Reset local UI states
+    setPriceRange([2000000, 7000000]);
     setSelectedStars([]);
     setFreeCancellation(false);
     setFamilyAllowed(false);
@@ -292,8 +292,22 @@ export default function HotelFilterSidebar({
     setPayOnArrival(false);
     setSelectedFacilities([]);
     setSelectedAccommodationTypes([]);
-    onClear?.();
-  }, [onClear]);
+
+    // 2. Call onFilterChange with specific "undefined" or default values
+    // instead of calling onClear() which resets everything.
+    onFilterChange?.({
+      min_price: undefined,
+      max_price: undefined,
+      rating: undefined,
+      refund_policy: undefined,
+      family_allowed: undefined,
+      pets_allowed: undefined,
+      pay_on_arrival: undefined,
+      facilities: undefined,
+      hotel_type: undefined,
+      // notice we are NOT including city, date_from, or date_to here
+    });
+  }, [onFilterChange]);
 
   // Result count display
   const resultCount =

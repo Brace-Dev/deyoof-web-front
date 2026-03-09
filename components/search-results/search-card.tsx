@@ -200,6 +200,13 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
 
   const handleSearch = () => {
     const searchValue = searchTerm.trim();
+
+    // If everything is empty, we might as well just redirect to /search
+    if (!searchValue && !dateFrom && !dateTo) {
+      updateUrl({} as HotelsFilterState);
+      return;
+    }
+
     let destinationId =
       selectedDestination?.id || initialFilters.destination_id;
 
@@ -405,13 +412,37 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
         </Button>
         <Link
           href="/search"
-          className=" sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto"
+          className="sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto"
+          onClick={() => {
+            // 1. Reset local UI states
+            setSearchTerm("");
+            setSelectedDestination(null);
+            setDateFrom(undefined);
+            setDateTo(undefined);
+
+            // 2. Clear the URL parameters explicitly.
+            // Ensure we are passing an empty object and the hook supports full replacement.
+            updateUrl({
+              destination_id: undefined,
+              search: undefined,
+              date_from: undefined,
+              date_to: undefined,
+              // Add any other filter keys you use (like price_min, etc.)
+            } as HotelsFilterState);
+
+            // 3. IMMEDIATELY notify the parent to fetch without parameters.
+            // This stops 'destination_id' from being passed to the backend.
+            onFiltersChange?.({
+              destination_id: undefined,
+              search: undefined,
+              date_from: undefined,
+              date_to: undefined,
+            });
+          }}
         >
           <Button
-            onClick={handleSearch}
-            className="px-6 sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto flex gap-2 items-center 
-            rounded-full bg-red-600 hover:bg-red-500
-            transition-colors sm:py-3 py-1 h-auto"
+            variant="destructive"
+            className="px-6 sm:min-w-28 min-w-max cursor-pointer w-full sm:w-auto flex gap-2 items-center rounded-full bg-red-600 hover:bg-red-500 transition-colors sm:py-3 py-1 h-auto text-white"
           >
             <Trash2 className="w-5 h-5" />
             <span>{t("index.clear")}</span>
