@@ -98,7 +98,7 @@ export default function FamousDestinations() {
 
   return (
     <div className="md:py-10 sm:py-6 py-4 px-2">
-      <h2 className="md:text-3xl text-xl font-bold text-gray-600 text-center">
+      <h2 className="md:text-3xl sm:text-xl text-lg font-bold text-gray-600 text-center">
         {t("index.famous_destination")}
       </h2>
       <div className="overflow-x-hidden sm:py-8 py-6">

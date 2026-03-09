@@ -48,7 +48,7 @@ export default function Header() {
   return (
     <>
       <div
-        className={`w-full py-3 flex justify-center  z-50 ${
+        className={`w-full text-xs! py-3 flex justify-center  z-50 ${
           pathname == "/" ? "absolute top-0 bg-transparent" : "bg-white"
         }`}
       >
@@ -92,10 +92,10 @@ export default function Header() {
                             alt=""
                             height={100}
                             width={100}
-                            className="w-8 rounded-full aspect-square object-cover"
+                            className="sm:w-8 w-4 rounded-full aspect-square object-cover"
                           />
                         ) : (
-                          <div className=" w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 font-semibold aspect-square object-cover">
+                          <div className=" sm:w-8 w-4 sm:h-8 h-4 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 font-semibold aspect-square object-cover">
                             {user.name.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -115,7 +115,7 @@ export default function Header() {
                               alt=""
                               height={100}
                               width={100}
-                              className="w-7"
+                              className="sm:w-7 w-5"
                             />
                             <div>
                               <span>
@@ -127,7 +127,9 @@ export default function Header() {
                               <span>د.ع</span>
                             </div>
                           </div>
-                          <div>{t("index.my_balance")}</div>
+                          <div className="sm:text-base text-xs">
+                            {t("index.my_balance")}
+                          </div>
                         </div>
                       </Link>
                     </DropdownMenuItem>
@@ -190,7 +192,7 @@ export default function Header() {
             <SheetTrigger className="sm:hidden text-gray-800 relative z-50">
               <Menu />
             </SheetTrigger>
-            <SheetContent className="py-14">
+            <SheetContent className="py-10 text-xs">
               {!isHydrated ? (
                 <div className="px-4 space-y-4">
                   <div className="h-8 w-full bg-gray-200 rounded animate-pulse" />
@@ -205,11 +207,11 @@ export default function Header() {
                         alt=""
                         height={100}
                         width={100}
-                        className="w-8"
+                        className="sm:w-8 w-6.5"
                       />
                       <div>
-                        <p className="text-xs">{user.name}</p>
-                        <p className="text-xs">{user.email}</p>
+                        <p className="text-xs!">{user.name}</p>
+                        <p className="text-xs!">{user.email}</p>
                       </div>
                     </div>
                   </div>
@@ -223,7 +225,7 @@ export default function Header() {
                             alt=""
                             height={100}
                             width={100}
-                            className="w-7"
+                            className="sm:w-7 w-5"
                           />
                           <div>
                             <span>
@@ -244,7 +246,7 @@ export default function Header() {
                       href={"/my-profile"}
                       className="w-full flex gap-2 items-center"
                     >
-                      <UserCircle />
+                      <UserCircle className="size-4" />
                       <div>{t("index.profile")}</div>
                     </Link>
                   </div>
@@ -253,7 +255,7 @@ export default function Header() {
                       href={"/my-bookings"}
                       className="w-full flex gap-2 items-center"
                     >
-                      <CalendarDays />
+                      <CalendarDays className="size-4"/>
                       <div>{t("index.my_bookings")}</div>
                     </Link>
                   </div>
@@ -261,7 +263,7 @@ export default function Header() {
                     className="flex items-center gap-2 cursor-pointer"
                     onClick={logout}
                   >
-                    <LogOut className="rotate-180" />
+                    <LogOut className="rotate-180 size-4" />
                     <div>{t("index.singout")}</div>
                   </div>
                 </div>

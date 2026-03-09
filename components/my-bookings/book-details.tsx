@@ -111,7 +111,7 @@ export default function BookDetails({ id }: BookDetailsProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap justify-between items-center">
         <div className="flex items-center gap-4">
-          <h2 className="text-xl font-bold">{t("index.booking_details")}</h2>
+          <h2 className="sm:text-xl text-lg font-bold">{t("index.booking_details")}</h2>
           <div
             className={`p-2 rounded text-xs font-medium
               ${

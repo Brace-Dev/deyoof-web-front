@@ -46,7 +46,7 @@ export default function FamousAirlines({
     <div className="md:py-10 sm:py-6 py-4">
       {/* Title Section */}
       <div className="text-center space-y-4">
-        <h2 className="md:text-3xl text-xl font-bold text-gray-800">
+        <h2 className="md:text-3xl sm:text-xl text-lg font-bold text-gray-800">
           {t("index.famous_airlines_title")}
         </h2>
         <p className="text-lg text-gray-500 font-medium">

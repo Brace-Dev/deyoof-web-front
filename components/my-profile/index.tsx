@@ -53,7 +53,7 @@ export default function MyProfile() {
             <Pencil className="w-4 h-4 text-gray-600" />
           </Link>
         </div>
-        <h2 className="text-xl font-semibold text-gray-900">{profile.name}</h2>
+        <h2 className="sm:text-xl text-lg font-semibold text-gray-900">{profile.name}</h2>
       </div>
 
       {/* Personal Information Card */}

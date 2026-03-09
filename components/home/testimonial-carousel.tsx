@@ -167,7 +167,7 @@ export function TestimonialCarousel({ items }: { items: MarketingContent[] }) {
           </div>
 
           {/* Review Text */}
-          <div className="relative text-lg xl:text-xl font-light leading-relaxed mb-8 px-6">
+          <div className="relative text-lg xl:sm:text-xl text-lg font-light leading-relaxed mb-8 px-6">
             <span className="absolute -top-2 right-4 text-3xl text-gray-500">
               &ldquo;
             </span>

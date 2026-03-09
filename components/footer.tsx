@@ -28,13 +28,13 @@ export default function Footer() {
     <div className="py-8 bg-(--dark-bg) text-white">
       <div className="flex sm:flex-nowrap flex-wrap gap-4 container sm:px-0 px-4">
         <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6 sm:flex-1">
-          <div className="space-y-4">
+          <div className="sm:space-y-4 space-y-1.5">
             <Image
               src="/imgs/logo.svg"
               alt="logo"
               width={500}
               height={500}
-              className="w-28"
+              className="sm:w-28 w-20"
               loading="eager"
             />
             <div className="max-w-md c">
@@ -47,8 +47,8 @@ export default function Footer() {
               />
             </div>
           </div>
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold">{t("index.support")}</h2>
+          <div className="sm:space-y-4 space-y-1.5">
+            <h2 className="sm:text-xl  font-bold">{t("index.support")}</h2>
             <ul>
               <li>
                 <Dialog>
@@ -83,7 +83,7 @@ export default function Footer() {
                             height={1000}
                             quality={100}
                             loading="lazy"
-                            className="w-42 my-auto h-full object-contain"
+                            className="w-42  my-auto h-full object-contain"
                           />
                         </div>
                       </div>
@@ -103,8 +103,8 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold">{t("index.quick_links")}</h2>
+          <div className="sm:space-y-4 space-y-1.5">
+            <h2 className="sm:text-xl  font-bold">{t("index.quick_links")}</h2>
             <ul>
               <li>
                 <Link className="text-white/70" href="/">
@@ -134,8 +134,8 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <div className="space-y-4 flex flex-col items-start">
-            <h2 className="text-xl font-bold">{t("index.mobile")}</h2>
+          <div className="sm:space-y-4 space-y-1.5 flex flex-col items-start">
+            <h2 className="sm:text-xl  font-bold">{t("index.mobile")}</h2>
             <a
               href={settings?.mobile_app_links.ios || "#"}
               target="_blank"

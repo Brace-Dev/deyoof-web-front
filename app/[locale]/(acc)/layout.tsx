@@ -29,7 +29,7 @@ export default function AccLayout({ children }: AccLayoutProps) {
     return (
       <>
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center p-4">
-          <h2 className="text-xl font-bold text-gray-800 mb-2">
+          <h2 className="sm:text-xl text-lg font-bold text-gray-800 mb-2">
             {t("index.please_login")}
           </h2>
           <p className="text-gray-600 mb-4">

@@ -184,7 +184,7 @@ function BookingSummaryContent({
           <span className="text-base font-bold text-gray-800">
             {t("index.total")}
           </span>
-          <span className="text-xl font-bold text-blue-800">
+          <span className="sm:text-xl text-lg font-bold text-blue-800">
             IQD{" "}
             {totalPrice.toLocaleString("en-US", {
               minimumFractionDigits: 2,

@@ -259,7 +259,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
   const showFilteredResults = showSuggestions && searchTerm;
 
   return (
-    <div className="bg-white shadow-md rounded-xl p-4">
+    <div className="bg-white shadow-md rounded-xl p-4 text-xs sm:text-base">
       <div className="flex flex-wrap justify-center sm:justify-normal lg:flex-nowrap sm:gap-4 gap-4 items-center h-full">
         <div
           ref={searchRef}
@@ -272,9 +272,9 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
               width={16}
               height={16}
               loading="lazy"
-              className="w-4 h-4"
+              className="sm:w-4 sm:h-4 w-3 h-3"
             />
-            <label className="text-sm text-gray-600">
+            <label className="sm:text-sm text-gray-600">
               {t("index.destination_or_hotel")}
             </label>
           </div>
@@ -289,7 +289,7 @@ export default function SearchCard({ onFiltersChange }: SearchCardProps = {}) {
             onFocus={() => setShowSuggestions(true)}
             // onKeyPress={handleKeyPress}
             placeholder={t("index.search_destination")}
-            className="w-full p-0 px-4 border-gray-300 text-sm focus:outline-none focus:border-blue-600 h-auto"
+            className="w-full p-0 px-4 border-gray-300 sm:text-sm focus:outline-none focus:border-blue-600 h-auto"
           />
 
           {showSuggestions && (

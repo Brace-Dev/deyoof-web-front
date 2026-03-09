@@ -171,7 +171,7 @@ export default function BookingComponent() {
   }
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-bold">{t("index.guest_info")}</h2>
+      <h2 className="sm:text-xl text-lg font-bold">{t("index.guest_info")}</h2>
 
       <div className="grid md:grid-cols-3 gap-6">
         <ContactInfo />

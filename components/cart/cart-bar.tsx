@@ -105,7 +105,7 @@ export default function CartBar() {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden flex flex-col p-0">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-b-gray-200">
-            <DialogTitle className="text-xl font-bold text-center">
+            <DialogTitle className="sm:text-xl text-lg font-bold text-center">
               تفاصيل السعر
             </DialogTitle>
           </DialogHeader>

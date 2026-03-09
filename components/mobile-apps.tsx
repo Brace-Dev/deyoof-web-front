@@ -10,7 +10,7 @@ export default function MobileApps() {
     <div className="sm:pt-20 pt-10">
       <div className="container mx-auto flex justify-between gap-6 flex-wrap sm:px-0 px-4">
         <div className="flex gap-8 flex-col max-w-2xl md:pb-4 pb-8">
-          <h2 className="md:text-3xl text-xl font-bold text-gray-600 max-w-xl">
+          <h2 className="md:text-3xl sm:text-xl text-lg font-bold text-gray-600 max-w-xl">
             {t("index.mobile_apps_title")}
           </h2>
           <p className="text-lg text-gray-500 font-medium">

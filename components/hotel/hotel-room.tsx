@@ -264,11 +264,11 @@ export default function HotelRoom({
                   </p>
                   <div className="flex flex-col">
                     {bookingDates.nights > 1 ? (
-                      <span className="text-xl font-black text-blue-400">
+                      <span className="sm:text-xl text-lg font-black text-blue-400">
                         {totalStayPrice.toLocaleString()} {"IQD  "}
                       </span>
                     ) : (
-                      <span className="text-xl font-black text-blue-400">
+                      <span className="sm:text-xl text-lg font-black text-blue-400">
                         IQD {totalNightlyPrice.toLocaleString()}
                       </span>
                     )}

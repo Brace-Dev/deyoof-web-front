@@ -93,7 +93,7 @@ export default function EmailChangeOTPForm() {
         <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
           <Mail className="w-8 h-8 text-primary" />
         </div>
-        <h2 className="text-xl font-semibold">{t("index.verify_email")}</h2>
+        <h2 className="sm:text-xl text-lg font-semibold">{t("index.verify_email")}</h2>
         <p className="text-gray-500 mt-2">{t("index.otp_sent_to")}</p>
         <p className="text-primary font-medium">{pendingEmailChange}</p>
       </div>

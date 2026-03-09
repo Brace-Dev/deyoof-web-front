@@ -114,7 +114,7 @@ export default function AuthDialog({
                       className="max-w-56 mx-auto w-full h-56 object-contain"
                     />
                     <div className="text-black text-center space-y-4 mt-4">
-                      <h3 className="text-xl font-bold">
+                      <h3 className="sm:text-xl text-lg font-bold">
                         {t("auth_dialog.explore_title")}{" "}
                         <span className="text-primary">
                           {t("auth_dialog.world")}

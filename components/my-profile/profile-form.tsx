@@ -253,7 +253,7 @@ export default function ProfileForm() {
           />
         </div>
       </div>
-      <h2 className="text-xl text-start font-semibold text-gray-900 mb-6">
+      <h2 className="sm:text-xl text-lg text-start font-semibold text-gray-900 mb-6">
         {t("index.edit_account")}
       </h2>
 
