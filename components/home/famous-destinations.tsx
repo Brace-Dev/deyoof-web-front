@@ -42,7 +42,7 @@ function DestinationCard({
         {/* Content Overlay */}
         <div className="p-4 relative z-50 flex flex-col justify-end mt-auto">
           {/* Title */}
-          <div className="flex rtl:flex-row-reverse justify-between gap-4 items-center h-full bg-red-900">
+          <div className="flex rtl:flex-row-reverse justify-between gap-4 items-center h-full">
             <div className="">
               <h3 className="text-sm font-bold text-white flex items-center">
                 {title}
